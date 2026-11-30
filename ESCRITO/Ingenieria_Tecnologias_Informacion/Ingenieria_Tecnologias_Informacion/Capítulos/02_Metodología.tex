@@ -4,29 +4,29 @@
 \section{Contextualización}
 La educación superior en el Ecuador experimenta un proceso continuo de modernización y aseguramiento de la calidad, regulado por el Consejo de Aseguramiento de la Calidad de la Educación Superior (CACES) y la Ley Orgánica de Educación Superior (LOES). En este contexto, las tecnologías de la información y la comunicación (TIC) constituyen el eje articulador para la gestión de servicios académicos, la democratización del conocimiento y el ejercicio efectivo de los derechos ciudadanos en entornos digitales.
 
-\textbf{Sector y Área de Aplicación:} El presente proyecto se sitúa en el sector de la educación superior universitaria del Ecuador, dentro del área especializada de la ingeniería de software web, el desarrollo frontend accesible, la interacción persona-ordenador (HCI, por sus siglas en inglés: \textit{Human-Computer Interaction}) y la aplicación de inteligencia artificial asistiva para la inclusión digital.
+\textbf{Sector y Área de Aplicación:} El presente proyecto se sitúa en el sector de la educación superior universitaria del Ecuador, dentro del área especializada de la ingeniería de software web, el desarrollo frontend accesible, la interacción persona-ordenador (HCI, por sus siglas en inglés: \textit{Human-Computer Interaction}) y la aplicación de interfaces inteligentes para la inclusión de personas con discapacidad visual.
 
-\textbf{Entidad Receptora del Proyecto:} La entidad beneficiaria directa es la Facultad de Ingenierías de la Universidad Tecnológica Indoamérica, institución acreditada que cuenta con sedes operativas en las ciudades de Ambato y Quito. La facultad lidera la formación técnica en carreras como Ingeniería en Tecnologías de la Información, Ingeniería Industrial e Ingeniería Eléctrica.
+\textbf{Entidad Receptora del Proyecto:} La entidad beneficiaria directa es la Facultad de Ingenierías de la Universidad Tecnológica Indoamérica, institución acreditada que cuenta con sedes operativas en las ciudades de Ambato y Quito. La facultad lidera la formación técnica en tres carreras: Ingeniería en Tecnologías de la Información, Ingeniería Industrial e Ingeniería Eléctrica.
 
 La comunidad que converge cotidianamente en el entorno digital de la facultad comprende:
 \begin{itemize}
   \item Estudiantes de grado en diversas modalidades que consultan planes de estudio, mallas curriculares, guías de trámites y convocatorias académicas.
   \item Docentes e investigadores que visibilizan líneas de investigación y proyectos de vinculación con la sociedad.
   \item Aspirantes de bachillerato que demandan información estructurada sobre perfiles de egreso y procedimientos de admisión.
-  \item Usuarios con discapacidad visual (ceguera total y baja visión) que requieren interactuar con autonomía mediante tecnologías de asistencia como lectores de pantalla (NVDA) y navegación exclusiva por teclado físico.
+  \item Usuarios con discapacidad visual (personas ciegas) que requieren interactuar con autonomía mediante tecnologías de asistencia como lectores de pantalla (NVDA) y navegación exclusiva por teclado físico.
 \end{itemize}
 
-\textbf{Situación Actual del Entorno:} A pesar de su liderazgo académico y de formar profesionales en el campo informático, el canal digital de la Facultad de Ingenierías de la Universidad Tecnológica Indoamérica (\url{https://facultad.indoamericatech.com/}), aunque implementado sobre tecnologías modernas (Astro 7 y React 19), no ha integrado de manera integral directrices de accesibilidad digital ni mecanismos asistidos por inteligencia artificial para facilitar la recuperación autónoma de contenidos a personas con discapacidad visual. Esta deficiencia impone barreras de acceso a la información que contradicen los mandatos constitucionales y técnicos vigentes (Ley Orgánica de Discapacidades y norma técnica ecuatoriana NTE INEN-ISO/IEC 40500:2016), justificando plenamente la intervención metodológica y técnica del presente trabajo.
+\textbf{Situación Actual del Entorno:} El canal digital de la Facultad de Ingenierías de la Universidad Tecnológica Indoamérica (\url{https://facultad.indoamericatech.com/}), aunque implementado sobre tecnologías modernas (Astro 7 y React 19), presenta una estructura informativa pensada primordialmente para la vista. Esto obliga a las personas ciegas a escuchar lecturas seriales extensas de cada página web, sin contar con un canal asistido por inteligencia artificial que resuma o entregue directamente la información académica solicitada. Esta situación impone barreras de acceso a la información que contradicen los mandatos de la Ley Orgánica de Discapacidades y la norma técnica ecuatoriana NTE INEN-ISO/IEC 40500:2016, justificando plenamente la intervención metodológica y técnica del presente trabajo.
 
 \section{Diagnóstico Empírico de la Situación Actual}
 El punto de partida del proyecto consistió en la auditoría técnica empírica del portal web oficial de la Facultad de Ingenierías (\url{https://facultad.indoamericatech.com/}), ejecutada el 27 de noviembre de 2026 empleando la herramienta automatizada Google Lighthouse v13.6.0 (motor Chromium headless) y sesiones de inspección con el lector de pantalla NVDA.
 
-A través del diagnóstico técnico empírico se constataron barreras concretas que afectan directamente a usuarios con discapacidad visual:
+A través del diagnóstico técnico empírico se constataron barreras concretas que afectan directamente a personas ciegas:
 \begin{enumerate}
-  \item \textbf{Contraste cromático insuficiente en componentes secundarios (Criterio WCAG 1.4.3):} Se identificaron 8 incidencias de contraste cromático deficiente en botones secundarios, insignias informativas (\textit{badges}) y textos explicativos tenues sobre fondos claros, con ratios de contraste inferiores a 4.5:1. Esto ocasiona severa fatiga visual y pérdida de legibilidad en usuarios con baja visión o dificultades de percepción de contraste.
-  \item \textbf{Discontinuidad en la jerarquía semántica de encabezados (Criterio WCAG 1.3.1 y 2.4.6):} Se detectaron saltos de nivel en las etiquetas de encabezado (por ejemplo, transiciones directas de \texttt{<h1>} a \texttt{<h3>} sin pasar por \texttt{<h2>}), lo que desorienta la exploración estructural de los usuarios de lectores de pantalla que navegan saltando entre encabezados mediante atajos de teclado.
-  \item \textbf{Discrepancias entre nombres accesibles y texto visible (Criterio WCAG 2.5.3):} En enlaces interactivos y botones de navegación se hallaron etiquetas \texttt{aria-label} que no corresponden de manera idéntica al texto visible en pantalla, dificultando la correlación semántica para usuarios de baja visión y tecnologías de asistencia.
-  \item \textbf{Carencia de un canal de asistencia inteligente con IA para consulta rápida:} El portal carece de un asistente conversacional adaptado que sintetice información académica compleja en respuestas directas y comprensibles para lectores de pantalla mediante regiones \texttt{aria-live="polite"}, forzando al usuario ciego a explorar secuencialmente extensos árboles de enlaces para obtener respuestas básicas.
+  \item \textbf{Ausencia de un canal interactivo accesible basado en IA:} El portal no ofrece un asistente que sintetice contenidos extensos (mallas curriculares o trámites de decenas de páginas), obligando al usuario ciego a recorrer manualmente estructuras de menús densas mediante el teclado y el lector de pantalla.
+  \item \textbf{Discontinuidad en la jerarquía semántica de encabezados (Criterio WCAG 1.3.1 y 2.4.6):} Se detectaron saltos de nivel en las etiquetas de encabezado (por ejemplo, transiciones directas de \texttt{<h1>} a \texttt{<h3>} sin pasar por \texttt{<h2>}), lo que desorienta la exploración estructural de los usuarios de lectores de pantalla que navegan saltando entre encabezados mediante atajos de teclado (\textit{key H}).
+  \item \textbf{Discrepancias entre nombres accesibles y texto visible (Criterio WCAG 2.5.3):} En enlaces interactivos y botones de navegación se hallaron etiquetas \texttt{aria-label} que no corresponden de manera idéntica al texto visible en pantalla, dificultando la correlación semántica para tecnologías de asistencia.
+  \item \textbf{Contraste cromático insuficiente en componentes secundarios (Criterio WCAG 1.4.3):} Se identificaron 8 incidencias de contraste cromático deficiente en botones secundarios, insignias informativas (\textit{badges}) y textos explicativos tenues sobre fondos claros, con ratios de contraste inferiores a 4.5:1.
 \end{enumerate}
 
 \section{Área de Estudio}
@@ -48,11 +48,11 @@ El estudio se delimita en el ámbito de la ingeniería de software web, la acces
     \hline
     \textbf{Campo de estudio:} & Tecnologías de la Información y Comunicación (TIC). \\
     \hline
-    \textbf{Área específica:} & Desarrollo Frontend Basado en Componentes, Asistentes Inteligentes con IA y Accesibilidad Web (WCAG 2.2 / WAI-ARIA 1.2). \\
+    \textbf{Área específica:} & Desarrollo Frontend Accesible, Asistentes de Navegación por IA y Accesibilidad Web (WCAG 2.2 / WAI-ARIA 1.2). \\
     \hline
-    \textbf{Aspectos analizados:} & Conformidad WCAG 2.2 Nivel AA, navegación accesible con lector NVDA, satisfacción de usuarios mediante escala SUS y rendimiento técnico. \\
+    \textbf{Aspectos analizados:} & Conformidad WCAG 2.2 Nivel AA, navegación asistida con lector NVDA, satisfacción de usuarios ciegos mediante escala SUS y rendimiento técnico. \\
     \hline
-    \textbf{Objeto de estudio:} & Portal web oficial de la Facultad de Ingenierías de la Universidad Tecnológica Indoamérica (\url{https://facultad.indoamericatech.com/}). \\
+    \textbf{Objeto de estudio:} & Portal web de la Facultad de Ingenierías de la Universidad Tecnológica Indoamérica (\url{https://facultad.indoamericatech.com/} y entorno dev \url{https://dev-facultad.indoamericatech.com/}). \\
     \hline
     \textbf{Periodo de estudio:} & Octubre de 2026 -- Enero de 2027 (16 semanas calendario). \\
     \hline
@@ -62,14 +62,14 @@ El estudio se delimita en el ámbito de la ingeniería de software web, la acces
 \fuente{Elaboración propia a partir de las líneas de investigación institucionales de la Universidad Tecnológica Indoamérica}
 
 \section{Metodología de Desarrollo: Diseño Centrado en el Humano (ISO 9241-210)}
-Para responder de manera rigurosa a las necesidades de las personas con discapacidad visual, se adopta como marco metodológico el estándar internacional \textbf{ISO 9241-210:2019} (\textit{Ergonomics of human-system interaction --- Part 210: Human-centred design for interactive systems}) \cite{iso9241_210_2019}. 
+Para responder de manera rigurosa a las necesidades de las personas ciegas, se adopta como marco metodológico el estándar internacional \textbf{ISO 9241-210:2019} (\textit{Ergonomics of human-system interaction --- Part 210: Human-centred design for interactive systems}) \cite{iso9241_210_2019}. 
 
 Este marco formaliza un ciclo de vida iterativo estructurado en cuatro actividades esenciales, articuladas con la ingeniería de software moderna basada en componentes e islas reactivas \cite{peltonen2021microfrontends,sommerville2016software}:
 \begin{enumerate}
-  \item \textbf{Actividad 1: Entender y especificar el contexto de uso y perfiles de accesibilidad visual:} Se analizan las particularidades operativas de usuarios con ceguera total y baja visión, caracterizando el uso del lector de pantalla NVDA, la exploración secuencial mediante teclado físico y las necesidades de ampliación de tipografía y alto contraste.
-  \item \textbf{Actividad 2: Especificar los requisitos de accesibilidad y del sistema:} A partir del contexto y del diagnóstico empírico con Lighthouse v13.6.0, se formalizan los requerimientos funcionales de los tres módulos prioritarios (mallas curriculares, trámites y asistente inteligente accesible con IA) y las directrices normativas WCAG 2.2 (Nivel AA) y NTE INEN-ISO/IEC 40500:2016 \cite{inen40500}.
-  \item \textbf{Actividad 3: Producir soluciones de diseño accesible y desarrollo modular:} Se estructura la arquitectura de componentes accesibles en Astro 7 y React 19. Se implementan estilos con relaciones de contraste normativo, indicadores visibles de foco, atributos semánticos WAI-ARIA 1.2 y el widget del asistente inteligente (\texttt{AssistantWidget.tsx}) con atajo de teclado directo (\texttt{Alt+A}) y anuncios por síntesis mediante regiones dinámicas (\texttt{aria-live="polite"}).
-  \item \textbf{Actividad 4: Evaluar el diseño con usuarios reales y re-auditorías técnicas:} Se ejecutan pruebas de tareas funcionales con una muestra de usuarios reales con discapacidad visual aplicando el instrumento psicométrico estandarizado SUS (\textit{System Usability Scale}) \cite{brooke1996sus}. En paralelo, se realiza la re-auditoría automatizada con Google Lighthouse para verificar empíricamente la superación de las barreras iniciales. Ante cualquier fricción observada, se retroalimenta iterativamente el ciclo hacia las fases de diseño y desarrollo.
+  \item \textbf{Actividad 1: Entender y especificar el contexto de uso de personas ciegas:} Se analizan las particularidades operativas de usuarios que dependen exclusivamente del lector de pantalla NVDA y la exploración por teclado físico, caracterizando la fatiga auditiva ocasionada por la lectura serial y la necesidad de recibir respuestas directas mediante lenguaje natural.
+  \item \textbf{Actividad 2: Especificar los requisitos de accesibilidad y del asistente IA:} A partir del diagnóstico empírico con Lighthouse v13.6.0, se formalizan los requerimientos funcionales de los flujos prioritarios (mallas curriculares de TI, Industrial y Eléctrica; trámites estudiantiles; y el asistente de navegación accesible por IA con atajo \texttt{Alt+A}) bajo WCAG 2.2 Nivel AA y NTE INEN-ISO/IEC 40500:2016 \cite{inen40500}.
+  \item \textbf{Actividad 3: Producir soluciones de diseño accesible y desarrollo modular:} Se estructura la arquitectura de componentes accesibles en Astro 7 y React 19. Se corrigen las jerarquías de encabezados y contrastes, y se implementa el widget del asistente inteligente (\texttt{AssistantWidget.tsx}) con atajo global \texttt{Alt+A}, búsqueda semántica en lenguaje natural y anuncios por síntesis de voz mediante \texttt{aria-live="polite"}.
+  \item \textbf{Actividad 4: Evaluar el diseño con usuarios reales y re-auditorías técnicas:} Se ejecutan pruebas prácticas de tareas con una muestra de usuarios ciegos utilizando el lector de pantalla NVDA y se mide la usabilidad mediante el instrumento psicométrico estandarizado SUS (\textit{System Usability Scale}) \cite{brooke1996sus}. En paralelo, se realiza la re-auditoría automatizada con Google Lighthouse para verificar la mitigación de las barreras iniciales.
 \end{enumerate}
 
 La Figura~\ref{fig:flujo_iso9241_210} representa el flujo metodológico implementado conforme a la norma ISO 9241-210:2019.
@@ -102,10 +102,10 @@ La Figura~\ref{fig:flujo_iso9241_210} representa el flujo metodológico implemen
       thick
     }
   ]
-    \node [fase] (act1) {\textbf{Actividad 1}\\Contexto de uso y perfiles de discapacidad visual};
+    \node [fase] (act1) {\textbf{Actividad 1}\\Contexto de uso y navegación no visual (NVDA)};
     \node [fase, right=0.35cm of act1] (act2) {\textbf{Actividad 2}\\Requisitos funcionales, WCAG 2.2 y Asistente IA};
-    \node [fase, right=0.35cm of act2] (act3) {\textbf{Actividad 3}\\Desarrollo modular accesible (Astro + React)};
-    \node [fase, right=0.35cm of act3] (act4) {\textbf{Actividad 4}\\Evaluación con usuarios (SUS) y re-auditoría};
+    \node [fase, right=0.35cm of act2] (act3) {\textbf{Actividad 3}\\Desarrollo accesible y Asistente IA (Alt+A)};
+    \node [fase, right=0.35cm of act3] (act4) {\textbf{Actividad 4}\\Pruebas con personas ciegas (SUS) y re-auditoría};
 
     \path [linea] (act1) -- (act2);
     \path [linea] (act2) -- (act3);
@@ -121,7 +121,7 @@ La Figura~\ref{fig:flujo_iso9241_210} representa el flujo metodológico implemen
 \fuente{Adaptado de la norma internacional ISO 9241-210:2019 \cite{iso9241_210_2019}}
 
 \section{Técnicas e Instrumentos de Recolección y Evaluación}
-Para recopilar datos objetivos y reproducibles, se combinan herramientas automáticas de inspección con pruebas directas de usabilidad empírica con usuarios finales y lectores de pantalla.
+Para recopilar datos objetivos y reproducibles, se combinan herramientas automáticas de inspección con pruebas directas de usabilidad empírica con usuarios ciegos y lectores de pantalla.
 
 \subsection{Herramientas de Auditoría Técnica Automatizada}
 \begin{itemize}
@@ -130,16 +130,15 @@ Para recopilar datos objetivos y reproducibles, se combinan herramientas automá
 \end{itemize}
 
 \subsection{Protocolo de Pruebas de Usabilidad con Usuarios y Lector NVDA}
-Conforme a las recomendaciones de la literatura en HCI \cite{campoverde2020empirical,brooke1996sus}, se define un protocolo experimental con una muestra de usuarios con discapacidad visual (ceguera total y baja visión) para ejecutar tareas representativas del portal institucional:
+Conforme a las recomendaciones de la literatura en HCI \cite{campoverde2020empirical,brooke1996sus}, se define un protocolo experimental con una muestra de usuarios ciegos para ejecutar tres tareas académicas representativas en el portal:
 \begin{itemize}
-  \item \textbf{Tarea 1: Consulta de Malla Curricular y Asignaturas:} Localizar mediante teclado y lector NVDA la carrera de Ingeniería en Tecnologías de la Información, explorar el plan de estudios e identificar los prerrequisitos de una asignatura de nivel intermedio.
-  \item \textbf{Tarea 2: Localización y Consulta de Trámites Estudiantiles:} Acceder al módulo de trámites, expandir un acordeón explicativo (por ejemplo, solicitud de homologación o titulación) y verificar los requisitos sin desorientación auditiva.
-  \item \textbf{Tarea 3: Interacción con el Asistente Accesible con IA (\texttt{Alt+A}):} Abrir el asistente inteligente mediante el atajo de teclado, escribir una consulta en lenguaje natural (por ejemplo: ``¿cuántos créditos dura la carrera de TI?'') y verificar que la respuesta se anuncie fluidamente por el lector de pantalla sin pérdidas de foco.
-  \item \textbf{Tarea 4: Uso de la Barra de Herramientas de Accesibilidad:} Conmutar el modo de alto contraste y el aumento tipográfico, verificando la persistencia de las preferencias en la sesión.
+  \item \textbf{Tarea 1: Consulta de Malla Curricular y Asignaturas:} Localizar mediante teclado y lector NVDA una carrera de ingeniería (por ejemplo, Ingeniería Industrial o Tecnologías de la Información), explorar el plan de estudios e identificar los requisitos de una asignatura.
+  \item \textbf{Tarea 2: Localización y Consulta de Trámites Estudiantiles:} Acceder al módulo de trámites, expandir un acordeón explicativo (por ejemplo, justificación de faltas o titulación) y verificar los requisitos documentales sin desorientación auditiva.
+  \item \textbf{Tarea 3: Interacción con el Asistente Accesible por IA (\texttt{Alt+A}):} Abrir el asistente inteligente mediante el atajo de teclado, formular una consulta en lenguaje natural (por ejemplo: \textit{«Léeme la malla de Industrial»} o \textit{«¿Cuáles son los requisitos de titulación?»}) y comprobar que la respuesta se sintetice de manera concisa y se anuncie de inmediato por el lector de pantalla sin pérdidas de foco.
 \end{itemize}
 
 \subsection{Medición de Satisfacción: Escala de Usabilidad del Sistema (SUS)}
-Al finalizar las pruebas de tareas, cada participante diligencia el cuestionario psicométrico estandarizado SUS (\textit{System Usability Scale}) \cite{brooke1996sus}, compuesto por 10 ítems con escala Likert de 1 a 5. El instrumento genera un puntaje normalizado de 0 a 100 puntos, estableciéndose como meta institucional alcanzar un puntaje $\ge 80$ puntos (categoría de usabilidad ``Excelente'', Grado B+ o superior), lo que demuestra alta aceptación y autonomía operativa.
+Al finalizar las pruebas de tareas, cada participante diligencia el cuestionario psicométrico estandarizado SUS (\textit{System Usability Scale}) \cite{brooke1996sus}, compuesto por 10 ítems con escala Likert de 1 a 5. El instrumento genera un puntaje normalizado de 0 a 100 puntos, estableciéndose como meta institucional alcanzar un puntaje $\ge 80$ puntos (categoría de usabilidad ``Excelente'', Grado B+ o superior), lo que demuestra alta aceptación, rapidez de consulta y autonomía operativa.
 
 \section{Matriz de Indicadores y Criterios de Aceptación}
 Para contrastar el estado inicial empírico frente a los resultados finales alcanzados, la Tabla~\ref{tab:matriz_indicadores} formaliza la matriz de indicadores del proyecto.
@@ -169,9 +168,9 @@ Para contrastar el estado inicial empírico frente a los resultados finales alca
     \hline
     Anuncio dinámico con lector NVDA & Ausente / Incompleto & 100\,\% funcional & Regiones \texttt{aria-live="polite"} en widget \\
     \hline
-    Satisfacción del usuario (Escala SUS) & No evaluada (N/A) & $\ge$ 80 / 100 & Cuestionario SUS con usuarios reales \\
+    Satisfacción de usuarios ciegos (SUS) & No evaluada (N/A) & $\ge$ 80 / 100 & Cuestionario SUS con usuarios reales \\
     \hline
-    Éxito en tareas con personas ciegas & Parcial / Fricción & 100\,\% completadas & Pruebas empíricas de usabilidad \\
+    Éxito en tareas con personas ciegas & Parcial / Con fatiga & 100\,\% completadas & Pruebas prácticas de usabilidad \\
     \hline
   \end{tabular}
 \end{table}
@@ -179,7 +178,7 @@ Para contrastar el estado inicial empírico frente a los resultados finales alca
 \fuente{Elaboración propia a partir del diagnóstico empírico inicial y directrices WCAG 2.2}
 
 \section{Requerimientos del Proyecto}
-El proyecto acota sus especificaciones técnicas a los tres módulos prioritarios para garantizar un desarrollo consistente y plenamente evaluable.
+El proyecto acota sus especificaciones técnicas a los componentes fundamentales para garantizar un desarrollo viable y plenamente evaluable.
 
 \subsection{Requerimientos Funcionales (RF)}
 La Tabla~\ref{tab:req_funcionales} detalla los requerimientos funcionales desarrollados.
@@ -195,11 +194,11 @@ La Tabla~\ref{tab:req_funcionales} detalla los requerimientos funcionales desarr
     \hline
     \textbf{Código} & \textbf{Nombre del Requerimiento} & \textbf{Descripción Técnica Detallada} \\
     \hline
-    \textbf{RF01} & Módulo de Carreras y Mallas Curriculares Accesible & El sistema debe presentar las mallas curriculares de las carreras de ingeniería estructuradas semánticamente, permitiendo explorar niveles, asignaturas, códigos y prerrequisitos mediante navegación por teclado y lectura clara con lector de pantalla NVDA. \\
+    \textbf{RF01} & Módulo de Carreras y Mallas Curriculares Accesible & El sistema debe presentar las mallas curriculares de las tres carreras de la facultad (TI, Industrial y Eléctrica) estructuradas semánticamente, permitiendo explorar niveles, asignaturas, códigos y prerrequisitos mediante navegación por teclado y lectura clara con lector NVDA. \\
     \hline
     \textbf{RF02} & Módulo de Trámites Estudiantiles Accesible & El sistema debe organizar las solicitudes y guías de trámites en acordeones accesibles dotados de atributos \texttt{aria-expanded} y \texttt{aria-controls}, facilitando la consulta secuencial de pasos, plazos y requisitos documentales. \\
     \hline
-    \textbf{RF03} & Asistente Conversacional Inteligente con IA & La plataforma debe integrar un widget interactivo con IA (\texttt{AssistantWidget.tsx}) activable mediante atajo (\texttt{Alt+A}), capaz de responder en lenguaje natural preguntas sobre carreras y trámites, transmitiendo la respuesta a lectores de pantalla mediante \texttt{aria-live="polite"}. \\
+    \textbf{RF03} & Asistente de Navegación Accesible por IA & La plataforma debe integrar un widget interactivo con IA (\texttt{AssistantWidget.tsx}) activable mediante atajo (\texttt{Alt+A}), capaz de responder en lenguaje natural preguntas sobre mallas y trámites con resúmenes concisos, transmitiendo la respuesta a lectores de pantalla mediante \texttt{aria-live="polite"}. \\
     \hline
     \textbf{RF04} & Barra de Herramientas de Accesibilidad Visual & La interfaz debe proveer controles accesibles para conmutar modos de contraste (normal y alto contraste $\ge 7:1$) y aumentar el tamaño tipográfico hasta un 200\,\% sin desestructurar la maquetación visual. \\
     \hline
@@ -232,9 +231,9 @@ La Tabla~\ref{tab:req_no_funcionales} establece los criterios de calidad, rendim
     \hline
     \textbf{RNF03} & Rendimiento Frontend y Carga Eficiente & La arquitectura en Astro debe mantener un tiempo de primera pintura con contenido (\textit{First Contentful Paint}) inferior a 1.5 segundos en conexiones de banda ancha estándar. \\
     \hline
-    \textbf{RNF04} & Modularidad y Arquitectura de Componentes & Los componentes deben implementarse en React 19 y TypeScript, asegurando aislamiento de estilos mediante Tailwind CSS y bajo acoplamiento de código. \\
+    \textbf{RNF04} & Modularidad y Arquitectura de Componentes & Los componentes deben implementarse en React 19 y TypeScript, asegurando aislamiento de estilos mediante CSS modular y bajo acoplamiento de código. \\
     \hline
-    \textbf{RNF05} & Usabilidad Percibida Satisfactoria & La solución debe alcanzar una calificación promedio igual o superior a 80 puntos en la escala SUS tras las pruebas de interacción con usuarios con discapacidad visual. \\
+    \textbf{RNF05} & Usabilidad Percibida Satisfactoria & La solución debe alcanzar una calificación promedio igual o superior a 80 puntos en la escala SUS tras las pruebas de interacción con usuarios ciegos. \\
     \hline
   \end{tabular}
 \end{table}
@@ -246,17 +245,17 @@ La Tabla~\ref{tab:req_no_funcionales} establece los criterios de calidad, rendim
 La arquitectura de software se basa en el patrón de generación de sitios estáticos con islas interactivas (Astro 7 + React 19), estructurada en cuatro capas desacopladas:
 
 \begin{enumerate}
-  \item \textbf{Capa de Presentación y Semántica Accesible:} Compuesta por plantillas de maquetación en Astro que compilan HTML5 semántico puro (\texttt{<header>}, \texttt{<main>}, \texttt{<nav>}, \texttt{<section>}, \texttt{<footer>}), garantizando que el árbol de accesibilidad inicial sea interpretado instantáneamente por lectores de pantalla sin recargo de scripts de hidratación.
+  \item \textbf{Capa de Presentación y Semántica Accesible:} Compuesta por plantillas de maquetación en Astro que compilan HTML5 semántico puro (\texttt{<header>}, \texttt{<main>}, \texttt{<nav>}, \texttt{<section>}, \texttt{<footer>}), garantizando que el árbol de accesibilidad inicial sea interpretado instantáneamente por lectores de pantalla sin recargo de scripts innecesarios.
   \item \textbf{Capa de Interactividad e Islas Reactivas:} Componentes cliente especializados en React 19 que se hidratan bajo demanda (\texttt{client:load} o \texttt{client:visible}). Alberga el acordeón dinámico de trámites, las tarjetas de mallas curriculares y los controles de accesibilidad.
-  \item \textbf{Capa del Asistente Conversacional Inteligente con IA:} Componente interactivo (\texttt{AssistantWidget.tsx}) que encapsula la captura del atajo de teclado (\texttt{Alt+A}), el procesamiento semántico de consultas en lenguaje natural sobre las ofertas curriculares y trámites de la facultad, y la emisión de respuestas mediante una región activa con atributo \texttt{aria-live="polite"}.
+  \item \textbf{Capa del Asistente de Navegación Accesible por IA:} Componente interactivo (\texttt{AssistantWidget.tsx}) que encapsula la captura del atajo de teclado (\texttt{Alt+A}), el procesamiento semántico de consultas en lenguaje natural sobre las ofertas curriculares y trámites de la facultad, y la emisión de respuestas mediante una región activa con atributo \texttt{aria-live="polite"}.
   \item \textbf{Capa de Datos Estructurados:} Fuentes de datos locales y estáticas modeladas en TypeScript y serializadas en JSON para carreras, asignaturas, requisitos y preguntas frecuentes, permitiendo una actualización ágil de contenidos sin dependencia de servidores de bases de datos relacionales pesados.
 \end{enumerate}
 
-\subsection{Criterios de Interacción Accesible para Discapacidad Visual}
+\subsection{Criterios de Interacción Accesible para Personas Ciegas}
 \begin{itemize}
-  \item \textbf{Ratios de Contraste Cromático:} Cumplimiento estricto de una relación mínima de 4.5:1 en textos estándar y 3:1 en componentes interactivos, elevándose a ratios superiores a 7:1 en el modo de alto contraste.
-  \item \textbf{Indicador de Foco Continuo:} Contorno de foco de 3 px de grosor con separación visual (\textit{focus outline}) que nunca queda oculto por cabeceras fijas (cumpliendo los Criterios WCAG 2.4.11 y 2.4.12).
-  \item \textbf{Dimensiones de Controles:} Área táctil mínima de 24$\times$24 px en todos los botones y enlaces interactivos (Criterio WCAG 2.5.8).
+  \item \textbf{Respuesta Inmediata por Voz:} Al emitir una respuesta en el asistente con IA, esta es canalizada a través de la región \texttt{aria-live="polite"}, permitiendo que NVDA lea el mensaje inmediatamente sin forzar al usuario a buscar el texto con las flechas del teclado.
+  \item \textbf{Indicador de Foco Continuo y Sin Trampas:} Contorno de foco de 3 px de grosor con separación visual (\textit{focus outline}) que nunca queda oculto ni atrapado en el asistente (cumpliendo los Criterios WCAG 2.1.2, 2.4.11 y 2.4.12).
+  \item \textbf{Dimensiones de Controles:} Área mínima de interacción de 24$\times$24 px en todos los botones y enlaces (Criterio WCAG 2.5.8).
 \end{itemize}
 
 La Imagen~\ref{img:ejemplo_1} ilustra la distribución estructural y el flujo de navegación centrado en el usuario adoptado para el prototipo de la solución.
@@ -271,7 +270,7 @@ La Imagen~\ref{img:ejemplo_1} ilustra la distribución estructural y el flujo de
 \fuente{Diseño estructural del proyecto de titulación}
 
 \section{Cronograma de Actividades del Proyecto}
-La ejecución del proyecto de titulación abarca un periodo total de 16 semanas calendario (octubre de 2026 a enero de 2027), estructuradas de manera rigurosa conforme a las cuatro actividades de la norma ISO 9241-210. La Tabla~\ref{tab:cronograma} detalla la distribución temporal de actividades.
+La ejecución del proyecto de titulación abarca un periodo total de 16 semanas calendario (octubre de 2026 a enero de 2027), estructuradas conforme a las cuatro actividades de la norma ISO 9241-210. La Tabla~\ref{tab:cronograma} detalla la distribución temporal de actividades.
 
 \begin{table}[htbp]
   \centering
@@ -285,7 +284,7 @@ La ejecución del proyecto de titulación abarca un periodo total de 16 semanas 
     \textbf{Fases / Actividades (ISO 9241-210)} & \textbf{S1} & \textbf{S2} & \textbf{S3} & \textbf{S4} & \textbf{S5} & \textbf{S6} & \textbf{S7} & \textbf{S8} & \textbf{S9} & \textbf{S10} & \textbf{S11} & \textbf{S12} & \textbf{S13} & \textbf{S14} & \textbf{S15} & \textbf{S16} \\
     \hline
     \textbf{Actividad 1: Contexto y Diagnóstico} & & & & & & & & & & & & & & & & \\
-    Definición del contexto y perfiles de discapacidad visual & X & X & & & & & & & & & & & & & & \\
+    Definición del contexto y navegación de personas ciegas & X & X & & & & & & & & & & & & & & \\
     Auditoría empírica con Lighthouse v13.6.0 y NVDA & & X & X & & & & & & & & & & & & & \\
     \hline
     \textbf{Actividad 2: Requisitos y Especificación} & & & & & & & & & & & & & & & & \\
