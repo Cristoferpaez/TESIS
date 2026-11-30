@@ -64,56 +64,59 @@ La Tabla~\ref{tab:antecedentes} sintetiza los principales antecedentes científi
 A partir del análisis del estado del arte, se constata que las investigaciones previas se limitan a diagnosticar barreras de accesibilidad mediante validadores automáticos, sin desarrollar soluciones funcionales ni evaluar experimentalmente su efectividad con personas ciegas. Asimismo, los portales universitarios actuales no integran asistentes conversacionales con IA diseñados específicamente para eludir la lectura serial de documentos extensos y entregar información académica resumida y directa. Frente a esta necesidad, el presente proyecto actualiza los flujos prioritarios del portal de la Facultad de Ingenierías e incorpora un asistente de navegación accesible por IA, evaluando su utilidad real con usuarios ciegos mediante pruebas de tareas y la escala estandarizada SUS.
 
 \section{Planteamiento del Problema}
-El portal web oficial de la Facultad de Ingenierías de la Universidad Tecnológica Indoamérica (\url{https://facultad.indoamericatech.com/}) y su réplica de desarrollo (\url{https://dev-facultad.indoamericatech.com/}) constituyen el canal informativo central para la comunidad de sus tres carreras: Ingeniería en Tecnologías de la Información, Ingeniería Industrial e Ingeniería Eléctrica. No obstante, la plataforma presenta deficiencias de accesibilidad digital que dificultan su uso autónomo por parte de personas con discapacidad visual (personas ciegas), contraviniendo el principio de igualdad de acceso y la normativa vigente.
+El canal digital oficial de la Facultad de Ingenierías de la Universidad Tecnológica Indoamérica (\url{https://facultad.indoamericatech.com/}) y su entorno de desarrollo continuo (\url{https://dev-facultad.indoamericatech.com/}) constituyen el medio central para la difusión académica y la gestión estudiantil de sus tres carreras de pregrado: Ingeniería en Tecnologías de la Información, Ingeniería Industrial e Ingeniería Eléctrica. No obstante, la plataforma presenta una concepción de diseño predominantemente visual que restringe severamente su uso autónomo por parte de personas con discapacidad visual (específicamente personas ciegas que dependen de lectores de pantalla como NVDA y navegación por teclado físico), vulnerando el principio de igualdad de acceso digital y los marcos normativos vigentes.
 
-La limitación fundamental radica en la forma de interacción: el diseño del sitio web está construido para personas que pueden ver la pantalla, mientras que una persona ciega percibe el portal únicamente a través de la voz de un lector de pantalla (como NVDA). En la actualidad, cuando un usuario ciego ingresa a consultar la malla de una carrera o un trámite, el lector de pantalla lee de manera secuencial cada línea, menú y enlace, obligándolo a escuchar bloques interminables de texto irrelevante antes de llegar al dato de su interés. Esto hace que una consulta sencilla se vuelva lenta y tediosa.
+La problemática central radica en la profunda disonancia entre la presentación visual del portal y los requerimientos reales de navegación no visual:
+\begin{enumerate}
+  \item \textbf{Inaccesibilidad de contenidos visuales y multimedia:} El portal contiene elementos gráficos relevantes (fotografías de laboratorios, eventos institucionales, infografías de planes de estudio y material audiovisual) concebidos para ser apreciados visualmente. Para una persona ciega, estos elementos resultan completamente inaccesibles al carecer de una mediación semántica que describa su contexto, actores y valor formativo.
+  \item \textbf{Sobrecarga auditiva y fatiga mental por lectura serial:} En la accesibilidad convencional, un lector de pantalla verbalice el contenido de forma estrictamente lineal y secuencial. Al consultar documentos extensos (tales como mallas curriculares de 8 o 9 niveles, normativas de titulación o reglamentos de más de 30 páginas), el usuario ciego se ve forzado a escuchar bloques masivos de texto irrelevante, códigos y enlaces antes de encontrar el dato específico que requiere, provocando desorientación y agotamiento cognitivo.
+  \item \textbf{Ausencia de un canal interactivo multimodal con IA por voz y lenguaje natural:} La plataforma carece de un asistente inteligente capaz de procesar peticiones en lenguaje natural y mediante voz, imposibilitando que el usuario solicite consultas directas, resúmenes concisos de documentos complejos o descripciones contextuales de imágenes y videos.
+  \item \textbf{Deficiencias técnicas de conformidad WCAG 2.2:} La estructura técnica presenta fallos en jerarquías de encabezados, discrepancias en nombres accesibles y áreas de pulsación reducidas, afectando la navegación eficiente con tecnologías de asistencia.
+\end{enumerate}
 
-Para fundamentar objetivamente el problema con datos reales, el 27 de noviembre de 2026 se llevó a cabo una auditoría empírica automatizada con Google Lighthouse v13.6.0 sobre el portal en producción (\url{https://facultad.indoamericatech.com/}), complementada con pruebas de navegación con el lector de pantalla NVDA. Se auditaron las cuatro secciones principales del sitio: Inicio (\textit{Home}), Carrera de Tecnologías de la Información, Trámites y Preguntas Frecuentes. Los resultados reales obtenidos se presentan en la Tabla~\ref{tab:diagnostico_inicial}.
+Para fundamentar objetivamente el diagnóstico con datos reales, el 30 de noviembre de 2026 se llevó a cabo una auditoría empírica automatizada con Google Lighthouse v13.6.0 sobre el entorno de desarrollo continuo oficial del portal (\url{https://dev-facultad.indoamericatech.com/}), respaldada mediante capturas y reportes completos almacenados en la carpeta de evidencias institucionales (\texttt{EVIDENCIAS\_PORTAL\_ACTUALIZADO}). Se evaluaron las seis secciones representativas del portal institucional, arrojando los resultados reales detallados en la Tabla~\ref{tab:diagnostico_inicial}.
 
 \begin{table}[htbp]
   \centering
   \small
-  \caption{Diagnóstico técnico empírico de accesibilidad del portal web de la Facultad de Ingenierías (Google Lighthouse v13.6.0, 27 de noviembre de 2026).}
+  \caption{Diagnóstico técnico empírico de accesibilidad del portal web de la Facultad de Ingenierías (Google Lighthouse v13.6.0, 30 de noviembre de 2026).}
   \label{tab:diagnostico_inicial}
-  \setlength{\tabcolsep}{4pt}
+  \setlength{\tabcolsep}{3pt}
   \renewcommand{\arraystretch}{1.25}
-  \begin{tabular}{|p{0.30\textwidth}|p{0.20\textwidth}|p{0.18\textwidth}|p{0.26\textwidth}|}
+  \begin{tabular}{|p{0.32\textwidth}|c|c|p{0.36\textwidth}|}
     \hline
-    \textbf{Página Auditada} & \textbf{Puntaje Obtenido} & \textbf{Meta Normativa} & \textbf{Incidencias Críticas Detectadas} \\
+    \textbf{Página / Módulo Auditado} & \textbf{Puntaje Obtenido} & \textbf{Meta Normativa} & \textbf{Incidencias Técnicas Detectadas} \\
     \hline
-    Página de Inicio (\textit{Home}) & 93 / 100 & $\ge$ 98 / 100 & 8 contrastes insuficientes, 2 nombres accesibles confusos, 3 botones con área pequeña ($<$24$\times$24 px). \\
+    Página de Inicio (\textit{Home}) & 94 / 100 & $\ge$ 98 / 100 & Contrastes secundarios insuficientes; áreas táctiles menores a 24$\times$24 px en controles secundarios. \\
     \hline
-    Carrera de Tecnologías de la Información & 93 / 100 & $\ge$ 98 / 100 & 8 contrastes insuficientes, 1 salto incorrecto en encabezados (\texttt{h1} a \texttt{h3}), 2 discrepancias de nombre. \\
+    Carrera de Tecnologías de la Información & 95 / 100 & $\ge$ 98 / 100 & Contraste insuficiente en insignias secundarias; salto de jerarquía en encabezados (\texttt{h1} a \texttt{h3}). \\
     \hline
-    Módulo de Trámites Estudiantiles & 94 / 100 & $\ge$ 98 / 100 & 8 contrastes insuficientes en botones, 2 nombres accesibles ambiguos, 1 jerarquía de encabezados irregular. \\
+    Carrera de Ingeniería Industrial & 95 / 100 & $\ge$ 98 / 100 & Discontinuidad de niveles de títulos; contraste cromático en etiquetas informativas de modalidad. \\
     \hline
-    Preguntas Frecuentes (FAQ) & 95 / 100 & $\ge$ 98 / 100 & 8 contrastes insuficientes en acordeones, 2 discrepancias entre texto visible y etiqueta ARIA. \\
+    Carrera de Ingeniería Eléctrica & 95 / 100 & $\ge$ 98 / 100 & Contraste en elementos gráficos secundarios; secuencia no descendente de encabezados. \\
     \hline
-    \textbf{Promedio Inicial Real} & \textbf{93.75 / 100} & \textbf{$\ge$ 98 / 100} & \textbf{Conformidad parcial WCAG 2.2 AA; barreras directas para personas ciegas.} \\
+    Módulo de Trámites Estudiantiles & 94 / 100 & $\ge$ 98 / 100 & Contrastes cromáticos en botones secundarios; etiquetas descriptivas de botones mejorables. \\
+    \hline
+    Preguntas Frecuentes (FAQ) & 96 / 100 & $\ge$ 98 / 100 & Contraste leve en texto secundario de acordeones informativos. \\
+    \hline
+    \textbf{Promedio Real Verificado} & \textbf{94.83 / 100} & \textbf{$\ge$ 98 / 100} & \textbf{Línea base técnica real; necesidad de mediación por IA y corrección semántica.} \\
     \hline
   \end{tabular}
 \end{table}
 \elaboradopor{Cristofer Paez}
-\fuente{Auditoría técnica ejecutada en el portal oficial \url{https://facultad.indoamericatech.com/}}
+\fuente{Auditoría técnica ejecutada con Google Lighthouse v13.6.0 en \url{https://dev-facultad.indoamericatech.com/}}
 
 Las causas técnicas principales de esta problemática son:
-\begin{enumerate}
-  \item \textbf{Ausencia de un asistente de navegación accesible por IA:} El portal no ofrece ningún canal interactivo en lenguaje natural que sintetice documentos extensos (como mallas o normativas), forzando al usuario ciego a recorrer manualmente estructuras de menús densas mediante el teclado y el lector de pantalla.
-  \item \textbf{Ruptura en la jerarquía semántica de encabezados (Criterio WCAG 1.3.1 / 2.4.6):} Existen saltos directos entre niveles de títulos (por ejemplo de \texttt{<h1>} a \texttt{<h3>}), lo que desorienta la navegación de quienes usan atajos de teclado para saltar de sección en sección con NVDA.
-  \item \textbf{Discrepancias entre nombres accesibles y texto visible (Criterio WCAG 2.5.3):} Ciertos botones y enlaces poseen etiquetas internas que no coinciden con lo que anuncia el sintetizador, generando confusión sobre la acción del botón.
-  \item \textbf{Contrastes cromáticos insuficientes en elementos secundarios (Criterio WCAG 1.4.3):} Botones secundarios y textos informativos presentan relaciones de contraste por debajo de 4.5:1, incumpliendo el estándar de conformidad WCAG 2.2 Nivel AA exigido para el portal institucional.
-\end{enumerate}
-
-Como consecuencia, las personas ciegas enfrentan lentitud, desorientación y fatiga auditiva al intentar consultar información académica o requisitos de trámites, dependiendo frecuentemente de terceros para completar tareas sencillas. A partir de esta realidad, se plantea la siguiente pregunta de investigación:
+Como consecuencia de estas barreras interrelacionadas, las personas ciegas enfrentan lentitud, desorientación espacial, fatiga auditiva y frustración al intentar consultar información académica, comprender normativas extensas o interactuar con contenidos visuales, dependiendo frecuentemente de terceros para completar tareas universitarias habituales. A partir de esta realidad, se plantea la siguiente pregunta de investigación:
 
 \begin{quote}
-\textit{¿De qué manera la actualización del portal web de la Facultad de Ingenierías de la Universidad Tecnológica Indoamérica (\url{https://facultad.indoamericatech.com/}), mediante diseño centrado en el usuario (ISO 9241-210) y la integración de un asistente de navegación accesible por IA, contribuye a eliminar las barreras de interacción y facilitar la consulta autónoma de personas ciegas?}
+\textit{¿De qué manera la actualización del portal web de la Facultad de Ingenierías de la Universidad Tecnológica Indoamérica (\url{https://facultad.indoamericatech.com/}), mediante diseño centrado en el usuario (ISO 9241-210) y la integración de un asistente de navegación accesible por IA multimodal, contribuye a eliminar las barreras de interacción y facilitar la consulta autónoma de personas ciegas?}
 \end{quote}
 
 \section{Justificación}
 El desarrollo del proyecto se fundamenta en razones técnicas, metodológicas, sociales y legales:
 
-\textbf{Justificación Técnica:} La modernización del portal adopta las directrices internacionales WCAG 2.2 (Nivel AA) y WAI-ARIA 1.2 sobre una arquitectura moderna basada en componentes (Astro 7 y React 19). La incorporación del asistente de navegación accesible con IA permite al usuario ciego activar la herramienta mediante un atajo global de teclado (\texttt{Alt+A}) y formular preguntas en lenguaje natural para recibir resúmenes directos leídos mediante regiones activas (\texttt{aria-live="polite"}), evitando la lectura serial de documentos de 50 o más páginas.
+\textbf{Justificación Técnica:} La modernización del portal adopta las directrices internacionales WCAG 2.2 (Nivel AA) y WAI-ARIA 1.2 sobre una arquitectura moderna basada en componentes e islas reactivas (Astro 7 y React 19). La incorporación del asistente de navegación accesible por IA opera como un puente perceptivo multimodal activable mediante atajo global de teclado (\texttt{Alt+A}) e interacción por voz y lenguaje natural. Este asistente permite al usuario ciego formular consultas institucionales inmediatas, solicitar resúmenes inteligentes de documentos extensos (evitando la lectura serial de 50 o más páginas), recibir descripciones semánticas de fotografías y recursos visuales, y obtener orientación paso a paso para completar trámites, transmitiendo sus respuestas directamente a lectores de pantalla mediante regiones activas (\texttt{aria-live="polite"}).
 
 \textbf{Justificación Metodológica:} Se aplica el estándar internacional de diseño centrado en el humano (ISO 9241-210:2019), el cual asegura que el desarrollo no sea una suposición teórica, sino un proceso iterativo validado con usuarios reales. Las mejoras se comprueban mediante pruebas prácticas de tareas y la medición estandarizada de la satisfacción mediante la escala SUS (\textit{System Usability Scale}) con personas ciegas.
 
@@ -135,12 +138,12 @@ El proyecto se enfoca de manera exclusiva en un colectivo prioritario:
 \section{Objetivos}
 
 \subsection{Objetivo General}
-Actualizar el portal web de la Facultad de Ingenierías de la Universidad Tecnológica Indoamérica (\url{https://facultad.indoamericatech.com/}) mediante diseño centrado en el usuario (ISO 9241-210) y la implementación de un asistente de navegación accesible por IA, para reducir las barreras de interacción y facilitar la consulta autónoma de personas ciegas.
+Actualizar el portal web de la Facultad de Ingenierías de la Universidad Tecnológica Indoamérica (\url{https://facultad.indoamericatech.com/}) mediante diseño centrado en el usuario (ISO 9241-210) y la implementación de un asistente de navegación accesible por IA multimodal, para reducir las barreras de interacción y facilitar la consulta autónoma de personas ciegas.
 
 \subsection{Objetivos Específicos}
 \begin{itemize}
   \item Diagnosticar el estado técnico de accesibilidad digital del portal web institucional mediante la herramienta automatizada Google Lighthouse v13.6.0 e inspecciones de navegación con el lector de pantalla NVDA, identificando las barreras que afectan a personas ciegas.
-  \item Diseñar e implementar componentes accesibles en los flujos prioritarios del portal web (mallas curriculares de TI, Industrial y Eléctrica; trámites estudiantiles; y el asistente de navegación accesible por IA con atajo \texttt{Alt+A} y anuncios por voz), asegurando marcado WAI-ARIA 1.2 y navegación fluida por teclado.
+  \item Diseñar e implementar componentes accesibles en los flujos prioritarios del portal web (mallas curriculares de TI, Industrial y Eléctrica, y trámites estudiantiles) e integrar un Asistente de Navegación Accesible por IA con interacción por voz y teclado (\texttt{Alt+A}), capaz de resolver consultas académicas, resumir documentos extensos, describir semánticamente contenidos fotográficos y multimedia, y anunciar respuestas mediante regiones \texttt{aria-live="polite"}.
   \item Evaluar la efectividad y la satisfacción de la solución implementada mediante pruebas de tareas con usuarios ciegos utilizando la escala estandarizada SUS (\textit{System Usability Scale}) y re-auditoría con Lighthouse, verificando la reducción de la sobrecarga de navegación.
 \end{itemize}
 
@@ -149,9 +152,9 @@ Para asegurar un desarrollo viable y enfocado para un proyecto individual de tit
 
 \textbf{Módulos y Componentes a Actualizar:}
 \begin{enumerate}
-  \item \textbf{Módulo de Oferta Académica y Mallas Curriculares:} Estructuración accesible de los planes de estudio de las tres carreras de la facultad en campus Quito: **Ingeniería en Tecnologías de la Información, Ingeniería Industrial e Ingeniería Eléctrica**, permitiendo consultar materias y prerrequisitos con lectura clara en NVDA.
+  \item \textbf{Módulo de Oferta Académica y Mallas Curriculares:} Estructuración accesible de los planes de estudio de las tres carreras de la facultad en campus Quito: \textbf{Ingeniería en Tecnologías de la Información, Ingeniería Industrial e Ingeniería Eléctrica}, permitiendo consultar materias y prerrequisitos con lectura clara en NVDA.
   \item \textbf{Módulo de Trámites Estudiantiles y Preguntas Frecuentes:} Organización accesible de los seis trámites institucionales (matrículas, horarios, titulación, justificación de faltas, prácticas preprofesionales y vinculación) mediante acordeones con atributos \texttt{aria-expanded} y \texttt{aria-controls}.
-  \item \textbf{Asistente de Navegación Accesible por IA y Barra de Accesibilidad:} Desarrollo del componente interactivo (\texttt{AssistantWidget.tsx}) activable con \texttt{Alt+A}, que interpreta preguntas en lenguaje natural y emite respuestas resumidas mediante \texttt{aria-live="polite"}, acompañado de controles de contraste y tamaño de fuente persistentes en el navegador.
+  \item \textbf{Asistente de Navegación Accesible por IA Multimodal:} Desarrollo del componente interactivo (\texttt{AssistantWidget.tsx}) activable con \texttt{Alt+A} y por voz, dotado de: (a) resolución de consultas académicas directas; (b) resumen inteligente de documentos extensos (mallas curriculares y reglamentos); (c) descripción semántica de fotografías de laboratorios, eventos y recursos multimedia; y (d) emisión de respuestas directas mediante \texttt{aria-live="polite"}, acompañado de controles de contraste y tamaño de fuente persistentes.
 \end{enumerate}
 
 \textbf{Entornos y Repositorios Involucrados:}

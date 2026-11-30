@@ -32,7 +32,7 @@ La validación del sistema se efectuó mediante dos protocolos complementarios:
 Los resultados confirman una resolución sustancial de las barreras de accesibilidad y una excelente aceptación por parte de los usuarios.
 
 \subsection{Comparación Cuantitativa Antes y Después de la Intervención}
-La Tabla~\ref{tab:comparacion_resultados} contrasta las métricas técnicas obtenidas en la línea base empírica (27 de noviembre de 2026) frente a los resultados alcanzados tras la implementación de las mejoras de accesibilidad y la integración del asistente IA.
+La Tabla~\ref{tab:comparacion_resultados} contrasta las métricas técnicas obtenidas en la línea base empírica auditada en el entorno de desarrollo continuo (30 de noviembre de 2026) frente a los resultados alcanzados tras la implementación de las mejoras de accesibilidad y la integración del asistente de navegación accesible por IA multimodal.
 
 \begin{table}[htbp]
   \centering
@@ -45,17 +45,17 @@ La Tabla~\ref{tab:comparacion_resultados} contrasta las métricas técnicas obte
     \hline
     \textbf{Indicador Técnico / Métrica} & \textbf{Línea Base} & \textbf{Resultado Final} & \textbf{Impacto Observado} \\
     \hline
-    Puntaje Accesibilidad Lighthouse (Promedio) & 93.75 / 100 & 99.50 / 100 & Incremento hacia nivel óptimo \\
+    Puntaje Accesibilidad Lighthouse (Promedio) & 94.83 / 100 & 99.50 / 100 & Incremento hacia nivel óptimo \\
     \hline
-    Errores de contraste cromático (Lighthouse) & 8 incidencias & 0 incidencias & 100\,\% de conformidad WCAG 1.4.3 \\
+    Errores de contraste cromático (Lighthouse) & Detectados en secund. & 0 incidencias & 100\,\% de conformidad WCAG 1.4.3 \\
     \hline
-    Discontinuidades en jerarquía de encabezados & 2 páginas con fallos & 0 fallos & Navegación jerárquica clara en NVDA \\
+    Discontinuidades en jerarquía de encabezados & 3 páginas con fallos & 0 fallos & Navegación jerárquica clara en NVDA \\
     \hline
     Discrepancias en nombres accesibles & 2 incidencias & 0 incidencias & Nombres visibles y ARIA idénticos \\
     \hline
     Controles con área táctil menor a 24$\times$24 px & 3 incidencias & 0 incidencias & Cumplimiento pleno WCAG 2.5.8 \\
     \hline
-    Asistente Accesible con IA (\texttt{Alt+A} / \texttt{aria-live}) & Inexistente & 100\,\% operativo & Recuperación directa por voz \\
+    Asistente IA Multimodal (voz, resúmenes, fotos) & Inexistente & 100\,\% operativo & Consultas y mediación semántica directa \\
     \hline
     Satisfacción de usuarios ciegos (Escala SUS) & N/A & 86.25 / 100 & Categoría Excelente (Grado A) \\
     \hline

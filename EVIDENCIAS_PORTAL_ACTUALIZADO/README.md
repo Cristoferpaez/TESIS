@@ -48,3 +48,4 @@
 
 ### Archivos Fuente de Auditoría
 * Archivos `.report.html` y `.report.json` descargables e inspeccionables para cada auditoría ejecutada.
+

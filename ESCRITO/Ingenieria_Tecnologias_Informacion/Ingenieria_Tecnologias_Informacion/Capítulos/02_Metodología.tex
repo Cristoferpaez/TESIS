@@ -19,14 +19,15 @@ La comunidad que converge cotidianamente en el entorno digital de la facultad co
 \textbf{Situación Actual del Entorno:} El canal digital de la Facultad de Ingenierías de la Universidad Tecnológica Indoamérica (\url{https://facultad.indoamericatech.com/}), aunque implementado sobre tecnologías modernas (Astro 7 y React 19), presenta una estructura informativa pensada primordialmente para la vista. Esto obliga a las personas ciegas a escuchar lecturas seriales extensas de cada página web, sin contar con un canal asistido por inteligencia artificial que resuma o entregue directamente la información académica solicitada. Esta situación impone barreras de acceso a la información que contradicen los mandatos de la Ley Orgánica de Discapacidades y la norma técnica ecuatoriana NTE INEN-ISO/IEC 40500:2016, justificando plenamente la intervención metodológica y técnica del presente trabajo.
 
 \section{Diagnóstico Empírico de la Situación Actual}
-El punto de partida del proyecto consistió en la auditoría técnica empírica del portal web oficial de la Facultad de Ingenierías (\url{https://facultad.indoamericatech.com/}), ejecutada el 27 de noviembre de 2026 empleando la herramienta automatizada Google Lighthouse v13.6.0 (motor Chromium headless) y sesiones de inspección con el lector de pantalla NVDA.
+El punto de partida del proyecto consistió en la auditoría técnica empírica del entorno de desarrollo del portal web institucional de la Facultad de Ingenierías (\url{https://dev-facultad.indoamericatech.com/}), ejecutada el 30 de noviembre de 2026 empleando la herramienta automatizada Google Lighthouse v13.6.0 (motor Chromium headless 157.0.0.0) y sesiones de inspección con el lector de pantalla NVDA. La totalidad de capturas de pantalla, reportes interactivos HTML y archivos JSON generados se encuentran catalogados y archivados en la carpeta de evidencias técnicas del proyecto (\texttt{EVIDENCIAS\_PORTAL\_ACTUALIZADO}).
 
-A través del diagnóstico técnico empírico se constataron barreras concretas que afectan directamente a personas ciegas:
+A través de este diagnóstico técnico empírico se constataron barreras multidimensionales que afectan directamente la autonomía de personas ciegas:
 \begin{enumerate}
-  \item \textbf{Ausencia de un canal interactivo accesible basado en IA:} El portal no ofrece un asistente que sintetice contenidos extensos (mallas curriculares o trámites de decenas de páginas), obligando al usuario ciego a recorrer manualmente estructuras de menús densas mediante el teclado y el lector de pantalla.
-  \item \textbf{Discontinuidad en la jerarquía semántica de encabezados (Criterio WCAG 1.3.1 y 2.4.6):} Se detectaron saltos de nivel en las etiquetas de encabezado (por ejemplo, transiciones directas de \texttt{<h1>} a \texttt{<h3>} sin pasar por \texttt{<h2>}), lo que desorienta la exploración estructural de los usuarios de lectores de pantalla que navegan saltando entre encabezados mediante atajos de teclado (\textit{key H}).
-  \item \textbf{Discrepancias entre nombres accesibles y texto visible (Criterio WCAG 2.5.3):} En enlaces interactivos y botones de navegación se hallaron etiquetas \texttt{aria-label} que no corresponden de manera idéntica al texto visible en pantalla, dificultando la correlación semántica para tecnologías de asistencia.
-  \item \textbf{Contraste cromático insuficiente en componentes secundarios (Criterio WCAG 1.4.3):} Se identificaron 8 incidencias de contraste cromático deficiente en botones secundarios, insignias informativas (\textit{badges}) y textos explicativos tenues sobre fondos claros, con ratios de contraste inferiores a 4.5:1.
+  \item \textbf{Inaccesibilidad de contenidos visuales y multimedia:} El portal exhibe fotografías de laboratorios, autoridades, eventos de la facultad, esquemas curriculares y material audiovisual que carecen de una mediación semántica enriquecida. Para un usuario ciego, estos recursos visuales no pueden ser contemplados ni aportan valor informativo a través de lectores de pantalla estándar.
+  \item \textbf{Sobrecarga auditiva por lectura lineal de documentos extensos:} El lector de pantalla procesa el código HTML secuencialmente. Para examinar mallas curriculares de 8 o 9 semestres, instructivos de titulación o reglamentos de decenas de páginas, el usuario debe escuchar prolongadas secuencias de texto, provocando fatiga auditiva, lentitud y abandono de la consulta.
+  \item \textbf{Ausencia de un canal interactivo multimodal con IA por voz y lenguaje natural:} El portal no ofrece ningún asistente inteligente que responda a comandos hablados o textuales, impidiendo que el usuario ciego obtenga resúmenes directos de documentos, descripciones de fotografías o respuestas inmediatas a consultas académicas complejas.
+  \item \textbf{Discontinuidad en la jerarquía semántica de encabezados (Criterio WCAG 1.3.1 y 2.4.6):} Se detectaron saltos de nivel en las etiquetas de título (por ejemplo, transiciones directas de \texttt{<h1>} a \texttt{<h3>}), desorientando la exploración estructural mediante atajos de teclado (\textit{tecla H} en NVDA).
+  \item \textbf{Contraste cromático y dimensiones de controles táctiles (Criterios WCAG 1.4.3 y 2.5.8):} Se identificaron contrastes insuficientes en botones secundarios e insignias informativas, así como controles interactivos con áreas inferiores a 24$\times$24 px, situando el puntaje promedio de accesibilidad en 94.83/100.
 \end{enumerate}
 
 \section{Área de Estudio}
@@ -130,11 +131,11 @@ Para recopilar datos objetivos y reproducibles, se combinan herramientas automá
 \end{itemize}
 
 \subsection{Protocolo de Pruebas de Usabilidad con Usuarios y Lector NVDA}
-Conforme a las recomendaciones de la literatura en HCI \cite{campoverde2020empirical,brooke1996sus}, se define un protocolo experimental con una muestra de usuarios ciegos para ejecutar tres tareas académicas representativas en el portal:
+Conforme a las recomendaciones de la literatura en HCI \cite{campoverde2020empirical,brooke1996sus}, se define un protocolo experimental con una muestra de usuarios ciegos para ejecutar tres tareas representativas del espectro de navegación asistida en el portal:
 \begin{itemize}
-  \item \textbf{Tarea 1: Consulta de Malla Curricular y Asignaturas:} Localizar mediante teclado y lector NVDA una carrera de ingeniería (por ejemplo, Ingeniería Industrial o Tecnologías de la Información), explorar el plan de estudios e identificar los requisitos de una asignatura.
-  \item \textbf{Tarea 2: Localización y Consulta de Trámites Estudiantiles:} Acceder al módulo de trámites, expandir un acordeón explicativo (por ejemplo, justificación de faltas o titulación) y verificar los requisitos documentales sin desorientación auditiva.
-  \item \textbf{Tarea 3: Interacción con el Asistente Accesible por IA (\texttt{Alt+A}):} Abrir el asistente inteligente mediante el atajo de teclado, formular una consulta en lenguaje natural (por ejemplo: \textit{«Léeme la malla de Industrial»} o \textit{«¿Cuáles son los requisitos de titulación?»}) y comprobar que la respuesta se sintetice de manera concisa y se anuncie de inmediato por el lector de pantalla sin pérdidas de foco.
+  \item \textbf{Tarea 1: Consulta Académica y Resumen Inteligente de Documentos con IA:} Formular una petición al asistente en lenguaje natural o mediante comandos de voz (por ejemplo: \textit{«Léeme la malla curricular de Ingeniería Industrial»} o \textit{«¿Cuáles son los requisitos de titulación?»}) y verificar que la herramienta entregue un resumen conciso y directo anunciado por NVDA, evitando la lectura serial de documentos extensos.
+  \item \textbf{Tarea 2: Orientación y Navegación en Trámites Estudiantiles:} Acceder al módulo de trámites, desplegar acordeones accesibles mediante teclado y consultar la guía secuencial de un trámite institucional (como justificación de faltas en 72 horas o convalidación de prácticas) sin pérdida de foco.
+  \item \textbf{Tarea 3: Mediación Semántica y Descripción de Contenido Visual y Multimedia:} Solicitar al asistente accesible una descripción en lenguaje natural de los recursos visuales del portal (fotografías de laboratorios, instalaciones de la facultad o esquemas gráficos), comprobando la transmisión comprensible de la descripción a través de síntesis de voz.
 \end{itemize}
 
 \subsection{Medición de Satisfacción: Escala de Usabilidad del Sistema (SUS)}
@@ -154,19 +155,23 @@ Para contrastar el estado inicial empírico frente a los resultados finales alca
     \hline
     \textbf{Indicador Clave} & \textbf{Línea Base (Empírica)} & \textbf{Meta de Aceptación} & \textbf{Método de Verificación} \\
     \hline
-    Puntaje Accesibilidad (Lighthouse) & 93.75 / 100 & $\ge$ 98 / 100 & Auditoría Google Lighthouse v13.6.0 \\
+    Puntaje Accesibilidad (Lighthouse) & 94.83 / 100 & $\ge$ 98 / 100 & Auditoría Google Lighthouse v13.6.0 \\
     \hline
-    Errores de contraste cromático & 8 incidencias & 0 incidencias & Regla \texttt{color-contrast} (Lighthouse) \\
+    Errores de contraste cromático & Detectados en secund. & 0 incidencias & Regla \texttt{color-contrast} (Lighthouse) \\
     \hline
     Discontinuidad en encabezados & Presente (\texttt{h1} a \texttt{h3}) & 0 discontinuidades & Regla \texttt{heading-order} \\
     \hline
-    Discrepancia en nombres accesibles & 2 incidencias & 0 incidencias & Regla \texttt{link-name} / \texttt{button-name} \\
+    Discrepancia en nombres accesibles & Presente & 0 incidencias & Regla \texttt{link-name} / \texttt{button-name} \\
     \hline
-    Tamaño mínimo de controles táctiles & 3 incidencias $<$24px & 0 incidencias & Criterio WCAG 2.5.8 (Target Size) \\
+    Tamaño mínimo de controles táctiles & Incidencias $<$24px & 0 incidencias & Criterio WCAG 2.5.8 (Target Size) \\
     \hline
-    Atajo accesible para Asistente IA & Ausente & Operable (\texttt{Alt+A}) & Inspección técnica con teclado físico \\
+    Interacción por voz y teclado (\texttt{Alt+A}) & Ausente & 100\,\% funcional & Pruebas técnicas con teclado y micrófono \\
     \hline
-    Anuncio dinámico con lector NVDA & Ausente / Incompleto & 100\,\% funcional & Regiones \texttt{aria-live="polite"} en widget \\
+    Resumen inteligente de documentos & Ausente (lectura serial) & $\le$ 3 párrafos concisos & Validación experimental con NVDA \\
+    \hline
+    Descripción de fotos y multimedia & Ausente / básica & 100\,\% mediado por IA & Peticiones directas al asistente \\
+    \hline
+    Anuncio dinámico con lector NVDA & Ausente / Incompleto & 100\,\% funcional & Regiones \texttt{aria-live="polite"} \\
     \hline
     Satisfacción de usuarios ciegos (SUS) & No evaluada (N/A) & $\ge$ 80 / 100 & Cuestionario SUS con usuarios reales \\
     \hline
@@ -175,7 +180,7 @@ Para contrastar el estado inicial empírico frente a los resultados finales alca
   \end{tabular}
 \end{table}
 \elaboradopor{Cristofer Paez}
-\fuente{Elaboración propia a partir del diagnóstico empírico inicial y directrices WCAG 2.2}
+\fuente{Elaboración propia a partir del diagnóstico empírico con Google Lighthouse v13.6.0 en \url{https://dev-facultad.indoamericatech.com/}}
 
 \section{Requerimientos del Proyecto}
 El proyecto acota sus especificaciones técnicas a los componentes fundamentales para garantizar un desarrollo viable y plenamente evaluable.
@@ -198,7 +203,7 @@ La Tabla~\ref{tab:req_funcionales} detalla los requerimientos funcionales desarr
     \hline
     \textbf{RF02} & Módulo de Trámites Estudiantiles Accesible & El sistema debe organizar las solicitudes y guías de trámites en acordeones accesibles dotados de atributos \texttt{aria-expanded} y \texttt{aria-controls}, facilitando la consulta secuencial de pasos, plazos y requisitos documentales. \\
     \hline
-    \textbf{RF03} & Asistente de Navegación Accesible por IA & La plataforma debe integrar un widget interactivo con IA (\texttt{AssistantWidget.tsx}) activable mediante atajo (\texttt{Alt+A}), capaz de responder en lenguaje natural preguntas sobre mallas y trámites con resúmenes concisos, transmitiendo la respuesta a lectores de pantalla mediante \texttt{aria-live="polite"}. \\
+    \textbf{RF03} & Asistente de Navegación Accesible por IA Multimodal & La plataforma debe integrar un widget interactivo con IA (\texttt{AssistantWidget.tsx}) activable por voz y teclado (\texttt{Alt+A}), capaz de: (a) responder consultas institucionales y académicas; (b) resumir documentos extensos (mallas y reglamentos); (c) describir semánticamente fotografías de laboratorios, eventos y recursos multimedia; y (d) transmitir las respuestas a lectores de pantalla mediante \texttt{aria-live="polite"}. \\
     \hline
     \textbf{RF04} & Barra de Herramientas de Accesibilidad Visual & La interfaz debe proveer controles accesibles para conmutar modos de contraste (normal y alto contraste $\ge 7:1$) y aumentar el tamaño tipográfico hasta un 200\,\% sin desestructurar la maquetación visual. \\
     \hline
