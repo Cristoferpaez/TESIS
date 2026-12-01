@@ -13,7 +13,7 @@
 \contentsline {section}{\numberline {1.7}Fundamentación Teórica}{28}{section.1.7}%
 \contentsline {subsection}{\numberline {1.7.1}Accesibilidad Web y Pautas WCAG 2.2}{28}{subsection.1.7.1}%
 \contentsline {subsection}{\numberline {1.7.2}Diseño Centrado en el Humano (ISO 9241-210) y Escala SUS}{28}{subsection.1.7.2}%
-\contentsline {subsection}{\numberline {1.7.3}Navegación No Visual, Lectores de Pantalla e IA Conversacional}{28}{subsection.1.7.3}%
+\contentsline {subsection}{\numberline {1.7.3}Navegación No Visual, Lectores de Pantalla e IA Conversacional}{29}{subsection.1.7.3}%
 \contentsline {chapter}{\numberline {II}Metodología}{30}{chapter.2}%
 \contentsline {section}{\numberline {2.1}Contextualización}{30}{section.2.1}%
 \contentsline {section}{\numberline {2.2}Diagnóstico Empírico de la Situación Actual}{31}{section.2.2}%

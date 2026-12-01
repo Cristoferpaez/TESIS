@@ -168,13 +168,20 @@ Actualizar el portal web de la Facultad de Ingenierías de la Universidad Indoam
 \section{Alcance del Proyecto}
 El proyecto se desarrolla de forma individual en el periodo octubre de 2026 -- enero de 2027 y se delimita a los siguientes componentes:
 
-\textbf{Módulos y Rutas Intervenidas (6 páginas prioritarias):}
+\textbf{Las 6 Páginas Prioritarias Intervenidas:}
 \begin{enumerate}
-  \item \textbf{Página de Inicio (\texttt{/}) y Estructura Global:} Corrección de contrastes secundarios, áreas táctiles mínimas ($\ge 24\times 24$ px), coincidencia de nombres accesibles en el pie de página (\texttt{footer\_\_logo}) y enlace de salto al contenido principal (\textit{Skip Link}).
-  \item \textbf{Módulo de Oferta Académica y Mallas Curriculares (\texttt{/carreras/ingenieria-ti}, \texttt{/carreras/ingenieria-industrial}, \texttt{/carreras/ingenieria-electrica}):} Corrección de saltos de encabezados (\texttt{h2} a \texttt{h4}) y estructuración semántica clara de las tres carreras de la facultad en campus Quito para navegación eficiente en NVDA.
-  \item \textbf{Módulo de Trámites Estudiantiles y Preguntas Frecuentes (\texttt{/tramites}, \texttt{/faq}):} Normalización de jerarquías de títulos, contraste cromático en filtros y tarjetas, y acordeones accesibles con \texttt{aria-expanded} y \texttt{aria-controls} para los seis trámites institucionales (matrículas, horarios, titulación, justificación de faltas, prácticas preprofesionales y vinculación).
-  \item \textbf{Asistente de Navegación Accesible por IA Multimodal (\texttt{AssistantWidget.tsx}):} Componente interactivo activable con \texttt{Alt+A} y dictado por voz (Web Speech API), diseñado para responder consultas académicas, resumir información de mallas y reglamentos, describir semánticamente contenidos visuales y emitir respuestas vía \texttt{aria-live="polite"} con enlaces verificables a las secciones oficiales del portal.
+  \item \textbf{Página de Inicio (\texttt{/}) y Estructura Global:} Corrección de 6 incidencias de contraste secundario, ampliación de 3 áreas táctiles menores a 24$\times$24 px, alineación del nombre accesible en el pie de página (\texttt{footer\_\_logo}) y verificación del enlace de salto al contenido principal (\textit{Skip Link}).
+  \item \textbf{Carrera de Ingeniería en Tecnologías de la Información (\texttt{/carreras/ingenieria-ti}):} Corrección de 3 contrastes secundarios, normalización del salto de encabezados (\texttt{h2} a \texttt{h4}), aislamiento de figuras 3D decorativas (\texttt{aria-hidden="true"}) y estructuración semántica del plan de estudios para NVDA.
+  \item \textbf{Carrera de Ingeniería Industrial (\texttt{/carreras/ingenieria-industrial}):} Corrección de 3 contrastes en insignias y títulos secundarios, corrección del salto de encabezados (\texttt{h2} a \texttt{h4}) y lectura estructurada de la malla curricular de 9 semestres.
+  \item \textbf{Carrera de Ingeniería Eléctrica (\texttt{/carreras/ingenieria-electrica}):} Corrección de 3 contrastes cromáticos, normalización de la secuencia descendente de encabezados (\texttt{h2} a \texttt{h4}) y accesibilidad semántica de sus contenidos de carrera.
+  \item \textbf{Módulo de Trámites Estudiantiles (\texttt{/tramites}):} Corrección de 8 incidencias de contraste en filtros y tarjetas, normalización del salto de encabezados (\texttt{h1} a \texttt{h3}) y soporte accesible para los seis trámites institucionales (matrículas, horarios, titulación, justificación de faltas, prácticas preprofesionales y vinculación).
+  \item \textbf{Preguntas Frecuentes (\texttt{/faq}):} Corrección del contraste en indicadores de sección y verificación de acordeones accesibles con atributos \texttt{aria-expanded} y \texttt{aria-controls}.
 \end{enumerate}
+
+\textbf{Componente Transversal Integrado en las 6 Páginas:}
+\begin{itemize}
+  \item \textbf{Asistente de Navegación Accesible por IA Multimodal (\texttt{AssistantWidget.tsx}):} Componente interactivo presente en todo el portal, activable con \texttt{Alt+A} y dictado por voz (Web Speech API), diseñado para responder consultas académicas, resumir información de mallas y reglamentos, describir semánticamente contenidos visuales y emitir respuestas vía \texttt{aria-live="polite"} con enlaces verificables a las secciones oficiales del portal.
+\end{itemize}
 
 \textbf{Entornos y Repositorios Involucrados:}
 \begin{itemize}

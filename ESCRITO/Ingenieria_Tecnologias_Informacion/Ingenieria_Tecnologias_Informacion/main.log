@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.10.21)  1 DEC 2026 07:38
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.10.21)  1 DEC 2026 09:18
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1519,42 +1519,42 @@ ierias$[]\OT1/minntx/m/n/12 ) y con
 LaTeX Font Info:    Font shape `OT1/ntxtt/b/n' will be
 (Font)              scaled to size 12.0pt on input line 173.
 
-Overfull \hbox (44.05132pt too wide) in paragraph at lines 174--175
-[]\OT1/ntxtlf/b/n/12 M[]odu-lo de Ofer-ta Acad[]emi-ca y Ma-llas Cu-rri-cu-la-r
-es (\OT1/ntxtt/b/n/12 /carreras/ingenieria-ti\OT1/ntxtlf/b/n/12 ,
+Overfull \hbox (65.23123pt too wide) in paragraph at lines 174--175
+[]\OT1/ntxtlf/b/n/12 Carrera de In-ge-nier[]^^Pa en Tec-no-log[]^^Pas de la In-
+for-ma-ci[]on (\OT1/ntxtt/b/n/12 /carreras/ingenieria-ti\OT1/ntxtlf/b/n/12 ):
  []
 
 
-Overfull \hbox (28.1285pt too wide) in paragraph at lines 174--175
-\OT1/ntxtt/b/n/12 /carreras/ingenieria-industrial\OT1/ntxtlf/b/n/12 , \OT1/ntxt
-t/b/n/12 /carreras/ingenieria-electrica\OT1/ntxtlf/b/n/12 ):
+Overfull \hbox (3.15543pt too wide) in paragraph at lines 175--176
+[]\OT1/ntxtlf/b/n/12 Carrera de In-ge-nier[]^^Pa In-dus-trial (\OT1/ntxtt/b/n/1
+2 /carreras/ingenieria-industrial\OT1/ntxtlf/b/n/12 ):
  []
 
-
-Overfull \hbox (31.61816pt too wide) in paragraph at lines 176--177
+[26]
+Overfull \hbox (31.61816pt too wide) in paragraph at lines 183--184
 []\OT1/ntxtlf/b/n/12 Asistente de Na-ve-ga-ci[]on Ac-ce-si-ble por IA Mul-ti-mo
 -dal (\OT1/ntxtt/b/n/12 AssistantWidget.tsx\OT1/ntxtlf/b/n/12 ):
  []
 
-[26]
-Overfull \hbox (10.49898pt too wide) in paragraph at lines 181--182
+
+Overfull \hbox (10.49898pt too wide) in paragraph at lines 188--189
 []\OT1/minntx/m/n/12 Repositorio ofi-cial del soft-wa-re: []$\OT1/ntxtt/m/n/12 
 https : / / github . com / indoamerica-[]tech /
  []
 
 
-Overfull \hbox (57.48729pt too wide) in paragraph at lines 182--183
+Overfull \hbox (57.48729pt too wide) in paragraph at lines 189--190
 []\OT1/minntx/m/n/12 Entorno de de-sa-rro-llo con-ti-nuo (CI/CD): []$\OT1/ntxtt
 /m/n/12 https : / / dev-[]facultad . indoamericatech .
  []
 
 
-Overfull \hbox (70.19096pt too wide) in paragraph at lines 183--184
+Overfull \hbox (70.19096pt too wide) in paragraph at lines 190--191
 []\OT1/minntx/m/n/12 Entorno de pro-duc-ci[]on ins-ti-tu-cio-nal (re-fe-ren-cia
 ): []$\OT1/ntxtt/m/n/12 https : / / facultad . indoamericatech .
  []
 
-[27]) (./Capítulos/02_Metodología.tex [28] [29]
+[27] [28]) (./Capítulos/02_Metodología.tex [29]
 Cap\'{\i }tulo II.
 [30
 
@@ -1791,7 +1791,7 @@ LaTeX Font Info:    Font shape `OT1/ntxtlf/b/n' will be
 (Font)              scaled to size 8.0pt on input line 386.
 ) (./Capítulos/03_Implementación.tex [42] [43]
 Cap\'{\i }tulo III.
-<Capítulos/img/01_portal_inicio_home.png, id=725, 1445.4pt x 903.375pt>
+<Capítulos/img/01_portal_inicio_home.png, id=727, 1445.4pt x 903.375pt>
 File: Capítulos/img/01_portal_inicio_home.png Graphic file (type png)
 <use Capítulos/img/01_portal_inicio_home.png>
 Package pdftex.def Info: Capítulos/img/01_portal_inicio_home.png  used on inpu
@@ -1799,7 +1799,7 @@ t line 15.
 (pdftex.def)             Requested size: 350.5399pt x 219.08885pt.
 Package hyperref Info: bookmark level for unknown imagen defaults to 0 on input
  line 16.
-<Capítulos/img/09_portal_asistente_ia_respuesta_malla.png, id=727, 1445.4pt x 
+<Capítulos/img/09_portal_asistente_ia_respuesta_malla.png, id=729, 1445.4pt x 
 903.375pt>
 File: Capítulos/img/09_portal_asistente_ia_respuesta_malla.png Graphic file (t
 ype png)
@@ -1827,13 +1827,13 @@ el ar-te AS-CII de-co-ra-ti-vo in-cor-po-ren \OT1/ntxtt/m/n/12 aria-hidden="tru
 e"
  []
 
-<Capítulos/img/captura_lh_inicio.png, id=790, 1284.8pt x 1104.125pt>
+<Capítulos/img/captura_lh_inicio.png, id=792, 1284.8pt x 1104.125pt>
 File: Capítulos/img/captura_lh_inicio.png Graphic file (type png)
 <use Capítulos/img/captura_lh_inicio.png>
 Package pdftex.def Info: Capítulos/img/captura_lh_inicio.png  used on input li
 ne 94.
 (pdftex.def)             Requested size: 310.70361pt x 267.00027pt.
-<Capítulos/img/captura_lh_carrera_ti.png, id=791, 1284.8pt x 1104.125pt>
+<Capítulos/img/captura_lh_carrera_ti.png, id=793, 1284.8pt x 1104.125pt>
 File: Capítulos/img/captura_lh_carrera_ti.png Graphic file (type png)
 <use Capítulos/img/captura_lh_carrera_ti.png>
 Package pdftex.def Info: Capítulos/img/captura_lh_carrera_ti.png  used on inpu
@@ -2052,27 +2052,27 @@ Underfull \hbox (badness 10000) in paragraph at lines 27--27
 on-index\OT1/ntxtlf/m/n/8 );
  []
 
-<Capítulos/img/captura_lh_carrera_industrial.png, id=872, 1284.8pt x 1104.125p
+<Capítulos/img/captura_lh_carrera_industrial.png, id=874, 1284.8pt x 1104.125p
 t>
 File: Capítulos/img/captura_lh_carrera_industrial.png Graphic file (type png)
 <use Capítulos/img/captura_lh_carrera_industrial.png>
 Package pdftex.def Info: Capítulos/img/captura_lh_carrera_industrial.png  used
  on input line 42.
 (pdftex.def)             Requested size: 187.21962pt x 160.87743pt.
-<Capítulos/img/captura_lh_carrera_electrica.png, id=873, 1284.8pt x 1104.125pt
+<Capítulos/img/captura_lh_carrera_electrica.png, id=875, 1284.8pt x 1104.125pt
 >
 File: Capítulos/img/captura_lh_carrera_electrica.png Graphic file (type png)
 <use Capítulos/img/captura_lh_carrera_electrica.png>
 Package pdftex.def Info: Capítulos/img/captura_lh_carrera_electrica.png  used 
 on input line 43.
 (pdftex.def)             Requested size: 187.21962pt x 160.87743pt.
-<Capítulos/img/captura_lh_tramites.png, id=874, 1284.8pt x 1104.125pt>
+<Capítulos/img/captura_lh_tramites.png, id=876, 1284.8pt x 1104.125pt>
 File: Capítulos/img/captura_lh_tramites.png Graphic file (type png)
 <use Capítulos/img/captura_lh_tramites.png>
 Package pdftex.def Info: Capítulos/img/captura_lh_tramites.png  used on input 
 line 54.
 (pdftex.def)             Requested size: 187.21962pt x 160.87743pt.
-<Capítulos/img/captura_lh_faq.png, id=875, 1284.8pt x 1104.125pt>
+<Capítulos/img/captura_lh_faq.png, id=877, 1284.8pt x 1104.125pt>
 File: Capítulos/img/captura_lh_faq.png Graphic file (type png)
 <use Capítulos/img/captura_lh_faq.png>
 Package pdftex.def Info: Capítulos/img/captura_lh_faq.png  used on input line 
@@ -2099,9 +2099,9 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: C95FC2A479E70D9396BE9C88EA96CB67;14382.
  ) 
 Here is how much of TeX's memory you used:
- 32335 strings out of 467050
- 581658 string characters out of 5410549
- 1256952 words of memory out of 5000000
+ 32337 strings out of 467050
+ 581672 string characters out of 5410549
+ 1256953 words of memory out of 5000000
  60842 multiletter control sequences out of 15000+600000
  729672 words of font info for 217 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
@@ -2119,10 +2119,10 @@ fb><c:/texlive/2026/texmf-dist/fonts/type1/public/newtx/ztmb.pfb><c:/texlive/20
 26/texmf-dist/fonts/type1/public/newtx/ztmbi.pfb><c:/texlive/2026/texmf-dist/fo
 nts/type1/public/newtx/ztmr.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/
 newtx/ztmri.pfb>
-Output written on main.pdf (63 pages, 2469689 bytes).
+Output written on main.pdf (63 pages, 2470490 bytes).
 PDF statistics:
- 1027 PDF objects out of 1200 (max. 8388607)
- 911 compressed objects within 10 object streams
- 244 named destinations out of 1000 (max. 500000)
+ 1029 PDF objects out of 1200 (max. 8388607)
+ 913 compressed objects within 10 object streams
+ 246 named destinations out of 1000 (max. 500000)
  474 words of extra memory for PDF output out of 10000 (max. 10000000)
 
