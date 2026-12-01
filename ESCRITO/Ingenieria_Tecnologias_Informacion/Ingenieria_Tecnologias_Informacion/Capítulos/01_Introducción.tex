@@ -2,203 +2,217 @@
 \label{chap:introduccion}
 
 \section{Contextualización}
-La transformación digital en las instituciones de educación superior ha consolidado a los portales web como canales fundamentales para la difusión académica, la gestión de trámites estudiantiles y la vinculación con la sociedad \cite{almarashdeh2020portals}. A través de estos entornos digitales, la comunidad universitaria consulta mallas curriculares, requisitos de titulación, cronogramas y calendarios de estudio sin restricciones geográficas. No obstante, la existencia de una plataforma web no garantiza que todos los usuarios puedan acceder a su información en igualdad de condiciones, especialmente cuando el diseño está concebido casi exclusivamente desde una perspectiva visual.
+La transformación digital en las instituciones de educación superior ha consolidado a los portales web como canales fundamentales para la difusión académica, la gestión de trámites estudiantiles y la vinculación con la sociedad \cite{almarashdeh2020portals}. A través de estos entornos digitales, la comunidad universitaria consulta mallas curriculares, requisitos de titulación, cronogramas y calendarios de estudio sin restricciones geográficas. No obstante, la disponibilidad de una plataforma web no asegura por sí sola que todos los usuarios accedan a su información en igualdad de condiciones, en especial cuando la interfaz prioriza la exploración visual.
 
-En la Universidad Tecnológica Indoamérica, la Facultad de Ingenierías lidera la formación técnica en tres carreras de pregrado: Ingeniería en Tecnologías de la Información, Ingeniería Industrial e Ingeniería Eléctrica. El canal digital oficial de la facultad (\url{https://facultad.indoamericatech.com/}) y su entorno de desarrollo continuo (\url{https://dev-facultad.indoamericatech.com/}) albergan la información académica que orienta a estudiantes activos, docentes y aspirantes. Sin embargo, para una persona con discapacidad visual (específicamente personas ciegas que dependen de lectores de pantalla como NVDA), la forma en que tradicionalmente se presenta la información en la web representa una barrera sustancial.
+En la Universidad Indoamérica, la Facultad de Ingenierías (campus Quito) lidera la formación técnica en tres carreras de pregrado: Ingeniería en Tecnologías de la Información, Ingeniería Industrial e Ingeniería Eléctrica. El canal digital oficial de la facultad (\url{https://facultad.indoamericatech.com/}) y su entorno de desarrollo continuo (\url{https://dev-facultad.indoamericatech.com/}) concentran la información académica dirigida a estudiantes, docentes y aspirantes. Sin embargo, para una persona ciega que interactúa exclusivamente mediante un lector de pantalla (como NVDA) y teclado físico, la estructura tradicional de las páginas web impone barreras operativas relevantes.
 
-La accesibilidad web convencional permite que un lector de pantalla verbalice los elementos de una página de manera secuencial y lineal. Esto significa que si un usuario ciego desea consultar un documento extenso, como la malla curricular de una carrera o una guía de trámites de varias páginas, el lector de pantalla debe recorrer todo el contenido de principio a fin, línea por línea y elemento por elemento. Este proceso resulta agotador, requiere una inversión desmedida de tiempo y genera una severa sobrecarga auditiva y mental para el usuario. El diseño gráfico, las imágenes y la maquetación visual no pueden ser percibidos por una persona ciega; lo que realmente necesita es acceder a la información de manera rápida, directa y precisa sin tener que escuchar decenas de bloques de contenido irrelevantes para su propósito.
+En la accesibilidad web convencional, el lector de pantalla verbaliza los elementos del documento de manera estrictamente secuencial y lineal. Cuando un usuario ciego consulta un contenido extenso ---como la malla curricular de una carrera o una guía normativa de varias páginas---, el lector debe recorrer menús, encabezados y bloques de texto uno tras otro hasta localizar el dato buscado. Este modo de interacción incrementa el tiempo de consulta y provoca sobrecarga auditiva. Además, el diseño gráfico, las fotografías y las figuras tridimensionales no pueden percibirse visualmente, por lo que requieren mecanismos de mediación semántica concisos y directos.
 
-Frente a esta realidad, el presente trabajo de integración curricular, titulado ``Actualización de un sitio web mediante diseño centrado en el usuario para mejorar la accesibilidad y la experiencia de personas con discapacidad'', propone modernizar los flujos clave del portal de la facultad articulando el estándar internacional de diseño centrado en el humano (ISO 9241-210) con una solución innovadora: la integración de un \textbf{Asistente de Navegación Accesible por Inteligencia Artificial (IA)}. Mediante esta herramienta, el usuario ciego puede solicitar información en lenguaje natural mediante teclado o comandos de voz (por ejemplo: \textit{«Léeme la malla curricular de Ingeniería Industrial»} o \textit{«¿Cuáles son los requisitos para titularme?»}) y recibir inmediatamente una respuesta clara, concisa y estructurada leída por su lector de pantalla, transformando radicalmente la experiencia de navegación autónoma.
+Frente a esta realidad, el presente trabajo de integración curricular, titulado ``Actualización de un sitio web mediante diseño centrado en el usuario para mejorar la accesibilidad y la experiencia de personas con discapacidad'', propone actualizar los flujos prioritarios del portal de la facultad articulando el estándar internacional de diseño centrado en el humano (ISO 9241-210:2019) con la integración de un \textbf{Asistente de Navegación Accesible por Inteligencia Artificial (IA)}. Aunque el título institucional se enmarca en la accesibilidad para personas con discapacidad, el alcance operativo y la validación empírica de este estudio se focalizan exclusivamente en \textbf{personas ciegas} (usuarios con ceguera total dependientes de lector de pantalla y teclado), con el fin de garantizar rigor metodológico y profundidad en la evaluación.
 
 \section{Estado del Arte}
-La investigación sobre accesibilidad digital y tecnologías de asistencia para personas ciegas comprende marcos normativos internacionales, evaluaciones empíricas en el sistema universitario ecuatoriano, estudios sobre patrones de navegación no visual y el uso emergente de interfaces conversacionales impulsadas por inteligencia artificial.
+La investigación sobre accesibilidad web y tecnologías de asistencia para personas ciegas abarca estándares internacionales, estudios diagnósticos en universidades ecuatorianas, análisis de estrategias de navegación no visual e investigaciones recientes sobre modelos de lenguaje de gran escala (LLM, por sus siglas en inglés) aplicados a la accesibilidad digital.
 
-A nivel internacional, el Consorcio World Wide Web (W3C) establece mediante las Pautas de Accesibilidad para el Contenido Web (WCAG 2.2) \cite{wcag22} y la especificación WAI-ARIA 1.2 \cite{wai_aria12} los criterios técnicos indispensables para que los componentes dinámicos de una web sean interpretados por agentes de usuario. Complementariamente, el estándar ISO 9241-210:2019 \cite{iso9241_210_2019} y el marco de usabilidad ISO 9241-11:2018 \cite{iso9241_11_2018} sustentan que un sistema interactivo solo es verdaderamente accesible y usable cuando se diseña e itera a partir de las necesidades reales de los destinatarios directos.
+En el plano normativo internacional, el World Wide Web Consortium (W3C) define mediante las Pautas de Accesibilidad para el Contenido Web (WCAG 2.2) \cite{wcag22} y la especificación WAI-ARIA 1.2 \cite{wai_aria12} los criterios técnicos necesarios para que los componentes web dinámicos sean interpretados correctamente por tecnologías de asistencia. De forma complementaria, los estándares ISO 9241-210:2019 \cite{iso9241_210_2019} e ISO 9241-11:2018 \cite{iso9241_11_2018} establecen que la accesibilidad y la usabilidad requieren iterar el diseño junto con los usuarios finales.
 
-En el contexto ecuatoriano, la accesibilidad de los portales universitarios ha sido examinada en diversos trabajos. Acosta y Luján-Mora \cite{acosta2017analisis} evaluaron universidades del país bajo lineamientos WCAG, identificando fallas recurrentes en etiquetado de formularios y contraste cromático. Posteriormente, Campoverde-Molina et al. \cite{campoverde2020empirical} demostraron mediante una revisión sistemática que las herramientas automáticas de validación resultan insuficientes si no se complementan con pruebas de tareas ejecutadas por personas con discapacidad. Recientemente, Chiriboga-Casanova et al. \cite{chiriboga2024accessibility} auditaron sitios web universitarios bajo WCAG 2.1, constatando la persistencia de barreras en la estructura semántica de los contenidos.
+En el contexto ecuatoriano, Acosta y Luján-Mora \cite{acosta2017analisis} evaluaron sitios web universitarios bajo WCAG 2.0 y reportaron incidencias recurrentes en contraste cromático y etiquetado de controles. Campoverde-Molina et al. \cite{campoverde2020empirical} concluyeron, a partir de una revisión sistemática, que los evaluadores automáticos cubren únicamente una fracción de las pautas WCAG (verificaciones sintácticas del código), resultando insuficientes si no se complementan con pruebas de usabilidad con personas con discapacidad. Más recientemente, Chiriboga-Casanova et al. \cite{chiriboga2024accessibility} auditaron portales universitarios ecuatorianos bajo WCAG 2.1 y confirmaron la persistencia de fallos en la estructura semántica y en los niveles de encabezado.
 
-Por otra parte, la literatura científica en interacción persona-ordenador profundiza en los retos cotidianos de la navegación no visual. Borodin et al. \cite{borodin2010more} analizaron el comportamiento de usuarios ciegos con lectores de pantalla, demostrando que la navegación acústica es estrictamente serial y unidimensional. A diferencia de un usuario vidente que examina visualmente una página en segundos, la persona ciega se ve obligada a escuchar extensas secuencias de enlaces y encabezados, lo que dispara su fatiga auditiva cuando los sitios carecen de canales directos de recuperación de datos. Asimismo, Vigo y Harper \cite{vigo2013coping} identificaron las tácticas de afrontamiento de usuarios con discapacidad visual, concluyendo que la ambigüedad en los enlaces y los saltos estructurales multiplican el costo de interacción y provocan desorientación. En el ámbito de la educación superior, Binyamin y Aslam \cite{binyamin2024accessibility} confirmaron que las deficiencias de accesibilidad en portales universitarios perjudican con mayor severidad a los estudiantes que dependen exclusivamente de lectores de pantalla como NVDA.
+Respecto a la interacción no visual, Borodin et al. \cite{borodin2010more} demostraron que la exploración mediante lector de pantalla es serial y unidimensional: a diferencia de la exploración visual global, el usuario ciego recorre el documento bloque por bloque, lo que eleva la fatiga auditiva en páginas densas. Vigo y Harper \cite{vigo2013coping} analizaron las estrategias de afrontamiento de usuarios con discapacidad visual y evidenciaron que los enlaces ambiguos y las jerarquías rotas aumentan el número de pulsaciones y la desorientación. En educación superior, Binyamin y Aslam \cite{binyamin2024accessibility} confirmaron que las deficiencias estructurales en portales universitarios afectan con mayor intensidad a estudiantes dependientes de lectores de pantalla como NVDA.
 
-Para superar la fatiga que produce la lectura lineal tradicional, la aplicación de inteligencia artificial conversacional emerge como una solución determinante. Pradhan, Mehta y Findlater \cite{pradhan2018accessibility}, en investigaciones presentadas ante la conferencia ACM CHI, comprobaron que los asistentes conversacionales transforman profundamente la accesibilidad para personas con discapacidad visual, pues les permiten eludir la complejidad visual y estructural del código web para obtener respuestas directas y sintetizadas mediante lenguaje natural. 
+En el ámbito de los asistentes inteligentes, un antecedente temprano relevante es el estudio de Pradhan, Mehta y Findlater \cite{pradhan2018accessibility}, quienes analizaron el uso de asistentes comerciales de voz independientes (como Amazon Alexa y Apple Siri) por personas con discapacidad. Si bien dicho estudio no evaluó navegación web ni modelos generativos modernos, evidenció el potencial de la interacción conversacional por voz para reducir barreras de acceso.
 
-\subsection{Accesibilidad de Modelos de Inteligencia Artificial para Personas Ciegas}
-La adopción de asistentes inteligentes en entornos web accesibles exige evaluar qué tipo de solución de IA resulta más conveniente y accesible para usuarios ciegos:
+Durante el periodo 2023--2025, la investigación ha avanzado específicamente hacia la integración de modelos de lenguaje (LLM) e IA multimodal para personas ciegas:
 \begin{itemize}
-  \item \textbf{Asistentes conversacionales basados en Procesamiento de Lenguaje Natural (PLN):} Modelos de lenguaje adaptados al dominio institucional permiten interpretar consultas formuladas en lenguaje natural común (ej. preguntas sobre materias, turnos de matrícula o reglamentos) y sintetizar documentos extensos en respuestas concretas de dos o tres oraciones.
-  \item \textbf{Criterios de accesibilidad del asistente:} Para que una IA sea verdaderamente accesible para una persona ciega, no basta con generar texto; la interfaz debe cumplir tres condiciones técnicas fundamentales: (1) no atrapar el foco del teclado; (2) disponer de un atajo global directo (como \texttt{Alt+A}); y (3) emitir sus respuestas a través de regiones activas con el atributo \texttt{aria-live="polite"}, permitiendo que el lector de pantalla lea la respuesta de manera inmediata sin que el usuario deba buscar dónde apareció el texto en la pantalla.
+  \item Kodandaram et al. \cite{kodandaram2024enabling} (ASSETS '24) desarrollaron un sistema basado en LLM (\textit{Savant}) que permite a usuarios ciegos operar interfaces gráficas heterogéneas mediante instrucciones en lenguaje natural, reduciendo la necesidad de memorizar atajos específicos y recorridos extensos con lectores de pantalla.
+  \item Adnin y Das \cite{adnin2024king} (ASSETS '24) investigaron cómo personas ciegas utilizan herramientas de IA generativa para resumir textos extensos y resolver consultas cotidianas, destacando su valor para reducir la fatiga de lectura lineal, aunque advirtiendo riesgos asociados a respuestas imprecisas.
+  \item Alharbi et al. \cite{alharbi2024misfitting} (ASSETS '24) analizaron cómo las personas ciegas verifican y cuestionan errores de la IA, demostrando la importancia de incorporar fuentes verificables, enlaces directos y controles contra alucinaciones en cualquier asistente orientado a este colectivo.
+  \item Huh, Peng y Pavel \cite{huh2023genassist} (UIST '23) aplicaron modelos visión-lenguaje y LLM para mediar el acceso a contenidos visuales mediante descripciones estructuradas verificables, demostrando que la IA multimodal puede complementar las limitaciones del texto alternativo tradicional.
 \end{itemize}
 
-La Tabla~\ref{tab:antecedentes} sintetiza los principales antecedentes científicos y su contribución concreta al proyecto.
+\subsection{Criterios de Accesibilidad de un Asistente de IA para Personas Ciegas}
+A partir de la literatura reciente \cite{kodandaram2024enabling,adnin2024king,alharbi2024misfitting}, para que un asistente conversacional con IA resulte efectivamente accesible en un portal web universitario debe cumplir cuatro condiciones técnicas:
+\begin{enumerate}
+  \item \textbf{Activación directa y gestión de foco:} Disponer de un atajo global de teclado (como \texttt{Alt+A}) y entrada por voz, asegurando que el foco ingrese de forma predecible al diálogo sin atrapar al usuario (WCAG 2.1.2).
+  \item \textbf{Anuncio automático en lector de pantalla:} Emitir las respuestas en regiones dinámicas \texttt{aria-live="polite"} para que NVDA las verbalice de inmediato sin obligar al usuario a explorar manualmente el árbol DOM.
+  \item \textbf{Síntesis y mediación semántica:} Entregar respuestas concisas frente a documentos extensos (como mallas o reglamentos) y ofrecer descripciones comprensibles de recursos gráficos institucionales.
+  \item \textbf{Control de veracidad y trazabilidad:} Restringir las respuestas a la información oficial de la facultad, citando el enlace a la página fuente para mitigar alucinaciones \cite{alharbi2024misfitting}.
+\end{enumerate}
+
+La Tabla~\ref{tab:antecedentes} resume los antecedentes científicos analizados y su contribución al proyecto.
 
 \begin{table}[htbp]
   \centering
   \small
-  \caption{Comparación de antecedentes y aportes para la actualización accesible del sitio web.}
+  \caption{Comparación de antecedentes científicos y aportes al proyecto de actualización accesible.}
   \label{tab:antecedentes}
-  \setlength{\tabcolsep}{4pt}
-  \renewcommand{\arraystretch}{1.25}
-  \begin{tabular}{|p{0.20\textwidth}|p{0.25\textwidth}|p{0.24\textwidth}|p{0.23\textwidth}|}
+  \setlength{\tabcolsep}{3.5pt}
+  \renewcommand{\arraystretch}{1.20}
+  \begin{tabular}{|p{0.21\textwidth}|p{0.24\textwidth}|p{0.23\textwidth}|p{0.24\textwidth}|}
     \hline
     \textbf{Referencia} & \textbf{Enfoque Principal} & \textbf{Limitaciones Observadas} & \textbf{Aporte al Proyecto} \\
     \hline
-    Acosta y Luján-Mora \cite{acosta2017analisis} & Auditoría de accesibilidad WCAG en universidades de Ecuador. & Evaluó estándares anteriores (WCAG 2.0) sin propuesta de rediseño. & Provee criterios diagnósticos para el contexto universitario local. \\
+    Acosta y Luján-Mora \cite{acosta2017analisis} & Auditoría WCAG 2.0 en universidades de Ecuador. & Solo diagnóstico; no implementa rediseño ni pruebas con usuarios. & Contexto base de fallas recurrentes en portales ecuatorianos. \\
     \hline
-    Chiriboga-Casanova et al. \cite{chiriboga2024accessibility} & Análisis de páginas web universitarias ecuatorianas (WCAG 2.1). & Enfoque puramente diagnóstico sin desarrollo de interfaces. & Orienta la identificación de errores semánticos HTML. \\
+    Campoverde-Molina et al. \cite{campoverde2020empirical} & Revisión sistemática de accesibilidad web educativa. & Estudio secundario sin prototipo aplicado. & Sustenta combinar Lighthouse con pruebas reales en NVDA. \\
     \hline
-    Borodin et al. \cite{borodin2010more} & Estrategias de navegación web con lector de pantalla. & Describe patrones de navegación pero no implementa agentes de ayuda. & Demuestra la sobrecarga cognitiva que produce la lectura serial en personas ciegas. \\
+    Chiriboga-Casanova et al. \cite{chiriboga2024accessibility} & Análisis WCAG 2.1 en universidades ecuatorianas. & Enfoque diagnóstico sin desarrollo de interfaz. & Orienta la corrección de errores semánticos y de encabezados. \\
     \hline
-    Vigo y Harper \cite{vigo2013coping} & Tácticas de interacción de usuarios con discapacidad visual. & Estudio descriptivo sin construcción de prototipos interactivos. & Justifica la necesidad de respuestas directas y enlaces claros. \\
+    Borodin et al. \cite{borodin2010more}; Vigo y Harper \cite{vigo2013coping} & Patrones y tácticas de navegación con lectores de pantalla. & Estudios descriptivos sin asistencia conversacional. & Fundamenta la sobrecarga de la lectura serial y métricas de interacción. \\
     \hline
-    Binyamin y Aslam \cite{binyamin2024accessibility} & Evaluación de accesibilidad en portales universitarios. & Diagnóstico cuantitativo sin desarrollo de software accesible. & Evidencia la correlación entre barreras web y lentitud con lectores de pantalla. \\
+    Pradhan et al. \cite{pradhan2018accessibility} & Uso de asistentes de voz (Alexa/Siri) por personas con discapacidad. & Dispositivos comerciales ajenos a portales web y previos a los LLM. & Antecedente sobre la utilidad de la interacción por voz. \\
     \hline
-    Pradhan et al. \cite{pradhan2018accessibility} & Uso de asistentes inteligentes por personas con discapacidad. & Enfocado en asistentes comerciales generales sin adaptación web. & Sustenta la integración de un asistente por IA para responder consultas académicas. \\
+    Kodandaram et al. \cite{kodandaram2024enabling} & Interacción uniforme mediante LLM para usuarios ciegos (ASSETS '24). & Orientado a aplicaciones de escritorio generales. & Respalda el uso de lenguaje natural para reducir recorridos seriales. \\
     \hline
-    ISO 9241-210 \cite{iso9241_210_2019} & Marco internacional de diseño centrado en el humano. & Norma conceptual que requiere adaptación práctica. & Estructura las etapas iterativas de diseño y validación con usuarios ciegos. \\
+    Adnin y Das \cite{adnin2024king}; Alharbi et al. \cite{alharbi2024misfitting} & Uso de IA generativa y verificación de errores por personas ciegas (ASSETS '24). & Enfoque exploratorio en herramientas comerciales. & Justifica controles antialucinación, citas y enlaces verificables. \\
+    \hline
+    Huh et al. \cite{huh2023genassist} & Mediación descriptiva con IA multimodal para contenido visual (UIST '23). & Centrado en generación de imágenes, no en portales académicos. & Orienta la descripción semántica de recursos visuales del portal. \\
     \hline
   \end{tabular}
+  \vspace{4pt}
+  \footnotesize
+  \elaboradopor{Cristofer Paez}
+  \fuente{Elaboración propia a partir de la literatura científica consultada}
 \end{table}
-\elaboradopor{Cristofer Paez}
-\fuente{Elaboración propia a partir de las fuentes consultadas}
 
 \subsection{Brecha Identificada}
-A partir del análisis del estado del arte, se constata que las investigaciones previas se limitan a diagnosticar barreras de accesibilidad mediante validadores automáticos, sin desarrollar soluciones funcionales ni evaluar experimentalmente su efectividad con personas ciegas. Asimismo, los portales universitarios actuales no integran asistentes conversacionales con IA diseñados específicamente para eludir la lectura serial de documentos extensos y entregar información académica resumida y directa. Frente a esta necesidad, el presente proyecto actualiza los flujos prioritarios del portal de la Facultad de Ingenierías e incorpora un asistente de navegación accesible por IA, evaluando su utilidad real con usuarios ciegos mediante pruebas de tareas y la escala estandarizada SUS.
+El análisis del estado del arte evidencia dos vacíos principales: por un lado, los estudios en el ámbito universitario ecuatoriano \cite{acosta2017analisis,chiriboga2024accessibility} se concentran en diagnósticos automatizados sin implementar rediseños validados con personas ciegas; por otro, las investigaciones recientes sobre LLM y accesibilidad \cite{kodandaram2024enabling,adnin2024king} abordan herramientas de propósito general, sin trasladar sus beneficios ni sus salvaguardas de veracidad \cite{alharbi2024misfitting} a portales académicos locales. Este trabajo busca cubrir dicha brecha mediante la actualización de las seis rutas prioritarias del portal de la Facultad de Ingenierías y la integración de un asistente de navegación accesible por IA, cuya efectividad se evaluará con usuarios ciegos midiendo métricas objetivas de carga de interacción y satisfacción en la escala SUS.
 
 \section{Planteamiento del Problema}
-El canal digital oficial de la Facultad de Ingenierías de la Universidad Tecnológica Indoamérica (\url{https://facultad.indoamericatech.com/}) y su entorno de desarrollo continuo (\url{https://dev-facultad.indoamericatech.com/}) constituyen el medio central para la difusión académica y la gestión estudiantil de sus tres carreras de pregrado: Ingeniería en Tecnologías de la Información, Ingeniería Industrial e Ingeniería Eléctrica. No obstante, la plataforma presenta una concepción de diseño predominantemente visual que restringe severamente su uso autónomo por parte de personas con discapacidad visual (específicamente personas ciegas que dependen de lectores de pantalla como NVDA y navegación por teclado físico), vulnerando el principio de igualdad de acceso digital y los marcos normativos vigentes.
+El portal web oficial de la Facultad de Ingenierías de la Universidad Indoamérica (\url{https://facultad.indoamericatech.com/}) y su entorno de desarrollo continuo (\url{https://dev-facultad.indoamericatech.com/}) concentran la información académica de sus tres carreras en campus Quito: Ingeniería en Tecnologías de la Información, Ingeniería Industrial e Ingeniería Eléctrica. Aunque el sitio emplea tecnologías modernas, su diseño responde primordialmente a un modelo de exploración visual que dificulta la consulta eficiente y autónoma por parte de personas ciegas que dependen de lectores de pantalla (NVDA) y teclado físico.
 
-La problemática central radica en la profunda disonancia entre la presentación visual del portal y los requerimientos reales de navegación no visual:
+La problemática identificada se manifiesta en cuatro dimensiones concretas:
 \begin{enumerate}
-  \item \textbf{Inaccesibilidad de contenidos visuales y multimedia:} El portal contiene elementos gráficos institucionales (fotografías de la comunidad universitaria, ilustraciones y modelos tridimensionales de las carreras) y, en su continua evolución académica, podría incorporar progresivamente recursos visuales y multimedia adicionales (como galerías de laboratorios especializados, coberturas de eventos de la facultad, infografías curriculares y material audiovisual), concebidos para ser apreciados visualmente. Para una persona ciega, estos elementos resultan completamente inaccesibles al carecer de una mediación semántica que describa su contexto, actores y valor formativo.
-  \item \textbf{Sobrecarga auditiva y fatiga mental por lectura serial:} En la accesibilidad convencional, un lector de pantalla verbalice el contenido de forma estrictamente lineal y secuencial. Al consultar documentos extensos (tales como mallas curriculares de 8 o 9 niveles, normativas de titulación o reglamentos de más de 30 páginas), el usuario ciego se ve forzado a escuchar bloques masivos de texto irrelevante, códigos y enlaces antes de encontrar el dato específico que requiere, provocando desorientación y agotamiento cognitivo.
-  \item \textbf{Ausencia de un canal interactivo multimodal con IA por voz y lenguaje natural:} La plataforma carece de un asistente inteligente capaz de procesar peticiones en lenguaje natural y mediante voz, imposibilitando que el usuario solicite consultas directas, resúmenes concisos de documentos complejos o descripciones contextuales de imágenes y videos.
-  \item \textbf{Deficiencias técnicas de conformidad WCAG 2.2:} La estructura técnica presenta fallos en jerarquías de encabezados, discrepancias en nombres accesibles y áreas de pulsación reducidas, afectando la navegación eficiente con tecnologías de asistencia.
+  \item \textbf{Inaccesibilidad de contenidos visuales y multimedia:} El portal contiene elementos gráficos institucionales (fotografías de la comunidad universitaria, ilustraciones y modelos tridimensionales de las carreras) y, en su continua evolución académica, podría incorporar progresivamente recursos visuales y multimedia adicionales (como galerías de laboratorios especializados, coberturas de eventos de la facultad, infografías curriculares y material audiovisual), concebidos para ser apreciados visualmente. Para una persona ciega, estos elementos resultan inaccesibles al carecer de una mediación semántica que describa su contexto, actores y valor formativo.
+  \item \textbf{Sobrecarga auditiva y costo de interacción por lectura serial:} En la accesibilidad convencional, un lector de pantalla verbaliza el contenido de forma estrictamente lineal y secuencial. Al consultar documentos o secciones extensas (como mallas curriculares de 8 o 9 semestres o guías de trámites), el usuario ciego debe ejecutar múltiples pulsaciones de teclado y escuchar bloques extensos de texto y enlaces antes de alcanzar el dato específico requerido, elevando el tiempo de consulta y la fatiga auditiva.
+  \item \textbf{Ausencia de un canal interactivo multimodal con IA por voz y lenguaje natural:} La plataforma en producción carece de un asistente inteligente capaz de atender consultas por voz o texto para resumir información institucional, orientar trámites o describir recursos visuales con trazabilidad hacia las páginas oficiales.
+  \item \textbf{Incidencias técnicas de accesibilidad y límites de la auditoría automática:} Para caracterizar objetivamente la línea base del entorno de desarrollo (\url{https://dev-facultad.indoamericatech.com/}), el 30 de noviembre de 2026 se ejecutó una auditoría automatizada con Google Lighthouse v13.6.0 sobre las seis rutas principales del portal, complementada con una inspección manual mediante NVDA y teclado.
 \end{enumerate}
 
-Para fundamentar objetivamente el diagnóstico con datos reales, el 30 de noviembre de 2026 se llevó a cabo una auditoría empírica automatizada con Google Lighthouse v13.6.0 sobre el entorno de desarrollo continuo oficial del portal (\url{https://dev-facultad.indoamericatech.com/}), respaldada mediante capturas y reportes completos almacenados en la carpeta de evidencias institucionales (\texttt{EVIDENCIAS\_PORTAL\_ACTUALIZADO}). Se evaluaron las seis secciones representativas del portal institucional, arrojando los resultados reales detallados en la Tabla~\ref{tab:diagnostico_inicial}.
+Los resultados reales de la auditoría de línea base se detallan en la Tabla~\ref{tab:diagnostico_inicial}. Es fundamental precisar que, aunque el puntaje promedio de Lighthouse alcanzó \textbf{94.83 / 100}, las herramientas automatizadas evalúan únicamente una fracción de los criterios WCAG (reglas sintácticas del DOM, estimadas en torno al 30--40\,\% del estándar) \cite{campoverde2020empirical}; por consiguiente, dicho puntaje no garantiza usabilidad no visual ni refleja la carga real de la lectura serial.
+
+En efecto, la inspección técnica complementaria con el lector de pantalla NVDA y análisis del DOM evidenció hallazgos operativos que el puntaje global oculta: (a) \textbf{37 incidencias técnicas totales} distribuidas en las seis páginas (24 de contraste insuficiente, 4 saltos en la jerarquía de encabezados ---de \texttt{h2} a \texttt{h4} en las tres páginas de carreras y de \texttt{h1} a \texttt{h3} en trámites--- que rompen el salto estructural con la tecla \texttt{H} en NVDA, 3 controles interactivos de pestañas con área inferior a 24$\times$24 px en el inicio, y 6 ocurrencias de discrepancia entre nombre accesible y texto visible en el enlace \texttt{footer\_\_logo} repetido en las seis vistas); y (b) ausencia de mecanismos de síntesis o consulta directa que reduzcan el número de pulsaciones y el tiempo requerido para localizar requisitos académicos.
 
 \begin{table}[htbp]
   \centering
   \small
-  \caption{Diagnóstico técnico empírico de accesibilidad del portal web de la Facultad de Ingenierías (Google Lighthouse v13.6.0, 30 de noviembre de 2026).}
+  \caption{Diagnóstico técnico empírico de línea base en las seis rutas prioritarias del portal (Google Lighthouse v13.6.0, 30 de noviembre de 2026).}
   \label{tab:diagnostico_inicial}
   \setlength{\tabcolsep}{3pt}
-  \renewcommand{\arraystretch}{1.25}
-  \begin{tabular}{|p{0.32\textwidth}|c|c|p{0.36\textwidth}|}
+  \renewcommand{\arraystretch}{1.20}
+  \begin{tabular}{|p{0.27\textwidth}|c|c|c|c|c|c|}
     \hline
-    \textbf{Página / Módulo Auditado} & \textbf{Puntaje Obtenido} & \textbf{Meta Normativa} & \textbf{Incidencias Técnicas Detectadas} \\
+    \textbf{Página Auditada} & \textbf{Puntaje} & \textbf{Contraste} & \textbf{Encab.} & \textbf{Área} & \textbf{Nombre} & \textbf{Total} \\
+    & \textbf{(0--100)} & \textbf{(1.4.3)} & \textbf{(1.3.1)} & \textbf{(2.5.8)} & \textbf{(2.5.3)} & \textbf{Incid.} \\
     \hline
-    Página de Inicio (\textit{Home}) & 94 / 100 & $\ge$ 98 / 100 & Contrastes secundarios insuficientes; áreas táctiles menores a 24$\times$24 px en controles secundarios. \\
+    Inicio (\textit{Home}) & 94 & 6 & 0 & 3 & 1 & 10 \\
     \hline
-    Carrera de Tecnologías de la Información & 95 / 100 & $\ge$ 98 / 100 & Contraste insuficiente en insignias secundarias; salto de jerarquía en encabezados (\texttt{h1} a \texttt{h3}). \\
+    Carrera de TI & 95 & 3 & 1 & 0 & 1 & 5 \\
     \hline
-    Carrera de Ingeniería Industrial & 95 / 100 & $\ge$ 98 / 100 & Discontinuidad de niveles de títulos; contraste cromático en etiquetas informativas de modalidad. \\
+    Carrera de Industrial & 95 & 3 & 1 & 0 & 1 & 5 \\
     \hline
-    Carrera de Ingeniería Eléctrica & 95 / 100 & $\ge$ 98 / 100 & Contraste en elementos gráficos secundarios; secuencia no descendente de encabezados. \\
+    Carrera de Eléctrica & 95 & 3 & 1 & 0 & 1 & 5 \\
     \hline
-    Módulo de Trámites Estudiantiles & 94 / 100 & $\ge$ 98 / 100 & Contrastes cromáticos en botones secundarios; etiquetas descriptivas de botones mejorables. \\
+    Módulo de Trámites & 94 & 8 & 1 & 0 & 1 & 10 \\
     \hline
-    Preguntas Frecuentes (FAQ) & 96 / 100 & $\ge$ 98 / 100 & Contraste leve en texto secundario de acordeones informativos. \\
+    Preguntas Frecuentes & 96 & 1 & 0 & 0 & 1 & 2 \\
     \hline
-    \textbf{Promedio Real Verificado} & \textbf{94.83 / 100} & \textbf{$\ge$ 98 / 100} & \textbf{Línea base técnica real; necesidad de mediación por IA y corrección semántica.} \\
+    \textbf{Total / Promedio Real} & \textbf{94.83} & \textbf{24} & \textbf{4} & \textbf{3} & \textbf{6} & \textbf{37} \\
     \hline
   \end{tabular}
+  \vspace{4pt}
+  \footnotesize
+  \elaboradopor{Cristofer Paez}
+  \fuente{Reportes reales JSON/HTML de Google Lighthouse v13.6.0 ejecutados en \url{https://dev-facultad.indoamericatech.com/} (carpeta \texttt{EVIDENCIAS\_PORTAL\_ACTUALIZADO})}
 \end{table}
-\elaboradopor{Cristofer Paez}
-\fuente{Auditoría técnica ejecutada con Google Lighthouse v13.6.0 en \url{https://dev-facultad.indoamericatech.com/}}
 
-Como consecuencia de estas barreras interrelacionadas, las personas ciegas enfrentan lentitud, desorientación espacial, fatiga auditiva y frustración al intentar consultar información académica, comprender normativas extensas o interactuar con contenidos visuales, dependiendo frecuentemente de terceros para completar tareas universitarias habituales. A partir de esta realidad, se plantea la siguiente pregunta de investigación:
+Como consecuencia de estas barreras técnicas y de interacción, las personas ciegas enfrentan recorridos prolongados, saltos estructurales imprevistos y falta de mediación sobre contenidos visuales, lo que limita su autonomía informativa. A partir de este diagnóstico, se formula la siguiente pregunta de investigación:
 
 \begin{quote}
-\textit{¿De qué manera la actualización del portal web de la Facultad de Ingenierías de la Universidad Tecnológica Indoamérica (\url{https://facultad.indoamericatech.com/}), mediante diseño centrado en el usuario (ISO 9241-210) y la integración de un asistente de navegación accesible por IA multimodal, contribuye a eliminar las barreras de interacción y facilitar la consulta autónoma de personas ciegas?}
+\textit{¿De qué manera la actualización del portal web de la Facultad de Ingenierías de la Universidad Indoamérica (\url{https://dev-facultad.indoamericatech.com/}), mediante diseño centrado en el usuario (ISO 9241-210) y la integración de un asistente de navegación accesible por IA multimodal, contribuye a reducir las barreras técnicas de accesibilidad y la carga de interacción en consultas autónomas de personas ciegas?}
 \end{quote}
 
 \section{Justificación}
-El desarrollo del proyecto se fundamenta en razones técnicas, metodológicas, sociales y legales:
+El proyecto se sustenta en argumentos técnicos, metodológicos, sociales y normativos verificables:
 
-\textbf{Justificación Técnica:} La modernización del portal adopta las directrices internacionales WCAG 2.2 (Nivel AA) y WAI-ARIA 1.2 sobre una arquitectura moderna basada en componentes e islas reactivas (Astro 7 y React 19). La incorporación del asistente de navegación accesible por IA opera como un puente perceptivo multimodal activable mediante atajo global de teclado (\texttt{Alt+A}) e interacción por voz y lenguaje natural. Este asistente permite al usuario ciego formular consultas institucionales inmediatas, solicitar resúmenes inteligentes de documentos extensos (evitando la lectura serial de 50 o más páginas), recibir descripciones semánticas de fotografías y recursos visuales, y obtener orientación paso a paso para completar trámites, transmitiendo sus respuestas directamente a lectores de pantalla mediante regiones activas (\texttt{aria-live="polite"}).
+\textbf{Justificación Técnica:} La intervención alinea las seis vistas prioritarias del portal con las directrices WCAG 2.2 Nivel AA y WAI-ARIA 1.2 sobre su arquitectura actual en Astro 7 y React 19. La integración del asistente de navegación accesible por IA (\texttt{AssistantWidget.tsx}) mediante atajo global de teclado (\texttt{Alt+A}), entrada por voz (Web Speech API) y anuncios en regiones activas (\texttt{aria-live="polite"}) permite ofrecer consultas directas, resúmenes de contenidos académicos extensos y descripciones semánticas de recursos visuales, reduciendo el número de pulsaciones y el tiempo de búsqueda frente a la lectura estrictamente serial.
 
-\textbf{Justificación Metodológica:} Se aplica el estándar internacional de diseño centrado en el humano (ISO 9241-210:2019), el cual asegura que el desarrollo no sea una suposición teórica, sino un proceso iterativo validado con usuarios reales. Las mejoras se comprueban mediante pruebas prácticas de tareas y la medición estandarizada de la satisfacción mediante la escala SUS (\textit{System Usability Scale}) con personas ciegas.
+\textbf{Justificación Metodológica:} La aplicación del estándar ISO 9241-210:2019 \cite{iso9241_210_2019} evita limitar la validación a puntajes automatizados. El diseño se someterá a pruebas empíricas planificadas con usuarios ciegos operando NVDA, registrando métricas objetivas antes y después (tiempo por tarea, pulsaciones de teclado y porcentaje de éxito) junto con la evaluación de satisfacción mediante la escala SUS \cite{brooke1996sus,bangor2009determining}.
 
-\textbf{Justificación Social y Legal:} En Ecuador existen más de 54.000 personas con discapacidad visual registradas oficialmente por el Ministerio de Salud Pública y el CONADIS \cite{conadis2023estadisticas}. La Ley Orgánica de Discapacidades (Artículos 64 y 65) \cite{lod_ecuador} y la Norma Técnica Ecuatoriana NTE INEN-ISO/IEC 40500:2016 \cite{inen40500} exigen que los portales de educación superior garanticen el acceso a sus tecnologías de información. Modernizar el portal universitario responde a este deber legal y ético de no discriminación digital.
+\textbf{Justificación Social y Normativa:} De acuerdo con el Registro Nacional de Discapacidades del Consejo Nacional para la Igualdad de Discapacidades (CONADIS) y el Ministerio de Salud Pública \cite{conadis2023estadisticas}, en el Ecuador se registran más de 58.000 personas con discapacidad visual (alrededor del 11.5\,\% del total nacional de personas con discapacidad), con una alta concentración urbana en las provincias de Pichincha y Guayas. En el ámbito legal, la \textbf{Ley Orgánica de las Personas con Discapacidad} ---publicada en el Cuarto Suplemento del Registro Oficial N.° 73 el 3 de julio de 2025, que derogó a la Ley Orgánica de Discapacidades de 2012 (cuyos artículos 63 a 65 regulaban la accesibilidad a la comunicación y portales web \cite{lod_ecuador})--- establece de manera expresa en su \textbf{Artículo 74} la obligación de que las instituciones públicas y privadas dispongan de sitios web accesibles \cite{lopd_discapacidad2025}. En el plano técnico nacional, la norma \textbf{NTE INEN-ISO/IEC 40500:2014} \cite{inen40500} adopta de manera idéntica las pautas internacionales \textbf{WCAG 2.0}, cuyo cumplimiento en Nivel AA fue dispuesto por el Reglamento Técnico Ecuatoriano \textbf{RTE INEN 288:2016} \cite{rte_inen_288}. Para superar el mínimo nacional vigente y asegurar compatibilidad hacia atrás con WCAG 2.0, este proyecto adopta como referencia técnica la recomendación vigente \textbf{WCAG 2.2 Nivel AA} \cite{wcag22}.
 
 \textbf{Perfil de Usuario Atendido:}
-El proyecto se enfoca de manera exclusiva en un colectivo prioritario:
+El proyecto se focaliza de manera exclusiva en un único perfil de usuario para garantizar coherencia entre diseño, alcance y muestra experimental:
 \begin{itemize}
-  \item \textbf{Personas ciegas (discapacidad visual):} Usuarios que no pueden percibir la interfaz gráfica y navegan exclusivamente utilizando teclado físico estándar y el lector de pantalla NVDA con síntesis de voz, requiriendo información directa, resumida y sin rodeos.
+  \item \textbf{Personas ciegas (ceguera total):} Usuarios que no perciben la interfaz gráfica y navegan exclusivamente mediante teclado físico estándar y lector de pantalla NVDA con síntesis de voz.
 \end{itemize}
 
 \textbf{Factibilidad del Proyecto:}
 \begin{itemize}
-  \item \textbf{Técnica:} Se cuenta con el código fuente del portal en Astro y React, herramientas de auditoría técnica (Lighthouse v13.6.0) y el lector libre NVDA.
-  \item \textbf{Operativa:} Se dispone de los repositorios de código en GitHub y de los entornos web de producción (\url{https://facultad.indoamericatech.com/}) y desarrollo (\url{https://dev-facultad.indoamericatech.com/}).
-  \item \textbf{Económica:} El proyecto utiliza exclusivamente herramientas de código abierto y estándares web abiertos, sin generar costos por licencias privativas.
+  \item \textbf{Técnica:} Se dispone del código fuente oficial del portal (Astro 7 y React 19), del lector de pantalla libre NVDA y de Google Lighthouse v13.6.0.
+  \item \textbf{Operativa:} Se cuenta con el repositorio de software en GitHub (\url{https://github.com/indoamerica-tech/portal-facultad-ingenierias}) y con el entorno de desarrollo continuo desplegado en \url{https://dev-facultad.indoamericatech.com/}.
+  \item \textbf{Económica:} Las herramientas de desarrollo, pruebas y auditoría son de código abierto y no demandan licencias privativas. Respecto al asistente de IA, el nivel base determinista opera sin costos recurrentes en el cliente, mientras que la integración con una API comercial de LLM implica un costo variable por consumo de tokens; durante las fases de desarrollo y pruebas académicas este consumo se cubre mediante cuotas gratuitas (\textit{free tier}), previéndose para una eventual operación institucional continua un presupuesto operativo acotado (detallado en la Sección~\ref{sec:arquitectura_ia}).
 \end{itemize}
 
 \section{Objetivos}
 
 \subsection{Objetivo General}
-Actualizar el portal web de la Facultad de Ingenierías de la Universidad Tecnológica Indoamérica (\url{https://facultad.indoamericatech.com/}) mediante diseño centrado en el usuario (ISO 9241-210) y la implementación de un asistente de navegación accesible por IA multimodal, para reducir las barreras de interacción y facilitar la consulta autónoma de personas ciegas.
+Actualizar el portal web de la Facultad de Ingenierías de la Universidad Indoamérica (\url{https://dev-facultad.indoamericatech.com/}) mediante diseño centrado en el usuario (ISO 9241-210) y la implementación de un asistente de navegación accesible por IA multimodal, para reducir las barreras técnicas de accesibilidad y facilitar la consulta autónoma de personas ciegas.
 
 \subsection{Objetivos Específicos}
 \begin{itemize}
-  \item Diagnosticar el estado técnico de accesibilidad digital del portal web institucional mediante la herramienta automatizada Google Lighthouse v13.6.0 e inspecciones de navegación con el lector de pantalla NVDA, identificando las barreras que afectan a personas ciegas.
-  \item Diseñar e implementar componentes accesibles en los flujos prioritarios del portal web (mallas curriculares de TI, Industrial y Eléctrica, y trámites estudiantiles) e integrar un Asistente de Navegación Accesible por IA con interacción por voz y teclado (\texttt{Alt+A}), capaz de resolver consultas académicas, resumir documentos extensos, describir semánticamente contenidos fotográficos y multimedia, y anunciar respuestas mediante regiones \texttt{aria-live="polite"}.
-  \item Evaluar la efectividad y la satisfacción de la solución implementada mediante pruebas de tareas con usuarios ciegos utilizando la escala estandarizada SUS (\textit{System Usability Scale}) y re-auditoría con Lighthouse, verificando la reducción de la sobrecarga de navegación.
+  \item Diagnosticar la línea base técnica y de navegación no visual en las seis rutas prioritarias del portal web institucional mediante Google Lighthouse v13.6.0 e inspección con el lector de pantalla NVDA, cuantificando las incidencias de accesibilidad que afectan a personas ciegas.
+  \item Diseñar e implementar mejoras de conformidad WCAG 2.2 Nivel AA en los módulos prioritarios (oferta académica de Ingeniería en TI, Ingeniería Industrial e Ingeniería Eléctrica; trámites estudiantiles; y preguntas frecuentes) junto con un Asistente de Navegación Accesible por IA multimodal activable por teclado (\texttt{Alt+A}) y voz, capaz de resolver consultas, sintetizar información extensa y ofrecer descripciones semánticas mediante regiones \texttt{aria-live="polite"}.
+  \item Evaluar el impacto técnico y la experiencia de uso mediante una re-auditoría automatizada sobre las mismas seis páginas y pruebas de tareas planificadas con cinco usuarios ciegos en NVDA, contrastando tiempo por tarea, pulsaciones de teclado, tasa de éxito y puntaje en la escala SUS (Bangor et al., 2009).
 \end{itemize}
 
 \section{Alcance del Proyecto}
-Para asegurar un desarrollo viable y enfocado para un proyecto individual de titulación, el alcance se delimita estrictamente a los siguientes componentes:
+El proyecto se desarrolla de forma individual en el periodo octubre de 2026 -- enero de 2027 y se delimita a los siguientes componentes:
 
-\textbf{Módulos y Componentes a Actualizar:}
+\textbf{Módulos y Rutas Intervenidas (6 páginas prioritarias):}
 \begin{enumerate}
-  \item \textbf{Módulo de Oferta Académica y Mallas Curriculares:} Estructuración accesible de los planes de estudio de las tres carreras de la facultad en campus Quito: \textbf{Ingeniería en Tecnologías de la Información, Ingeniería Industrial e Ingeniería Eléctrica}, permitiendo consultar materias y prerrequisitos con lectura clara en NVDA.
-  \item \textbf{Módulo de Trámites Estudiantiles y Preguntas Frecuentes:} Organización accesible de los seis trámites institucionales (matrículas, horarios, titulación, justificación de faltas, prácticas preprofesionales y vinculación) mediante acordeones con atributos \texttt{aria-expanded} y \texttt{aria-controls}.
-  \item \textbf{Asistente de Navegación Accesible por IA Multimodal:} Desarrollo del componente interactivo (\texttt{AssistantWidget.tsx}) activable con \texttt{Alt+A} y por voz, dotado de: (a) resolución de consultas académicas directas; (b) resumen inteligente de documentos extensos (mallas curriculares y reglamentos); (c) descripción semántica de fotografías de laboratorios, eventos y recursos multimedia; y (d) emisión de respuestas directas mediante \texttt{aria-live="polite"}, acompañado de controles de contraste y tamaño de fuente persistentes.
+  \item \textbf{Página de Inicio (\texttt{/}) y Estructura Global:} Corrección de contrastes secundarios, áreas táctiles mínimas ($\ge 24\times 24$ px), coincidencia de nombres accesibles en el pie de página (\texttt{footer\_\_logo}) y enlace de salto al contenido principal (\textit{Skip Link}).
+  \item \textbf{Módulo de Oferta Académica y Mallas Curriculares (\texttt{/carreras/ingenieria-ti}, \texttt{/carreras/ingenieria-industrial}, \texttt{/carreras/ingenieria-electrica}):} Corrección de saltos de encabezados (\texttt{h2} a \texttt{h4}) y estructuración semántica clara de las tres carreras de la facultad en campus Quito para navegación eficiente en NVDA.
+  \item \textbf{Módulo de Trámites Estudiantiles y Preguntas Frecuentes (\texttt{/tramites}, \texttt{/faq}):} Normalización de jerarquías de títulos, contraste cromático en filtros y tarjetas, y acordeones accesibles con \texttt{aria-expanded} y \texttt{aria-controls} para los seis trámites institucionales (matrículas, horarios, titulación, justificación de faltas, prácticas preprofesionales y vinculación).
+  \item \textbf{Asistente de Navegación Accesible por IA Multimodal (\texttt{AssistantWidget.tsx}):} Componente interactivo activable con \texttt{Alt+A} y dictado por voz (Web Speech API), diseñado para responder consultas académicas, resumir información de mallas y reglamentos, describir semánticamente contenidos visuales y emitir respuestas vía \texttt{aria-live="polite"} con enlaces verificables a las secciones oficiales del portal.
 \end{enumerate}
 
 \textbf{Entornos y Repositorios Involucrados:}
 \begin{itemize}
   \item Repositorio oficial del software: \url{https://github.com/indoamerica-tech/portal-facultad-ingenierias}.
   \item Entorno de desarrollo continuo (CI/CD): \url{https://dev-facultad.indoamericatech.com/}.
-  \item Entorno de producción institucional: \url{https://facultad.indoamericatech.com/}.
+  \item Entorno de producción institucional (referencia): \url{https://facultad.indoamericatech.com/}.
 \end{itemize}
 
 \textbf{Entregables Concretos:}
 \begin{itemize}
-  \item Código fuente versionado en GitHub con la integración del asistente accesible por IA y componentes corregidos.
-  \item Prototipo funcional desplegado y verificable en el entorno web de desarrollo.
-  \item Informe técnico de evaluación con usuarios ciegos que demuestre la usabilidad mediante la escala SUS.
-  \item Guía técnica de mantenimiento de accesibilidad para futuros administradores.
+  \item Código fuente versionado en GitHub con las correcciones WCAG 2.2 Nivel AA y el componente del asistente accesible por IA.
+  \item Prototipo funcional desplegado y verificable en el entorno de desarrollo continuo.
+  \item Informe de auditoría técnica comparativa (antes y después sobre las seis rutas) y resultados de pruebas de usabilidad con cinco participantes ciegos (tiempo, pulsaciones, éxito y SUS).
+  \item Guía técnica breve de mantenimiento de accesibilidad para el equipo de la facultad.
 \end{itemize}
 
 \textbf{Exclusiones del Alcance:}
 \begin{itemize}
-  \item No se modifica la base de datos interna ni la lógica transaccional del Sistema de Gestión Académica (SGA) de la universidad.
-  \item No se implementan pasarelas de pago electrónico ni cobros financieros.
-  \item No se abarcan módulos administrativos privados ni expedientes confidenciales docentes.
+  \item No se interviene la base de datos ni el código del Sistema de Gestión Académica (SGA) ni del Aula Virtual.
+  \item No se desarrollan módulos transaccionales de pagos, matrículas en línea ni expedientes confidenciales.
+  \item La evaluación empírica con usuarios no abarca otras discapacidades distintas a la ceguera total (como discapacidades auditivas, motrices o cognitivas).
 \end{itemize}
 
 \section{Fundamentación Teórica}
 
 \subsection{Accesibilidad Web y Pautas WCAG 2.2}
-La accesibilidad web garantiza que las personas con discapacidad puedan percibir, entender, navegar e interactuar con la web en igualdad de condiciones \cite{wcag22}. Las Pautas WCAG 2.2 organizan sus directrices en cuatro principios:
+La accesibilidad web garantiza que las personas con discapacidad puedan percibir, comprender, navegar e interactuar con los contenidos digitales \cite{wcag22}. Las Pautas WCAG 2.2 estructuran sus criterios en cuatro principios:
 \begin{itemize}
-  \item \textbf{Perceptible:} Exige que la información no sea únicamente visual. Demanda alternativas de texto descriptivo (Criterio 1.1.1) y contraste cromático adecuado (Criterio 1.4.3).
-  \item \textbf{Operable:} Toda función debe poder ejecutarse mediante teclado físico estándar (Criterio 2.1.1) sin trampas de foco (Criterio 2.1.2) y con indicadores visuales visibles (Criterio 2.4.7).
-  \item \textbf{Comprensible:} Los textos, etiquetas y mensajes de error deben ser claros y predecibles (Criterios 3.2.3 y 3.3.2).
-  \item \textbf{Robusto:} La estructura del código HTML5 debe interpretarse fielmente por lectores de pantalla y tecnologías de asistencia, empleando roles semánticos WAI-ARIA 1.2 \cite{wai_aria12}.
+  \item \textbf{Perceptible:} Exige alternativas textuales para contenido no textual (Criterio 1.1.1), estructura semántica programática (Criterio 1.3.1) y contraste mínimo de 4.5:1 en texto normal (Criterio 1.4.3, Nivel AA).
+  \item \textbf{Operable:} Requiere operabilidad completa mediante teclado (Criterio 2.1.1), ausencia de trampas de foco (Criterio 2.1.2), encabezados descriptivos (Criterio 2.4.6), foco visible no oculto (Criterios 2.4.7 y 2.4.11, Nivel AA) y tamaño mínimo de objetivo de 24$\times$24 px (Criterio 2.5.8, Nivel AA).
+  \item \textbf{Comprensible:} Demanda navegación consistente y etiquetas claras (Criterios 3.2.3 y 3.3.2), así como coincidencia entre texto visible y nombre accesible (Criterio 2.5.3).
+  \item \textbf{Robusto:} Asegura compatibilidad con lectores de pantalla y agentes de usuario mediante HTML5 semántico y atributos WAI-ARIA 1.2 \cite{wai_aria12}.
 \end{itemize}
 
-\subsection{Diseño Centrado en el Humano (ISO 9241-210) y Usabilidad}
-El estándar ISO 9241-210:2019 \cite{iso9241_210_2019} concibe el desarrollo de sistemas interactivos como un ciclo iterativo guiado por el entendimiento explícito de los usuarios y sus tareas. A su vez, la norma ISO 9241-11:2018 \cite{iso9241_11_2018} evalúa la usabilidad en función de:
-\begin{itemize}
-  \item \textbf{Efectividad:} Capacidad del usuario ciego para completar consultas de mallas y trámites con exactitud.
-  \item \textbf{Eficiencia:} Tiempo y acciones invertidas para encontrar la información deseada.
-  \item \textbf{Satisfacción:} Percepción subjetiva del usuario evaluada mediante el cuestionario psicométrico estandarizado SUS (\textit{System Usability Scale}) \cite{brooke1996sus}, con escala de 0 a 100 puntos y meta de aceptabilidad $\ge 80$.
-\end{itemize}
+\subsection{Diseño Centrado en el Humano (ISO 9241-210) y Escala SUS}
+El estándar ISO 9241-210:2019 \cite{iso9241_210_2019} define un ciclo iterativo guiado por la comprensión del contexto de uso y la evaluación con usuarios finales. Por su parte, la norma ISO 9241-11:2018 \cite{iso9241_11_2018} descompone la usabilidad en \textbf{efectividad} (tasa de éxito en tareas), \textbf{eficiencia} (tiempo y número de pulsaciones invertidas) y \textbf{satisfacción}.
 
-\subsection{Navegación No Visual y Tecnologías de Asistencia}
-Para una persona ciega, el lector de pantalla constituye su único canal de acceso al computador, convirtiendo la información digital en voz sintetizada. En este proyecto se utiliza como referencia el lector libre y de código abierto NVDA (\textit{NonVisual Desktop Access}). NVDA procesa el árbol de accesibilidad del navegador; cuando los elementos interactivos incorporan atributos como \texttt{aria-expanded}, \texttt{aria-label} y regiones \texttt{aria-live}, el sintetizador comunica de inmediato los cambios sin exigir refrescos de página.
+Para medir la satisfacción percibida se emplea la escala estandarizada SUS (\textit{System Usability Scale}) propuesta por Brooke \cite{brooke1996sus} (puntaje normalizado de 0 a 100), interpretada exclusivamente bajo la escala de rangos de aceptabilidad y adjetivos validada por Bangor, Kortum y Miller \cite{bangor2009determining}: puntajes $< 50$ son \textit{No aceptables}, entre $50$ y $70$ son \textit{Marginales} y superiores a $70$ son \textit{Aceptables}; en la escala adjetiva, el rango aproximado de $71.4$ a $85.4$ corresponde a \textit{Excelente} y valores $\ge 85.5$ a \textit{Mejor imaginable}.
 
-\subsection{Asistentes de Navegación Basados en Inteligencia Artificial}
-Los asistentes conversacionales basados en modelos de lenguaje representan una evolución de la accesibilidad digital para personas con discapacidad visual. Mientras que el método tradicional obliga al usuario ciego a recorrer secuencialmente decenas de encabezados y enlaces para hallar un dato específico, un asistente conversacional entrenado con la información de la facultad permite solicitar respuestas sintetizadas directamente. Al vincular este asistente a un atajo de teclado global (\texttt{Alt+A}) y transmitir sus respuestas a través de regiones dinámicas accesibles, se elimina la sobrecarga auditiva y se optimiza drásticamente la autonomía de consulta.
+\subsection{Navegación No Visual, Lectores de Pantalla e IA Conversacional}
+Para una persona ciega, el lector de pantalla (como NVDA, \textit{NonVisual Desktop Access}) traduce el árbol de accesibilidad del navegador en voz sintetizada. Cuando las páginas presentan jerarquías limpias y regiones dinámicas \texttt{aria-live}, la orientación mejora; sin embargo, la lectura sigue siendo secuencial \cite{borodin2010more}. La incorporación de asistentes conversacionales basados en procesamiento de lenguaje natural y modelos de lenguaje \cite{kodandaram2024enabling,adnin2024king} complementa la navegación tradicional al permitir recuperación directa por voz o texto, síntesis de contenidos largos y mediación semántica controlada contra errores \cite{alharbi2024misfitting}.

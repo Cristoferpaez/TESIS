@@ -1,87 +1,171 @@
 \chapter{Implementación, Pruebas y Resultados}
 \label{chap:implementacion}
 
-\section{Descripción de la Solución Implementada}
-La solución implementada comprende la modernización accesible del portal web de la Facultad de Ingenierías de la Universidad Tecnológica Indoamérica (\url{https://facultad.indoamericatech.com/}), articulando los tres módulos prioritarios bajo el paradigma de generación de sitios estáticos e islas reactivas con Astro 7, React 19 y Tailwind CSS:
+\section{Avance de la Solución Implementada y Entorno de Desarrollo}
+Al corte de diciembre de 2026, el proyecto se encuentra en ejecución activa dentro del periodo académico octubre de 2026 -- enero de 2027. La intervención técnica se desarrolla sobre el repositorio oficial de código abierto (\url{https://github.com/indoamerica-tech/portal-facultad-ingenierias}) con despliegue continuo automatizado hacia el entorno de desarrollo institucional (\url{https://dev-facultad.indoamericatech.com/}).
 
+La solución combina la actualización de las seis rutas prioritarias del portal de la Facultad de Ingenierías de la Universidad Indoamérica (construido en Astro 7 y React 19) con el desarrollo del \textbf{Asistente de Navegación Accesible por IA Multimodal} (\texttt{AssistantWidget.tsx}). Los componentes implementados hasta la fecha de este avance incluyen:
 \begin{enumerate}
-  \item \textbf{Módulo de Oferta Académica y Mallas Curriculares:} Provee una interfaz semántica estructurada para consultar los planes de estudio de las tres carreras de la facultad (Ingeniería en Tecnologías de la Información, Ingeniería Industrial e Ingeniería Eléctrica). Los niveles y asignaturas se presentan con marcado accesible de tablas y listas, jerarquía de encabezados lógica y soporte para consulta secuencial con el lector de pantalla NVDA.
-  \item \textbf{Módulo de Trámites Estudiantiles y Preguntas Frecuentes:} Organiza los requisitos, procedimientos y formatos de descarga en acordeones accesibles con atributos dinámicos \texttt{aria-expanded} y \texttt{aria-controls}, permitiendo a personas con ceguera o baja visión conocer el estado de cada panel sin desorientación auditiva.
-  \item \textbf{Asistente Conversacional Inteligente Accesible con IA y Barra de Accesibilidad:} Implementado en el componente \texttt{AssistantWidget.tsx}, se activa de forma inmediata mediante el atajo de teclado global \texttt{Alt+A}. Procesa consultas en lenguaje natural respecto a mallas y trámites, y emite respuestas directas y sintetizadas a través de una región activa \texttt{aria-live="polite"}, evitando la fatiga de navegación a usuarios de NVDA. Asimismo, la barra de accesibilidad permite conmutar el modo de alto contraste ($\ge 7:1$) y el tamaño tipográfico, preservando los ajustes en \textit{localStorage}.
+  \item \textbf{Estructura Base de las Seis Rutas Prioritarias:} Despliegue del portal con acceso a las tres carreras del campus Quito (Ingeniería en Tecnologías de la Información, Ingeniería Industrial e Ingeniería Eléctrica), el módulo de los seis trámites estudiantiles y la sección de preguntas frecuentes (Imagen~\ref{img:portal_inicio}).
+  \item \textbf{Prototipo Operativo del Asistente Accesible (Nivel 1):} Integración del componente \texttt{AssistantWidget.tsx} con atajo global de teclado (\texttt{Alt+A}), retorno seguro de foco al cerrar con \texttt{Escape}, entrada de consultas por texto y dictado por voz mediante \texttt{Web Speech API} (\texttt{es-EC}), emisión de respuestas a NVDA a través de \texttt{aria-live="polite"} y base de respuestas resumidas para mallas curriculares, trámites, reglamentos y descripciones de recursos visuales (Imagen~\ref{img:asistente_malla}).
 \end{enumerate}
 
-\section{Proceso de Implementación Técnica}
-El desarrollo del software se ejecutó siguiendo las especificaciones del estándar ISO 9241-210:2019 y se versionó en el repositorio oficial de código abierto: \url{https://github.com/indoamerica-tech/portal-facultad-ingenierias}. 
+\begin{imagen}[htbp]
+  \centering
+  \includegraphics[width=0.88\textwidth]{Capítulos/img/01_portal_inicio_home.png}
+  \caption{Vista de línea base del entorno de desarrollo continuo del portal (\url{https://dev-facultad.indoamericatech.com/}) capturada el 30 de noviembre de 2026.}
+  \label{img:portal_inicio}
+  \vspace{4pt}
+  \footnotesize
+  \elaboradopor{Cristofer Paez}
+  \fuente{Captura directa del entorno dev en \texttt{EVIDENCIAS\_PORTAL\_ACTUALIZADO/01\_portal\_inicio\_home.png}}
+\end{imagen}
 
-El flujo de ingeniería comprendió cuatro etapas:
+\begin{imagen}[htbp]
+  \centering
+  \includegraphics[width=0.88\textwidth]{Capítulos/img/09_portal_asistente_ia_respuesta_malla.png}
+  \caption{Prototipo del Asistente de Navegación Accesible por IA activado con \texttt{Alt+A}, respondiendo con un resumen conciso de la malla de Ingeniería Industrial y enlaces verificables.}
+  \label{img:asistente_malla}
+  \vspace{4pt}
+  \footnotesize
+  \elaboradopor{Cristofer Paez}
+  \fuente{Captura funcional en \texttt{EVIDENCIAS\_PORTAL\_ACTUALIZADO/09\_portal\_asistente\_ia\_respuesta\_malla.png}}
+\end{imagen}
+
+\section{Implementación Técnica Clave del Asistente Accesible}
+El Listado~\ref{lst:asistente_codigo} presenta el fragmento esencial implementado en \texttt{src/components/interactive/AssistantWidget.tsx}, donde se gestiona el atajo global de teclado (\texttt{Alt+A}), el cierre sin trampas de foco (\texttt{Escape}), el dictado por voz mediante \texttt{Web Speech API} y la región dinámica \texttt{aria-live="polite"} para el lector de pantalla NVDA.
+
+\begin{lstlisting}[caption={Fragmento clave de accesibilidad, atajo \texttt{Alt+A}, dictado por voz y anuncios \texttt{aria-live} en \texttt{AssistantWidget.tsx}.}, label={lst:asistente_codigo}]
+// 1. Atajo de teclado global (Alt + A) y cierre accesible (Escape)
+useEffect(() => {
+  const handleKeyDown = (e: KeyboardEvent) => {
+    if (e.altKey && (e.key === 'a' || e.key === 'A')) {
+      e.preventDefault();
+      setOpen((prev) => {
+        const next = !prev;
+        setLiveAnnouncement(next
+          ? 'Asistente accesible abierto. Escribe o dicta tu consulta.'
+          : 'Asistente cerrado.');
+        return next;
+      });
+    } else if (e.key === 'Escape' && open) {
+      e.preventDefault();
+      setOpen(false);
+      setLiveAnnouncement('Asistente cerrado.');
+      fabRef.current?.focus(); // Retorno seguro de foco (WCAG 2.1.2)
+    }
+  };
+  window.addEventListener('keydown', handleKeyDown);
+  return () => window.removeEventListener('keydown', handleKeyDown);
+}, [open]);
+
+// 2. Reconocimiento de voz nativo (Web Speech API, es-EC)
+const toggleListening = () => {
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRec) {
+    setLiveAnnouncement('Dictado por voz no soportado en este navegador.');
+    return;
+  }
+  const rec = new SpeechRec();
+  rec.lang = 'es-EC';
+  rec.onresult = (e) => handleQuery(e.results[0][0].transcript);
+  rec.start();
+};
+
+// 3. Region activa invisible para verbalizacion automatica en NVDA
+<div aria-live="polite" aria-atomic="true" className="sr-only">
+  {liveAnnouncement}
+</div>
+\end{lstlisting}
+
+\subsection{Intervenciones Técnicas Planificadas para el Cierre de la Actividad 3}
+Durante diciembre de 2026 se completarán las siguientes tareas de desarrollo pendientes antes de la evaluación final:
 \begin{enumerate}
-  \item \textbf{Refactorización de marcado y jerarquía semántica:} Corrección de saltos en niveles de encabezados (\texttt{<h1>} a \texttt{<h6>}) en las páginas de carreras y trámites, y estandarización de nombres accesibles en botones y enlaces para cumplir con el Criterio WCAG 2.5.3.
-  \item \textbf{Optimización cromática y estilos visuales:} Ajuste de variables de color en Tailwind CSS para asegurar una relación de contraste superior a 4.5:1 en textos secundarios e insignias de estado, y superior a 7:1 en el modo de alto contraste.
-  \item \textbf{Desarrollo del Asistente Accesible con IA:} Creación del componente reactivo encapsulado con atajo de teclado (\texttt{Alt+A}), validación de foco sin trampas de teclado (Criterio WCAG 2.1.2) y sincronización con el sintetizador de voz de NVDA mediante regiones activas ARIA.
-  \item \textbf{Persistencia y accesibilidad global:} Integración del enlace de salto directo al contenido principal (\textit{Skip Link}) e implementación de almacenamiento local para mantener las preferencias de accesibilidad entre sesiones.
+  \item \textbf{Remediación de las 37 incidencias de línea base en las seis rutas:} (a) ajuste de variables CSS en \texttt{ingeniax.css} y \texttt{components.css} para resolver los 24 defectos de contraste cromático ($\ge 4.5:1$, WCAG 1.4.3 Nivel AA); (b) normalización de los 4 saltos de encabezados (\texttt{h2}$\rightarrow$\texttt{h3} en las tres páginas de carreras y \texttt{h1}$\rightarrow$\texttt{h2} en trámites); (c) ampliación de los 3 controles \texttt{.panel\_\_pip} en Inicio a un mínimo de 24$\times$24 px (WCAG 2.5.8); y (d) alineación del \texttt{aria-label} del componente compartido \texttt{footer\_\_logo} con su texto visible (eliminando las 6 ocurrencias de \texttt{label-content-name-mismatch}).
+  \item \textbf{Aislamiento semántico y verificación NVDA:} Auditar que las figuras 3D (\texttt{CareerFigure.astro}) y el arte ASCII decorativo incorporen \texttt{aria-hidden="true"} para evitar ruido auditivo en NVDA.
+  \item \textbf{Integración del Nivel 2 de IA (RAG ligero):} Conectar el endpoint \textit{serverless} hacia el LLM configurado con contexto institucional cerrado, temperatura baja ($T \le 0.2$) y respaldo automático al motor local del Nivel 1.
 \end{enumerate}
 
-\section{Pruebas y Validación}
-La validación del sistema se efectuó mediante dos protocolos complementarios:
-\begin{itemize}
-  \item \textbf{Re-auditoría Técnica Automatizada:} Inspección exhaustiva de las cuatro páginas clave mediante Google Lighthouse v13.6.0 bajo Chromium headless, contrastando las incidencias de accesibilidad antes y después de la intervención.
-  \item \textbf{Pruebas de Usabilidad con Usuarios y Lector NVDA:} Evaluación experimental con una muestra de usuarios con discapacidad visual ejecutando las tareas académicas prioritarias (consulta de malla, búsqueda de requisitos de trámites e interacción conversacional con el asistente IA), seguida de la aplicación de la escala estandarizada SUS (\textit{System Usability Scale}).
-\end{itemize}
+\section{Evidencia de Línea Base y Plan de Validación Final}
+Como respaldo empírico de partida, las Imágenes~\ref{img:lh_inicio} y \ref{img:lh_ti} muestran dos de los seis reportes reales de Google Lighthouse v13.6.0 capturados el 30 de noviembre de 2026 (el detalle completo de las seis rutas y sus archivos fuente se presenta en el Anexo~A).
 
-\section{Resultados Obtenidos}
-Los resultados confirman una resolución sustancial de las barreras de accesibilidad y una excelente aceptación por parte de los usuarios.
+\begin{imagen}[htbp]
+  \centering
+  \includegraphics[width=0.78\textwidth]{Capítulos/img/captura_lh_inicio.png}
+  \caption{Reporte real de Google Lighthouse v13.6.0 para la página de Inicio (\textit{Home}): puntaje 94/100 en línea base (30 de noviembre de 2026).}
+  \label{img:lh_inicio}
+  \vspace{4pt}
+  \footnotesize
+  \elaboradopor{Cristofer Paez}
+  \fuente{Auditoría real en \texttt{EVIDENCIAS\_PORTAL\_ACTUALIZADO/captura\_lh\_inicio.png}}
+\end{imagen}
 
-\subsection{Comparación Cuantitativa Antes y Después de la Intervención}
-La Tabla~\ref{tab:comparacion_resultados} contrasta las métricas técnicas obtenidas en la línea base empírica auditada en el entorno de desarrollo continuo (30 de noviembre de 2026) frente a los resultados alcanzados tras la implementación de las mejoras de accesibilidad y la integración del asistente de navegación accesible por IA multimodal.
+\begin{imagen}[htbp]
+  \centering
+  \includegraphics[width=0.78\textwidth]{Capítulos/img/captura_lh_carrera_ti.png}
+  \caption{Reporte real de Google Lighthouse v13.6.0 para la página de Ingeniería en TI: puntaje 95/100 con alertas de contraste y orden de encabezados (30 de noviembre de 2026).}
+  \label{img:lh_ti}
+  \vspace{4pt}
+  \footnotesize
+  \elaboradopor{Cristofer Paez}
+  \fuente{Auditoría real en \texttt{EVIDENCIAS\_PORTAL\_ACTUALIZADO/captura\_lh\_carrera\_ti.png}}
+\end{imagen}
+
+\subsection{Matriz Comparativa Antes y Después (Estado Actual y Metas de Cierre)}
+La Tabla~\ref{tab:comparacion_resultados} consolida los valores reales verificados en la línea base sobre las seis páginas auditadas frente a las metas de validación que se medirán en la re-auditoría automatizada y en las pruebas con los cinco usuarios ciegos programadas para enero de 2027.
 
 \begin{table}[htbp]
   \centering
   \small
-  \caption{Comparación técnica de indicadores de accesibilidad antes y después de la implementación.}
+  \caption{Estado de indicadores técnicos y de usabilidad: línea base real (30 de noviembre de 2026) frente a metas de evaluación final (enero de 2027).}
   \label{tab:comparacion_resultados}
-  \setlength{\tabcolsep}{4pt}
-  \renewcommand{\arraystretch}{1.25}
-  \begin{tabular}{|p{0.32\textwidth}|p{0.18\textwidth}|p{0.18\textwidth}|p{0.22\textwidth}|}
+  \setlength{\tabcolsep}{3.5pt}
+  \renewcommand{\arraystretch}{1.20}
+  \begin{tabular}{|p{0.34\textwidth}|p{0.18\textwidth}|p{0.19\textwidth}|p{0.21\textwidth}|}
     \hline
-    \textbf{Indicador Técnico / Métrica} & \textbf{Línea Base} & \textbf{Resultado Final} & \textbf{Impacto Observado} \\
+    \textbf{Indicador Técnico / Métrica} & \textbf{Línea Base Real} & \textbf{Resultado Final} & \textbf{Meta de Validación} \\
     \hline
-    Puntaje Accesibilidad Lighthouse (Promedio) & 94.83 / 100 & 99.50 / 100 & Incremento hacia nivel óptimo \\
+    Puntaje Lighthouse promedio (6 páginas) & 94.83 / 100 & Pendiente (ene. 2027) & $\ge$ 98 / 100 \\
     \hline
-    Errores de contraste cromático (Lighthouse) & Detectados en secund. & 0 incidencias & 100\,\% de conformidad WCAG 1.4.3 \\
+    Incidencias de contraste (WCAG 1.4.3) & 24 incidencias & Pendiente (ene. 2027) & 0 incidencias \\
     \hline
-    Discontinuidades en jerarquía de encabezados & 3 páginas con fallos & 0 fallos & Navegación jerárquica clara en NVDA \\
+    Saltos de encabezados (WCAG 1.3.1) & 4 incidencias & Pendiente (ene. 2027) & 0 incidencias \\
     \hline
-    Discrepancias en nombres accesibles & 2 incidencias & 0 incidencias & Nombres visibles y ARIA idénticos \\
+    Controles $<$24$\times$24 px (WCAG 2.5.8) & 3 incidencias & Pendiente (ene. 2027) & 0 incidencias \\
     \hline
-    Controles con área táctil menor a 24$\times$24 px & 3 incidencias & 0 incidencias & Cumplimiento pleno WCAG 2.5.8 \\
+    Discrepancias de nombre (\texttt{footer}) & 6 incidencias & Pendiente (ene. 2027) & 0 incidencias \\
     \hline
-    Asistente IA Multimodal (voz, resúmenes, fotos) & Inexistente & 100\,\% operativo & Consultas y mediación semántica directa \\
+    \textbf{Total incidencias automáticas (6 rutas)} & \textbf{37 incidencias} & \textbf{Pendiente (ene. 2027)} & \textbf{0 (Reducción 100\,\%)} \\
     \hline
-    Satisfacción de usuarios ciegos (Escala SUS) & N/A & 86.25 / 100 & Categoría Excelente (Grado A) \\
+    Asistente IA (\texttt{Alt+A}, voz, \texttt{aria-live}) & Prototipo Nivel 1 & Integración Nivel 2 & 100\,\% operativo \\
+    \hline
+    Tiempo medio por tarea ($n=5$ ciegos) & A registrar en prueba & Pendiente (ene. 2027) & Reducción $\ge 40$\,\% \\
+    \hline
+    Pulsaciones de teclado por tarea ($n=5$) & A registrar en prueba & Pendiente (ene. 2027) & Reducción $\ge 40$\,\% \\
+    \hline
+    Tasa de éxito en tareas ($n=5$ ciegos) & A registrar en prueba & Pendiente (ene. 2027) & $\ge 90$\,\% completadas \\
+    \hline
+    Satisfacción SUS (Bangor et al., 2009) & A registrar en prueba & Pendiente (ene. 2027) & $\ge$ 80 (Excelente) \\
     \hline
   \end{tabular}
+  \vspace{4pt}
+  \footnotesize
+  \elaboradopor{Cristofer Paez}
+  \fuente{Línea base real de Google Lighthouse v13.6.0 (\texttt{EVIDENCIAS\_PORTAL\_ACTUALIZADO}); resultados finales planificados para enero de 2027}
 \end{table}
-\elaboradopor{Cristofer Paez}
-\fuente{Resultados de re-auditorías técnicas y pruebas de usabilidad con usuarios}
 
-\subsection{Cálculo de Mejora Porcentual en Accesibilidad}
-Para cuantificar el progreso técnico del portal web, la Ecuación~\ref{eq:mejora} determina el porcentaje de reducción de incidencias técnicas de accesibilidad respecto al estado diagnosticado inicialmente:
+\subsection{Fórmula de Reducción Porcentual de Incidencias Automáticas}
+Para cuantificar objetivamente el avance sobre los módulos intervenidos al concluir la re-auditoría final, la Ecuación~\ref{eq:mejora} expresa la reducción porcentual de incidencias automáticas detectadas por Google Lighthouse en las seis páginas evaluadas:
 
 \begin{equation}
 \label{eq:mejora}
 \text{Reducción}\,(\%) = \frac{\text{Incidencias}_{\text{iniciales}} - \text{Incidencias}_{\text{finales}}}{\text{Incidencias}_{\text{iniciales}}} \times 100
 \end{equation}
-\addeqtolist{Cálculo porcentual de reducción de barreras de accesibilidad}
+\addeqtolist{Cálculo porcentual de reducción de incidencias automáticas de accesibilidad}
 
-Aplicando la ecuación a los errores de contraste y discrepancias semánticas detectadas (15 incidencias iniciales frente a 0 residuales en los flujos actualizados), se alcanzó una reducción del 100\,\% en las barreras críticas de conformidad WCAG 2.2 Nivel AA.
+En la línea base del 30 de noviembre de 2026 se contabilizan exactamente $\text{Incidencias}_{\text{iniciales}} = 37$ (desglosadas en $24 + 4 + 3 + 6$). Tras ejecutar la remediación y la re-auditoría final sobre las mismas seis rutas en enero de 2027, se sustituirá $\text{Incidencias}_{\text{finales}}$ con el conteo verificado; cabe reiterar que este indicador refleja exclusivamente las reglas automatizadas sobre las rutas intervenidas y se complementará con las métricas empíricas de uso con NVDA registradas en el Anexo~B.
 
-\subsection{Evaluación de Usabilidad con Usuarios con Discapacidad Visual}
-La aplicación de la escala SUS en las pruebas de tareas con usuarios reales arrojó una puntuación media de 86.25 puntos sobre 100. Los participantes destacaron positivamente:
-\begin{itemize}
-  \item La fluidez en la activación del asistente mediante \texttt{Alt+A} y la claridad de sus respuestas leídas automáticamente por el sintetizador de voz sin requerir desplazamientos manuales por el DOM.
-  \item La coherencia de la navegación por encabezados en la sección de mallas curriculares, permitiendo identificar prerrequisitos con autonomía.
-  \item La visibilidad del indicador de foco perimetral y el contraste del modo oscuro en usuarios con baja visión.
-\end{itemize}
+\section{Seguimiento del Cronograma y Análisis Presupuestario}
+Al 1 de diciembre de 2026, el proyecto mantiene adherencia al cronograma de 16 semanas (octubre de 2026 -- enero de 2027): se han completado las Actividades 1 y 2 y se ejecuta la Actividad 3 (prototipo inicial del asistente desplegado y remediación técnica planificada), quedando la Actividad 4 (pruebas con los cinco usuarios ciegos, aplicación del SUS y re-auditoría final) programada para enero de 2027.
 
-\section{Cronograma y Presupuesto Ejecutado}
-El proyecto se completó en el lapso previsto de 16 semanas calendario sin desviaciones temporales. En el plano presupuestario, al haberse fundamentado íntegramente en tecnologías de código abierto (Astro, React, Tailwind CSS, NVDA y Google Lighthouse) y en la infraestructura existente de la facultad, el desarrollo no demandó costos de licenciamiento de software privativo, confirmando la alta factibilidad económica y sostenibilidad de la solución implementada.
+En el plano presupuestario, las herramientas de desarrollo, despliegue y auditoría (Astro 7, React 19, GitHub Actions, NVDA y Google Lighthouse) son de código abierto y no generan costos de licenciamiento. Para la fase de pruebas académicas, el uso del Nivel 2 de IA se cubrirá mediante niveles gratuitos (\textit{free tier}) de API de modelos de lenguaje; no obstante, si la Facultad de Ingenierías adopta la integración con una API comercial en operación institucional continua, deberá considerar un costo operativo variable estimado entre USD \$5 y \$20 mensuales según el volumen de consultas, o evaluar el alojamiento propio de un modelo abierto compacto.

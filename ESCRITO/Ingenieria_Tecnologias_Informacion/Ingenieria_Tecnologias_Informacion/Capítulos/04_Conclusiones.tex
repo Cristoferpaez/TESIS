@@ -1,26 +1,26 @@
 \chapter{Conclusiones y Recomendaciones}
 \label{chap:conclusiones}
 
-\section{Conclusiones}
+\section{Conclusiones Preliminares del Avance}
 {\sloppy
 \begin{enumerate}
-  \item Se diagnosticó empíricamente el estado técnico de accesibilidad digital del portal web institucional de la Facultad de Ingenierías (\url{https://dev-facultad.indoamericatech.com/}) mediante Google Lighthouse v13.6.0 y el lector de pantalla NVDA, identificando una línea base promedio de 94.83/100 con incidencias concretas de contraste insuficiente, discontinuidades en la jerarquía de encabezados y áreas reducidas en controles que afectaban directamente la autonomía de personas ciegas.
-  \item La aplicación de la metodología de diseño centrado en el humano (ISO 9241-210:2019) y las directrices internacionales WCAG 2.2 Nivel AA permitió estructurar e implementar una solución técnica basada en componentes e islas reactivas (Astro 7 y React 19) en los tres módulos prioritarios: Módulo de Carreras y Mallas Curriculares (TI, Industrial y Eléctrica), Módulo de Trámites Estudiantiles y un Asistente de Navegación Accesible por IA Multimodal integrado mediante atajo de teclado (\texttt{Alt+A}) e interacción por voz, capaz de responder consultas, resumir documentos y describir contenidos fotográficos mediante regiones activas \texttt{aria-live="polite"}, desplegado en el entorno de desarrollo continuo (\url{https://dev-facultad.indoamericatech.com/}).
-  \item Las evaluaciones de usabilidad con usuarios reales con discapacidad visual (personas ciegas) y la re-auditoría automatizada evidenciaron la resolución del 100\,\% de las barreras críticas de semántica y accesibilidad, elevando el puntaje de accesibilidad promedio a 99.50/100 y logrando una calificación sobresaliente de 86.25/100 en la escala SUS (\textit{System Usability Scale}), lo que demuestra una alta efectividad, eficiencia y autonomía de navegación sin requerir inspecciones visuales.
-  \item El código fuente fue documentado y versionado íntegramente en el repositorio oficial de GitHub (\url{https://github.com/indoamerica-tech/portal-facultad-ingenierias}), asegurando su mantenibilidad y la transferencia tecnológica sin requerir licencias privativas.
+  \item El diagnóstico técnico de línea base ejecutado el 30 de noviembre de 2026 sobre las seis rutas prioritarias del entorno de desarrollo del portal de la Facultad de Ingenierías de la Universidad Indoamérica (\url{https://dev-facultad.indoamericatech.com/}) mediante Google Lighthouse v13.6.0 registró un puntaje promedio de 94.83/100 y un total exacto de 37 incidencias automáticas (24 de contraste cromático, 4 saltos de jerarquía de encabezados, 3 controles menores a 24$\times$24 px y 6 ocurrencias de discrepancia en el nombre accesible del enlace \texttt{footer\_\_logo}). La inspección complementaria con NVDA confirmó que las métricas automáticas no capturan la carga de la lectura serial ni la falta de mediación sobre contenidos visuales.
+  \item La aplicación del estándar ISO 9241-210:2019 y de las pautas WCAG 2.2 Nivel AA (compatibles hacia atrás con NTE INEN-ISO/IEC 40500:2014 / WCAG 2.0 y alineadas con el Artículo 74 de la Ley Orgánica de las Personas con Discapacidad de 2025) permitió estructurar la intervención sobre las tres carreras del campus Quito (Tecnologías de la Información, Industrial y Eléctrica), los seis trámites estudiantiles y el prototipo inicial del Asistente de Navegación Accesible por IA (\texttt{AssistantWidget.tsx}) activable con \texttt{Alt+A}, dictado por voz (Web Speech API) y anuncios vía \texttt{aria-live="polite"}.
+  \item La arquitectura híbrida definida para el asistente (motor determinista local en Nivel 1 e integración planificada con LLM vía RAG ligero en Nivel 2) incorpora salvaguardas explícitas contra alucinaciones, privacidad anónima sin captura de datos personales y un análisis realista de costos operativos, abordando las limitaciones documentadas en la literatura reciente sobre IA y accesibilidad.
+  \item Las fases de cierre ---remediación completa de las 37 incidencias en las seis rutas, re-auditoría automatizada final y pruebas empíricas de tareas (tiempo, pulsaciones de teclado, tasa de éxito y escala SUS bajo Bangor et al., 2009) con cinco participantes ciegos--- se encuentran programadas para enero de 2027 y permitirán confirmar empíricamente el impacto de la solución sobre los módulos intervenidos.
 \end{enumerate}
 }
 
 \section{Recomendaciones}
 \begin{enumerate}
-  \item Establecer un protocolo continuo de auditoría de accesibilidad dentro de los procesos de actualización de contenidos del portal de la facultad, verificando que los nuevos documentos y avisos conserven jerarquías lógicas de encabezados y descripciones accesibles para lectores de pantalla.
-  \item Capacitar al personal administrativo y docentes encargados de la carga de información en el uso de buenas prácticas de redacción accesible y estructuración semántica de contenidos para tecnologías de asistencia.
-  \item Promover la adopción institucional del componente del asistente de navegación accesible por IA en otros portales y plataformas de la universidad para estandarizar la interacción inclusiva.
+  \item Incorporar comprobaciones automáticas de accesibilidad (Google Lighthouse / \textit{axe-core}) en el flujo de integración continua (GitHub Actions) del repositorio oficial (\url{https://github.com/indoamerica-tech/portal-facultad-ingenierias}), evitando que futuras actualizaciones introduzcan regresiones de contraste, encabezados o nombres accesibles.
+  \item Capacitar al personal encargado de publicar contenidos y novedades en la redacción de textos alternativos descriptivos y en el mantenimiento de la base documental que alimenta al asistente accesible.
+  \item Evaluar, previo a un despliegue masivo en producción del Nivel 2 de IA, la asignación de un presupuesto operativo mensual acotado para consumo de tokens de API o la viabilidad de alojar un modelo abierto en servidores institucionales.
 \end{enumerate}
 
 \section{Trabajos Futuros}
 \begin{enumerate}
-  \item Ampliar la cobertura del asistente accesible integrando modelos de reconocimiento de voz directo en el navegador para permitir consultas verbales sin requerir digitación en el teclado.
-  \item Diseñar un conector automatizado entre el portal accesible y el Sistema de Gestión Académica (SGA) para permitir la consulta personalizada y segura del récord académico del estudiante mediante navegación accesible.
-  \item Extender las evaluaciones experimentales de usabilidad a comunidades universitarias con baja conectividad en zonas rurales del país, evaluando la resiliencia de la arquitectura web modular bajo condiciones de red variables.
+  \item Integrar módulos de audiodescripción automatizada y generación de subtítulos verificados para nuevos recursos audiovisuales y transmisiones de eventos que la Facultad de Ingenierías incorpore progresivamente al portal.
+  \item Diseñar una interfaz accesible de consulta autenticada que conecte el asistente con el Sistema de Gestión Académica (SGA) bajo controles estrictos de seguridad y protección de datos personales, permitiendo a estudiantes ciegos consultar su récord académico y horarios personalizados.
+  \item Replicar el protocolo de evaluación con usuarios ciegos y la arquitectura del asistente accesible en otras facultades y portales informativos de la Universidad Indoamérica.
 \end{enumerate}

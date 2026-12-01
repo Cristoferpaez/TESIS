@@ -18,6 +18,19 @@
 \usepackage[hidelinks]{hyperref} % opcional pero recomendado
 \usepackage{tikz}
 \usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc}
+\usepackage{listings}
+\lstset{
+  basicstyle=\ttfamily\scriptsize,
+  breaklines=true,
+  frame=single,
+  numbers=left,
+  numberstyle=\tiny,
+  tabsize=2,
+  showstringspaces=false,
+  inputencoding=utf8,
+  extendedchars=true,
+  literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1 {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1 {Ñ}{{\~N}}1 {¿}{{?`}}1 {¡}{{!`}}1
+}
 % Compatibilidad con FirmaEC: evita que hyperref inserte /OpenAction.
 \hypersetup{pdfstartview=}
 \renewcommand{\bibname}{REFERENCIAS} % report/book
@@ -92,9 +105,9 @@
 %  {Provincia, ciudad, parroquia, barrio}{correo1@ejemplo.com}{0999999999}
 %  [Nombres Apellidos][femenino][0000000000]
 %  [Pichincha, Quito, San Antonio de Pichincha, Alcantarillas][cristoferpaez57@gmail.com][0981705084]} % Autor/a(s)
-{\UTIDatosTutor{Maria Cristina Jiménez Hernandez}{femenino}} % Tutor/a
+{\UTIDatosTutor{María Cristina Jiménez Hernández}{femenino}} % Tutor/a
 {Quito, Ecuador} % Ciudad, País
-{2026} % Año
+{2027} % Año de culminación prevista (periodo oct. 2026 -- ene. 2027)
 
 % ==========================================================
 % PÁGINAS PRELIMINARES (romanos minúscula: i, ii, iii...)

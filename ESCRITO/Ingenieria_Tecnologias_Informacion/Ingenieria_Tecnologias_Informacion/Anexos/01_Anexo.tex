@@ -1,15 +1,151 @@
-\Anexo{Título del Anexo A}
+\Anexo{Evidencias de la Auditoría Técnica de Línea Base (Google Lighthouse v13.6.0)}
+\label{anexo:lighthouse}
 
-\textit{[Incluya una descripción breve del contenido del anexo. Ejemplo: documentación técnica, diagramas, configuraciones, evidencias o instrumentos aplicados.]}
+El presente anexo documenta las evidencias verificables de la auditoría automatizada ejecutada el 30 de noviembre de 2026 sobre las seis rutas prioritarias del entorno de desarrollo continuo del portal (\url{https://dev-facultad.indoamericatech.com/}). Los reportes originales interactivos (\texttt{.report.html}), los datos crudos estructurados (\texttt{.report.json}) y las capturas de pantalla se encuentran archivados en el repositorio del proyecto bajo la carpeta \texttt{EVIDENCIAS\_PORTAL\_ACTUALIZADO}.
 
-\begin{itemize}
-  \item \textit{[Documentación técnica.]}
-  \item \textit{[Manuales de usuario y administración.]}
-  \item \textit{[Evidencias de pruebas.]}
-  \item \textit{[Autorizaciones y validaciones de la entidad receptora.]}
-  \item \textit{[Repositorio de versionamiento (enlace).]}
-  \item \textit{[Formatos de entrevistas y encuestas aplicadas.]}
-\end{itemize}
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \caption{Desglose técnico de selectores e incidencias exactas de línea base en las seis rutas (37 incidencias totales).}
+  \label{tab:anexo_lh_desglose}
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.18}
+  \begin{tabular}{|p{0.22\textwidth}|c|p{0.58\textwidth}|c|}
+    \hline
+    \textbf{Ruta Auditada} & \textbf{Score} & \textbf{Reglas Fallidas y Elementos Detectados (JSON Lighthouse)} & \textbf{Incid.} \\
+    \hline
+    Inicio (\texttt{/}) & 94 & \texttt{color-contrast} (6: \texttt{.section-index}, \texttt{.bento\_\_step}, \texttt{.tramites\_\_footer}); \texttt{target-size} (3: \texttt{button.panel\_\_pip}); \texttt{label-content-name-mismatch} (1: \texttt{a.footer\_\_logo}). & 10 \\
+    \hline
+    Carrera de TI & 95 & \texttt{color-contrast} (3: \texttt{.badge-orange}, \texttt{h3.col\_\_title}); \texttt{heading-order} (1: \texttt{h4} en \texttt{.skills-grid}); \texttt{label-content-name-mismatch} (1: \texttt{a.footer\_\_logo}). & 5 \\
+    \hline
+    Carrera Industrial & 95 & \texttt{color-contrast} (3: \texttt{.badge-orange}, \texttt{h3.col\_\_title}); \texttt{heading-order} (1: \texttt{h4} en \texttt{.skills-grid}); \texttt{label-content-name-mismatch} (1: \texttt{a.footer\_\_logo}). & 5 \\
+    \hline
+    Carrera Eléctrica & 95 & \texttt{color-contrast} (3: \texttt{.badge-orange}, \texttt{h3.col\_\_title}); \texttt{heading-order} (1: \texttt{h4} en \texttt{.skills-grid}); \texttt{label-content-name-mismatch} (1: \texttt{a.footer\_\_logo}). & 5 \\
+    \hline
+    Trámites (\texttt{/tramites}) & 94 & \texttt{color-contrast} (8: \texttt{.section-index}, \texttt{.filter-btn}, 6 \texttt{.card-link}); \texttt{heading-order} (1: \texttt{h3} en tarjetas); \texttt{label-content-name-mismatch} (1: \texttt{a.footer\_\_logo}). & 10 \\
+    \hline
+    FAQ (\texttt{/faq}) & 96 & \texttt{color-contrast} (1: \texttt{.section-index}); \texttt{label-content-name-mismatch} (1: \texttt{a.footer\_\_logo}). & 2 \\
+    \hline
+    \textbf{Total / Promedio} & \textbf{94.83} & \textbf{24 contraste + 4 encabezados + 3 área táctil + 6 nombre-etiqueta} & \textbf{37} \\
+    \hline
+  \end{tabular}
+  \vspace{4pt}
+  \footnotesize
+  \elaboradopor{Cristofer Paez}
+  \fuente{Archivos JSON generados por Google Lighthouse v13.6.0 (Chromium Headless 157.0.0.0) en \texttt{EVIDENCIAS\_PORTAL\_ACTUALIZADO}}
+\end{table}
 
-% \Anexo{Título del Anexo B}
-% Contenido...
+En complemento a los reportes de Inicio y Carrera de TI presentados en el Capítulo~III, las Imágenes~\ref{img:anexo_lh_ind_elec} y \ref{img:anexo_lh_tram_faq} muestran las capturas de los cuatro reportes restantes de Google Lighthouse v13.6.0.
+
+\begin{imagen}[htbp]
+  \centering
+  \includegraphics[width=0.47\textwidth]{Capítulos/img/captura_lh_carrera_industrial.png}\hfill
+  \includegraphics[width=0.47\textwidth]{Capítulos/img/captura_lh_carrera_electrica.png}
+  \caption{Reportes reales de Google Lighthouse v13.6.0 para Ingeniería Industrial (95/100) e Ingeniería Eléctrica (95/100).}
+  \label{img:anexo_lh_ind_elec}
+  \vspace{4pt}
+  \footnotesize
+  \elaboradopor{Cristofer Paez}
+  \fuente{Evidencias en \texttt{EVIDENCIAS\_PORTAL\_ACTUALIZADO/captura\_lh\_carrera\_industrial.png} y \texttt{captura\_lh\_carrera\_electrica.png}}
+\end{imagen}
+
+\begin{imagen}[htbp]
+  \centering
+  \includegraphics[width=0.47\textwidth]{Capítulos/img/captura_lh_tramites.png}\hfill
+  \includegraphics[width=0.47\textwidth]{Capítulos/img/captura_lh_faq.png}
+  \caption{Reportes reales de Google Lighthouse v13.6.0 para Trámites Estudiantiles (94/100) y Preguntas Frecuentes (96/100).}
+  \label{img:anexo_lh_tram_faq}
+  \vspace{4pt}
+  \footnotesize
+  \elaboradopor{Cristofer Paez}
+  \fuente{Evidencias en \texttt{EVIDENCIAS\_PORTAL\_ACTUALIZADO/captura\_lh\_tramites.png} y \texttt{captura\_lh\_faq.png}}
+\end{imagen}
+
+\Anexo{Instrumentos Planificados de Evaluación con Usuarios Ciegos (n = 5): Consentimiento Informado y Registro SUS}
+\label{anexo:sus}
+
+Este anexo contiene los instrumentos que se aplicarán durante las sesiones de validación empírica con cinco personas ciegas programadas para enero de 2027 (Actividad 4 de ISO 9241-210).
+
+\section{Formato de Consentimiento Informado Accesible}
+\begin{quote}
+\small
+\textbf{Proyecto:} Actualización accesible del portal web de la Facultad de Ingenierías de la Universidad Indoamérica.\\
+\textbf{Investigador responsable:} Cristofer Alexander Paez Caza (Estudiante de Ingeniería en Tecnologías de la Información).\\
+\textbf{Propósito:} Evaluar la accesibilidad y facilidad de uso del portal web y de su asistente de navegación por IA mediante el lector de pantalla NVDA y teclado físico.\\
+\textbf{Declaración de derechos:} Su participación es completamente voluntaria y anónima (se asignará un código de \texttt{P01} a \texttt{P05}). No se recopilarán datos sensibles ni grabaciones públicas de su identidad. Durante la sesión se medirá únicamente el tiempo de realización de tres tareas académicas, el número de pulsaciones de teclado, la tasa de éxito y sus respuestas a un cuestionario breve de 10 preguntas (escala SUS). Usted puede pausar o retirarse en cualquier momento sin ninguna consecuencia.\\
+\textbf{Aceptación:} \textit{``Confirmo haber escuchado y comprendido este documento en formato accesible con mi lector de pantalla y acepto participar voluntariamente en esta evaluación.''} --- Registro de código de participante, fecha y aceptación verbal/digital.
+\end{quote}
+
+\section{Plantilla de Registro de Perfil, Carga de Interacción y Escala SUS por Participante}
+La Tabla~\ref{tab:anexo_perfil_tareas} y la Tabla~\ref{tab:anexo_sus_participantes} estructuran el registro individual que se completará al ejecutar las pruebas en enero de 2027, siguiendo los criterios de puntuación de Brooke \cite{brooke1996sus} y los rangos interpretativos de Bangor, Kortum y Miller \cite{bangor2009determining}.
+
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \caption{Plantilla de registro de perfil y métricas objetivas antes/después por participante ($n=5$, a aplicar en enero de 2027).}
+  \label{tab:anexo_perfil_tareas}
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.22}
+  \begin{tabular}{|c|c|p{0.18\textwidth}|c|c|c|c|c|}
+    \hline
+    \textbf{Cód.} & \textbf{Edad} & \textbf{Tipo de Ceguera} & \textbf{Años} & \textbf{Tiempo (s)} & \textbf{Pulsaciones} & \textbf{Éxito (\%)} & \textbf{SUS} \\
+    & & \textbf{(Cong. / Adq.)} & \textbf{NVDA} & \textbf{Antes / Desp.} & \textbf{Antes / Desp.} & \textbf{Antes / Desp.} & \textbf{(0--100)} \\
+    \hline
+    \texttt{P01} & --- & --- & --- & --- / --- & --- / --- & --- / --- & --- \\
+    \hline
+    \texttt{P02} & --- & --- & --- & --- / --- & --- / --- & --- / --- & --- \\
+    \hline
+    \texttt{P03} & --- & --- & --- & --- / --- & --- / --- & --- / --- & --- \\
+    \hline
+    \texttt{P04} & --- & --- & --- & --- / --- & --- / --- & --- / --- & --- \\
+    \hline
+    \texttt{P05} & --- & --- & --- & --- / --- & --- / --- & --- / --- & --- \\
+    \hline
+    \textbf{Prom.} & --- & \textbf{Ceguera total ($n=5$)} & --- & --- / --- & --- / --- & --- / --- & \textbf{Meta $\ge 80$} \\
+    \hline
+  \end{tabular}
+  \vspace{4pt}
+  \footnotesize
+  \elaboradopor{Cristofer Paez}
+  \fuente{Diseño experimental del proyecto (Actividad 4, ejecución planificada para enero de 2027)}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \caption{Plantilla de registro de los 10 ítems del cuestionario SUS por participante (escala Likert 1--5; interpretación según Bangor et al. \cite{bangor2009determining}).}
+  \label{tab:anexo_sus_participantes}
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.18}
+  \begin{tabular}{|c|p{0.46\textwidth}|c|c|c|c|c|}
+    \hline
+    \textbf{Ítem} & \textbf{Afirmación del Cuestionario SUS (Adaptación al Español)} & \textbf{P01} & \textbf{P02} & \textbf{P03} & \textbf{P04} & \textbf{P05} \\
+    \hline
+    1 & Creo que utilizaría este portal con frecuencia. & --- & --- & --- & --- & --- \\
+    \hline
+    2 & Encontré el portal innecesariamente complejo. & --- & --- & --- & --- & --- \\
+    \hline
+    3 & Pensé que el portal era fácil de usar con lector de pantalla. & --- & --- & --- & --- & --- \\
+    \hline
+    4 & Creo que necesitaría apoyo técnico para usar este portal. & --- & --- & --- & --- & --- \\
+    \hline
+    5 & Encontré que las funciones (incluido el asistente IA) estaban bien integradas. & --- & --- & --- & --- & --- \\
+    \hline
+    6 & Pensé que había demasiada inconsistencia en el portal. & --- & --- & --- & --- & --- \\
+    \hline
+    7 & Imagino que la mayoría aprendería a usar este portal rápidamente. & --- & --- & --- & --- & --- \\
+    \hline
+    8 & Encontré el portal muy engorroso de utilizar. & --- & --- & --- & --- & --- \\
+    \hline
+    9 & Me sentí muy seguro/a al navegar por el portal de manera autónoma. & --- & --- & --- & --- & --- \\
+    \hline
+    10 & Necesité aprender muchas cosas antes de poder operar el portal. & --- & --- & --- & --- & --- \\
+    \hline
+    \multicolumn{2}{|r|}{\textbf{Puntaje SUS Individual (0--100) / Rango Bangor (2009):}} & --- & --- & --- & --- & --- \\
+    \hline
+  \end{tabular}
+  \vspace{4pt}
+  \footnotesize
+  \elaboradopor{Cristofer Paez}
+  \fuente{Adaptado de Brooke \cite{brooke1996sus} y rangos adjetivos de Bangor, Kortum y Miller \cite{bangor2009determining}}
+\end{table}

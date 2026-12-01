@@ -1,6 +1,13 @@
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {imagen}{\numberline {1}{\ignorespaces Esquema conceptual de la arquitectura de componentes y navegación modular accesible.}}{40}{imagen.caption.8}%
+\contentsline {imagen}{\numberline {1}{\ignorespaces Esquema conceptual de la arquitectura de componentes y navegación modular accesible.}}{41}{imagen.caption.8}%
+\addvspace {10\p@ }
+\contentsline {imagen}{\numberline {2}{\ignorespaces Vista de línea base del entorno de desarrollo continuo del portal (\url {https://dev-facultad.indoamericatech.com/}) capturada el 30 de noviembre de 2026.}}{45}{imagen.caption.10}%
+\contentsline {imagen}{\numberline {3}{\ignorespaces Prototipo del Asistente de Navegación Accesible por IA activado con \texttt {Alt+A}, respondiendo con un resumen conciso de la malla de Ingeniería Industrial y enlaces verificables.}}{45}{imagen.caption.11}%
+\contentsline {imagen}{\numberline {4}{\ignorespaces Reporte real de Google Lighthouse v13.6.0 para la página de Inicio (\textit {Home}): puntaje 94/100 en línea base (30 de noviembre de 2026).}}{49}{imagen.caption.12}%
+\contentsline {imagen}{\numberline {5}{\ignorespaces Reporte real de Google Lighthouse v13.6.0 para la página de Ingeniería en TI: puntaje 95/100 con alertas de contraste y orden de encabezados (30 de noviembre de 2026).}}{50}{imagen.caption.13}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
+\contentsline {imagen}{\numberline {6}{\ignorespaces Reportes reales de Google Lighthouse v13.6.0 para Ingeniería Industrial (95/100) e Ingeniería Eléctrica (95/100).}}{60}{imagen.caption.19}%
+\contentsline {imagen}{\numberline {7}{\ignorespaces Reportes reales de Google Lighthouse v13.6.0 para Trámites Estudiantiles (94/100) y Preguntas Frecuentes (96/100).}}{60}{imagen.caption.20}%
 \addvspace {10\p@ }

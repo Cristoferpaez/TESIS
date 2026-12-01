@@ -88,21 +88,32 @@ A.~Pradhan, K.~Mehta, and L.~Findlater, ````{Accessibility Came by Accident}'':
   Factors in Computing Systems (CHI '18)}.\hskip 1em plus 0.5em minus
   0.4em\relax New York, NY, USA: ACM, 2018, pp. 1--13.
 
-\bibitem{conadis2023estadisticas}
-{Consejo Nacional para la Igualdad de Discapacidades (CONADIS)},
-  ``Estad{\'i}sticas del registro nacional de discapacidades,'' Quito, Ecuador,
-  2023, disponible en: \url{https://www.consejodiscapacidades.gob.ec/}.
+\bibitem{kodandaram2024enabling}
+S.~R. Kodandaram, U.~Uckun, X.~Bi, I.~V. Ramakrishnan, and V.~Ashok, ``Enabling
+  uniform computer interaction experience for blind users through large
+  language models,'' in \emph{Proceedings of the 26th International ACM
+  SIGACCESS Conference on Computers and Accessibility (ASSETS '24)}.\hskip 1em
+  plus 0.5em minus 0.4em\relax New York, NY, USA: ACM, 2024, pp. 1--14.
 
-\bibitem{lod_ecuador}
-{Asamblea Nacional del Ecuador}, ``Ley org{\'a}nica de discapacidades,''
-  Registro Oficial N.° 796, Quito, Ecuador, 2012, con reformas vigentes a
-  2023. Artículos 64 y 65 sobre accesibilidad TIC.
+\bibitem{adnin2024king}
+R.~Adnin and M.~Das, ````{I} look at it as the king of knowledge'': How blind
+  people use and understand generative {AI} tools,'' in \emph{Proceedings of
+  the 26th International ACM SIGACCESS Conference on Computers and
+  Accessibility (ASSETS '24)}.\hskip 1em plus 0.5em minus 0.4em\relax New York,
+  NY, USA: ACM, 2024, pp. 1--14.
 
-\bibitem{inen40500}
-{Servicio Ecuatoriano de Normalizaci{\'o}n (INEN)}, ``{NTE INEN-ISO/IEC
-  40500:2016 Tecnología de la información --- Directrices de accesibilidad
-  para el contenido web (WCAG 2.0) (ISO/IEC 40500:2012, IDT)},'' Quito,
-  Ecuador, 2016, norma Técnica Ecuatoriana Oficial.
+\bibitem{alharbi2024misfitting}
+R.~Alharbi, P.~Lor, J.~Herskovitz, S.~Schoenebeck, and R.~N. Brewer,
+  ``Misfitting with {AI}: How blind people verify and contest {AI} errors,'' in
+  \emph{Proceedings of the 26th International ACM SIGACCESS Conference on
+  Computers and Accessibility (ASSETS '24)}.\hskip 1em plus 0.5em minus
+  0.4em\relax New York, NY, USA: ACM, 2024, pp. 1--14.
+
+\bibitem{huh2023genassist}
+M.~Huh, Y.-H. Peng, and A.~Pavel, ``{GenAssist}: Making image generation
+  accessible,'' in \emph{Proceedings of the 36th Annual ACM Symposium on User
+  Interface Software and Technology (UIST '23)}.\hskip 1em plus 0.5em minus
+  0.4em\relax New York, NY, USA: ACM, 2023, pp. 1--17.
 
 \bibitem{brooke1996sus}
 J.~Brooke, ``{SUS}: A `quick and dirty' usability scale,'' in \emph{Usability
@@ -110,18 +121,57 @@ J.~Brooke, ``{SUS}: A `quick and dirty' usability scale,'' in \emph{Usability
   B.~Weerdmeester, Eds.\hskip 1em plus 0.5em minus 0.4em\relax London, UK:
   Taylor \& Francis, 1996, pp. 189--194.
 
+\bibitem{bangor2009determining}
+A.~Bangor, P.~Kortum, and J.~Miller, ``Determining what individual {SUS} scores
+  mean: Adding an adjective rating scale,'' \emph{Journal of Usability
+  Studies}, vol.~4, no.~3, pp. 114--123, 2009.
+
+\bibitem{conadis2023estadisticas}
+{Consejo Nacional para la Igualdad de Discapacidades (CONADIS)},
+  ``Estad{\'i}sticas del registro nacional de discapacidades,'' CONADIS y
+  Ministerio de Salud P{\'u}blica del Ecuador, Quito, Ecuador, 2025, disponible
+  en:
+  \url{https://www.consejodiscapacidades.gob.ec/estadisticas-de-discapacidad/}.
+
+\bibitem{lod_ecuador}
+{Asamblea Nacional del Ecuador}, ``Ley org{\'a}nica de discapacidades,''
+  Suplemento del Registro Oficial N.° 796, Quito, Ecuador, Sep. 2012,
+  art{\'i}culos 63, 64 y 65 sobre accesibilidad a la comunicaci{\'o}n y
+  portales web; derogada por la Ley Org{\'a}nica de las Personas con
+  Discapacidad de 2025.
+
+\bibitem{lopd_discapacidad2025}
+------, ``Ley org{\'a}nica de las personas con discapacidad,'' Cuarto
+  Suplemento del Registro Oficial N.° 73, Quito, Ecuador, Jul. 2025,
+  art{\'i}culo 74 sobre obligatoriedad de sitios web accesibles para
+  instituciones p{\'u}blicas y privadas.
+
+\bibitem{inen40500}
+{Servicio Ecuatoriano de Normalizaci{\'o}n (INEN)}, ``{NTE INEN-ISO/IEC
+  40500:2014 Tecnolog{\'i}a de la informaci{\'o}n --- Directrices de
+  accesibilidad para el contenido web (WCAG 2.0) (ISO/IEC 40500:2012, IDT)},''
+  Registro Oficial N.° 171, Quito, Ecuador, 2014, adoptada de forma
+  obligatoria en Nivel AA mediante el Reglamento T{\'e}cnico Ecuatoriano RTE
+  INEN 288 (2016).
+
+\bibitem{rte_inen_288}
+------, ``{Reglamento T{\'e}cnico Ecuatoriano RTE INEN 288: Accesibilidad para
+  el contenido web},'' Quito, Ecuador, Feb. 2016, establece conformidad
+  obligatoria Nivel AA bajo NTE INEN-ISO/IEC 40500 (WCAG 2.0).
+
 \bibitem{peltonen2021microfrontends}
 S.~Peltonen, L.~Mezzalira, and D.~Taibi, ``Motivations, benefits, and issues
   for adopting micro-frontends: A multivocal literature review,''
   \emph{Information and Software Technology}, vol. 136, p. 106571, 2021.
 
-\bibitem{richards2020fundamentals}
-M.~Richards and N.~Ford, \emph{Fundamentals of Software Architecture: An
-  Engineering Approach}.\hskip 1em plus 0.5em minus 0.4em\relax Sebastopol, CA,
-  USA: O'Reilly Media, 2020.
-
 \bibitem{sommerville2016software}
 I.~Sommerville, \emph{Software Engineering}, 10th~ed.\hskip 1em plus 0.5em
   minus 0.4em\relax Boston, MA, USA: Pearson, 2016.
+
+\bibitem{nielsen1993mathematical}
+J.~Nielsen and T.~K. Landauer, ``A mathematical model of the finding of
+  usability problems,'' in \emph{Proceedings of the INTERACT '93 and CHI '93
+  Conference on Human Factors in Computing Systems}.\hskip 1em plus 0.5em minus
+  0.4em\relax New York, NY, USA: ACM, 1993, pp. 206--213.
 
 \end{thebibliography}
