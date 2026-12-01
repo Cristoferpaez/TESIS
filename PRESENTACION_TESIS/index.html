@@ -590,15 +590,15 @@
     </div>
   </section>
 
-  <!-- ============ SLIDE 11 · PRUEBA EN VIVO: INTERFAZ VISUAL (CÓMO LO VEMOS NOSOTROS) ============ -->
+  <!-- ============ SLIDE 11 · PRUEBA EN VIVO: ASISTENTE IA ============ -->
   <section class="slide" data-slide="11" id="slide-11" data-stable-id="demo-visual">
     <div class="slide-inner">
-      <p class="kicker" data-in="g1">05 · Evidencia y prueba interactiva del prototipo Nivel 1 (interfaz visual)</p>
-      <h2 data-in="g2">Prueba en vivo: <em>cómo lo vemos nosotros</em></h2>
+      <p class="kicker" data-in="g1">05 · Evidencia y prueba interactiva del prototipo Nivel 1</p>
+      <h2 data-in="g2">Prueba en vivo: <em>Asistente IA</em></h2>
       <div class="demo-grid" data-in="g3">
         <div class="mini-widget">
           <div class="mw-head">
-            <strong>Asistente IA Accesible · Interfaz visual del portal</strong>
+            <strong>Asistente IA Accesible · Prototipo en vivo</strong>
             <span>Atajo real: Alt + A · Texto + aria-live</span>
           </div>
           <div class="mw-body" id="mwBody">
@@ -612,16 +612,11 @@
           </form>
         </div>
 
-        <div class="evidence-shots">
-          <button type="button" class="ev-shot" data-zoom-img="assets/09_portal_asistente_ia_respuesta_malla.png" data-zoom-title="Captura real en dev-facultad.indoamericatech.com — Asistente IA respondiendo">
-            <span class="zoom-badge">🔍 Ampliar</span>
-            <img src="assets/09_portal_asistente_ia_respuesta_malla.png" alt="Captura real del asistente respondiendo en dev-facultad.indoamericatech.com">
-            <span><strong>Captura real en vivo (dev):</strong> consulta sobre malla de Ingeniería Industrial con enlace directo.</span>
-          </button>
-          <button type="button" class="ev-shot" data-zoom-img="assets/01_portal_inicio_home.png" data-zoom-title="Captura real del portal en desarrollo — Inicio">
-            <span class="zoom-badge">🔍 Ampliar</span>
-            <img src="assets/01_portal_inicio_home.png" alt="Captura real del portal en desarrollo">
-            <span><strong>Entorno dev activo:</strong> <code>https://dev-facultad.indoamericatech.com/</code> (compilación estática Astro 7 en 3,2 s).</span>
+        <div class="evidence-shots single-shot">
+          <button type="button" class="ev-shot ev-shot-large" data-zoom-img="assets/09_portal_asistente_ia_respuesta_malla.png" data-zoom-title="Captura real en dev-facultad.indoamericatech.com — Portal con Widget Asistente IA">
+            <span class="zoom-badge">🔍 Clic para ampliar</span>
+            <img src="assets/09_portal_asistente_ia_respuesta_malla.png" alt="Captura real del portal web mostrando el widget del Asistente de IA respondiendo en dev-facultad.indoamericatech.com">
+            <span><strong>Captura real en vivo (entorno dev):</strong> widget del Asistente IA integrado en <code>https://dev-facultad.indoamericatech.com/</code> respondiendo sobre la malla de Ingeniería Industrial con enlace verificable.</span>
           </button>
         </div>
       </div>
@@ -659,32 +654,28 @@
           </div>
         </div>
 
-        <!-- DERECHA: QUÉ HACE EL ASISTENTE + CAPTURAS AMPLIABLES DE RESPALDO -->
+        <!-- DERECHA: QUÉ HACE EL ASISTENTE PARA EL USUARIO CIEGO (4 CAPACIDADES) -->
         <div class="ai-cap-col" id="aiCapCol">
-          <div class="ai-cap-grid">
+          <div class="ai-cap-grid ai-cap-grid-full">
             <div class="ai-cap-card">
-              <strong>1 · Acceso por voz directa</strong>
-              <p>Se abre con <code>Alt+A</code> y escucha al instante (estilo ChatGPT Voice), evitando navegar menús complejos con el teclado.</p>
+              <span class="cap-num">01</span>
+              <strong>Acceso por voz directa</strong>
+              <p>Se abre con <code>Alt+A</code> y escucha al instante (estilo ChatGPT Voice), evitando recorrer menús complejos con el teclado.</p>
             </div>
             <div class="ai-cap-card">
-              <strong>2 · Resumen de documentos</strong>
+              <span class="cap-num">02</span>
+              <strong>Resumen de documentos</strong>
               <p>Sintetiza mallas de 8–9 semestres o reglamentos de 50 páginas en 30 segundos de audio claro y estructurado.</p>
             </div>
             <div class="ai-cap-card">
-              <strong>3 · Descripción de fotos/videos</strong>
-              <p>Traduce a lenguaje natural fotografías de laboratorios, eventos e ilustraciones 3D que el usuario ciego no puede ver.</p>
+              <span class="cap-num">03</span>
+              <strong>Descripción de fotos/videos</strong>
+              <p>Traduce a lenguaje natural fotografías de laboratorios, eventos e ilustraciones 3D que el usuario ciego no puede percibir visualmente.</p>
             </div>
             <div class="ai-cap-card">
-              <strong>4 · Cero alucinaciones</strong>
-              <p>Responde solo con datos oficiales de la facultad, cita el enlace de origen y deriva a secretaría si falta un dato.</p>
-            </div>
-          </div>
-
-          <div class="evidence-mini-bar">
-            <span><strong>Soporte visual (personas videntes / prototipo dev):</strong> el widget también se muestra en pantalla en <code>dev-facultad.indoamericatech.com</code>.</span>
-            <div style="display:flex; gap:6px;">
-              <button type="button" class="ev-open-btn" data-zoom-img="assets/09_portal_asistente_ia_respuesta_malla.png" data-zoom-title="Captura real en dev-facultad.indoamericatech.com — Widget Asistente IA">🔍 Ver widget</button>
-              <button type="button" class="ev-open-btn" data-zoom-img="assets/01_portal_inicio_home.png" data-zoom-title="Captura real del portal en desarrollo — Inicio">🔍 Ver portal</button>
+              <span class="cap-num">04</span>
+              <strong>Cero alucinaciones</strong>
+              <p>Responde solo con datos oficiales de la facultad, cita el enlace de origen verificable y deriva a secretaría si falta un dato.</p>
             </div>
           </div>
         </div>

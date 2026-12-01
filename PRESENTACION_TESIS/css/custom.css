@@ -513,19 +513,28 @@ code, .slide code {
   flex-direction: column;
   gap: 10px;
 }
+.evidence-shots.single-shot {
+  height: 100%;
+}
 .ev-shot {
   background: #fff;
   border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 8px;
+  border-radius: 14px;
+  padding: 10px;
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 8px;
   position: relative;
   cursor: zoom-in;
   transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
   text-align: left;
   font-family: inherit;
+}
+.ev-shot-large {
+  flex: 1;
+  justify-content: space-between;
+  padding: 12px;
+  box-shadow: var(--shadow-whisper);
 }
 .ev-shot:hover {
   transform: translateY(-2px);
@@ -540,13 +549,21 @@ code, .slide code {
   border-radius: 8px;
   border: 1px solid #e2e8f0;
 }
-.ev-shot span { font-size: 0.79rem; color: var(--text-soft); }
+.ev-shot-large img {
+  flex: 1;
+  max-height: clamp(240px, 44vh, 390px);
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 10px;
+}
+.ev-shot span { font-size: clamp(12.5px, 0.9vw, 14.5px); color: var(--text-soft); line-height: 1.38; }
 .ev-shot .zoom-badge {
   position: absolute;
-  top: 14px;
-  right: 14px;
-  padding: 3px 9px;
-  font-size: 0.7rem;
+  top: 20px;
+  right: 20px;
+  padding: 5px 11px;
+  font-size: 0.74rem;
+  color: #fff;
 }
 
 /* ============ SLIDE 12: INTERFAZ DE VOZ ESTILO CHATGPT VOICE (PERSONA CIEGA) ============ */
@@ -647,29 +664,51 @@ code, .slide code {
 }
 
 .ai-cap-col {
-  display: flex; flex-direction: column; gap: 9px; justify-content: space-between;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
 .ai-cap-grid {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: clamp(10px, 1.2vw, 16px);
+  flex: 1;
+  height: 100%;
 }
 .ai-cap-card {
-  background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
-  padding: 10px 12px; display: flex; flex-direction: column; gap: 4px;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-top: 3.5px solid var(--purple);
+  border-radius: 14px;
+  padding: clamp(14px, 1.8vh, 22px) clamp(14px, 1.4vw, 20px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: var(--shadow-whisper);
 }
-.ai-cap-card strong { font-size: 0.9rem; color: var(--purple-2); }
-.ai-cap-card p { font-size: clamp(12px, 0.86vw, 13.8px); color: var(--text-dim); line-height: 1.32; }
-
-.evidence-mini-bar {
-  background: #fff; border: 1px solid var(--line); border-radius: 12px;
-  padding: 9px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+.ai-cap-card:nth-child(2), .ai-cap-card:nth-child(3) {
+  border-top-color: var(--orange);
 }
-.evidence-mini-bar span { font-size: 0.82rem; color: var(--text-dim); }
-.ev-open-btn {
-  padding: 6px 11px; border-radius: var(--radius-pill); border: 1px solid var(--purple);
-  background: #faf5ff; color: var(--purple-2); font-family: inherit;
-  font-size: 0.78rem; font-weight: 700; cursor: pointer; white-space: nowrap;
+.cap-num {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: color-mix(in oklch, var(--purple) 13%, white);
+  color: var(--purple-2);
+  font-size: 0.8rem;
+  font-weight: 800;
 }
-.ev-open-btn:hover { background: var(--purple-2); color: #fff; }
+.ai-cap-card:nth-child(2) .cap-num,
+.ai-cap-card:nth-child(3) .cap-num {
+  background: color-mix(in oklch, var(--orange) 15%, white);
+  color: var(--orange-2);
+}
+.ai-cap-card strong { font-size: clamp(15px, 1.15vw, 18.5px); color: var(--text); line-height: 1.2; }
+.ai-cap-card p { font-size: clamp(13px, 0.96vw, 15.5px); color: var(--text-dim); line-height: 1.42; }
 
 /* ============ SLIDE 13: CIERRE Y PREGUNTAS ============ */
 .closing-wrap { text-align: center; display: flex; flex-direction: column; align-items: center; gap: clamp(12px, 1.8vh, 22px); }

@@ -76,10 +76,10 @@ window.THESIS_DATA = {
       notes: 'Explicar el flujo GitHub -> GitHub Actions -> dev-facultad.indoamericatech.com sin tocar producción. Mostrar el semáforo de qué está hecho hoy, qué se hace en diciembre y qué pasa a enero de 2027, junto con las exclusiones claras.'
     },
     'demo-visual': {
-      title: 'Prueba en vivo: cómo lo vemos nosotros',
+      title: 'Prueba en vivo: Asistente IA',
       section: 'Implementación',
       optional: false,
-      notes: 'Mostrar primero la interfaz visual del prototipo Nivel 1 tal como la vemos las personas sin discapacidad: haz clic en un botón rápido o escribe una consulta para ver la respuesta estructurada con enlace verificable y el espejo técnico aria-live, además de las capturas ampliables del entorno dev.'
+      notes: 'Mostrar primero la prueba en vivo del prototipo Nivel 1 del Asistente IA: haz clic en un botón rápido o escribe una consulta para ver la respuesta estructurada con enlace verificable y el espejo técnico aria-live, junto con la captura ampliable del widget integrado en dev-facultad.indoamericatech.com.'
     },
     'demo-voz-ciegos': {
       title: '¿Cómo lo usa una persona ciega? (Modo voz)',
