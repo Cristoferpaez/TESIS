@@ -595,24 +595,95 @@
   }
 
   /* ============================================================
-     WIDGET 3 · SLIDE 9: INSPECTOR DE ARQUITECTURA DISTRIBUIDA
+     WIDGET 3 · SLIDE 9: ARQUITECTURA DISTRIBUIDA + SIMULADOR DE FLUJO
      ============================================================ */
+  const archGrid = document.getElementById('archWideGrid');
   const archButtons = document.querySelectorAll('.arch-col-card');
+  const archConns = document.querySelectorAll('[data-arch-conn]');
   const archEyebrow = document.getElementById('archEyebrow');
   const archTitle = document.getElementById('archTitle');
-  const archBullets = document.getElementById('archBullets');
+  const archCards = document.getElementById('archCards');
   const archFoot = document.getElementById('archFoot');
+  const archFlowBtn = document.getElementById('archFlowBtn');
+  const archFlowStatus = document.getElementById('archFlowStatus');
+  let archFlowTimer = null;
+
+  function stopArchFlow() {
+    if (archFlowTimer) {
+      clearInterval(archFlowTimer);
+      archFlowTimer = null;
+    }
+    if (archGrid) archGrid.classList.remove('is-simulating');
+    archConns.forEach((c) => {
+      c.classList.remove('is-hot');
+      const arr = c.querySelector('.conn-arrow');
+      if (arr) arr.textContent = '⇄';
+    });
+    if (archFlowBtn) {
+      archFlowBtn.classList.remove('is-playing');
+      archFlowBtn.textContent = '▶ Simular flujo de una consulta';
+    }
+  }
 
   function selectArch(key) {
     const info = DATA.archDetails[key];
     if (!info) return;
     archButtons.forEach((b) => b.classList.toggle('active', b.dataset.layer === key));
-    archEyebrow.textContent = info.eyebrow;
-    archTitle.textContent = info.title;
-    archBullets.innerHTML = info.bullets.map((b) => `<li>${b}</li>`).join('');
-    archFoot.textContent = info.foot;
+    if (archEyebrow) archEyebrow.textContent = info.eyebrow;
+    if (archTitle) archTitle.textContent = info.title;
+    if (archFoot) archFoot.textContent = info.status;
+    if (archCards && info.cards) {
+      archCards.innerHTML = info.cards
+        .map((c) => `<div class="arch-detail-tile"><b>${c.tag}</b><span>${c.text}</span></div>`)
+        .join('');
+    }
   }
-  archButtons.forEach((b) => b.addEventListener('click', () => selectArch(b.dataset.layer)));
+
+  archButtons.forEach((b) =>
+    b.addEventListener('click', () => {
+      stopArchFlow();
+      selectArch(b.dataset.layer);
+      if (archFlowStatus) {
+        const info = DATA.archDetails[b.dataset.layer];
+        archFlowStatus.textContent = info ? `Inspeccionando ${info.eyebrow}: ${info.title}` : '';
+      }
+    })
+  );
+
+  if (archFlowBtn && DATA.archFlowSteps) {
+    archFlowBtn.addEventListener('click', () => {
+      if (archFlowTimer) {
+        stopArchFlow();
+        if (archFlowStatus) archFlowStatus.textContent = 'Simulación detenida. Haz clic en cualquier capa para inspeccionarla.';
+        return;
+      }
+      let idx = 0;
+      archFlowBtn.classList.add('is-playing');
+      archFlowBtn.textContent = '⏹ Detener simulación';
+      if (archGrid) archGrid.classList.add('is-simulating');
+
+      const runStep = () => {
+        if (idx >= DATA.archFlowSteps.length) {
+          stopArchFlow();
+          selectArch('ai');
+          if (archFlowStatus) archFlowStatus.textContent = 'Recorrido completado: consulta por voz → respuesta oficial verificada en segundos.';
+          return;
+        }
+        const st = DATA.archFlowSteps[idx++];
+        selectArch(st.layer);
+        if (archFlowStatus) archFlowStatus.textContent = st.msg;
+        archConns.forEach((c) => {
+          const hot = st.arrows.includes(c.dataset.archConn);
+          c.classList.toggle('is-hot', hot);
+          const arr = c.querySelector('.conn-arrow');
+          if (arr) arr.textContent = hot ? (st.dir === 'back' ? '←' : '→') : '⇄';
+        });
+      };
+
+      runStep();
+      archFlowTimer = setInterval(runStep, 2300);
+    });
+  }
   selectArch('ai');
 
   /* ============================================================

@@ -217,53 +217,58 @@ window.THESIS_DATA = {
     }
   ],
 
-  /* Detalle interactivo de las 4 capas */
+  /* Detalle interactivo de las 4 capas (formato visual en 3 tarjetas por capa) */
   archDetails: {
     user: {
-      eyebrow: 'Columna 1 · Interacción No Visual',
+      eyebrow: 'Capa 0 · Interacción No Visual',
       title: 'Persona Ciega (Voz + Teclado + NVDA)',
-      bullets: [
-        'Atajo global Alt+A abre el asistente y sitúa el foco directo sin trampas de teclado (WCAG 2.1.2).',
-        'Interfaz conversacional por voz (Web Speech API, es-EC) inspirada en asistentes de voz como ChatGPT Voice.',
-        'Salida automática mediante región aria-live="polite" y síntesis de voz sin exigir exploración visual.',
-        'Navegación estructural limpia por teclado (Tab y tecla H) tras corregir los 4 saltos de encabezados.'
-      ],
-      foot: 'Estado actual: Atajo Alt+A, Escape, Web Speech API y aria-live ya implementados en AssistantWidget.tsx.'
+      status: 'Operativo en dev · Atajo Alt+A, Escape, Web Speech API y aria-live activos',
+      cards: [
+        { tag: 'Entrada directa', text: 'Atajo global Alt+A y dictado por voz (Web Speech API, es-EC) sin trampas de teclado.' },
+        { tag: 'Salida auditiva', text: 'Región aria-live="polite" y síntesis de voz inmediata sin explorar visualmente.' },
+        { tag: 'Navegación limpia', text: 'Recorrido fluido por teclado (Tab y tecla H) tras corregir los 4 saltos de encabezados.' }
+      ]
     },
     web: {
-      eyebrow: 'Columna 2 · Frontend Accesible',
-      title: 'Astro 7 (Estático) + Islas React 19',
-      bullets: [
-        'Astro compila HTML5 semántico ligero (<header>, <main>, <nav>, <footer>) para las 6 rutas prioritarias.',
-        'Remediación planificada de 37 incidencias exactas (24 contraste ≥ 4.5:1, 4 encabezados, 3 áreas ≥ 24px, 6 footer__logo).',
-        'Aislamiento semántico (aria-hidden="true") en figuras 3D (CareerFigure.astro) y arte ASCII decorativo.',
-        'Islas React 19 hidratadas bajo demanda para buscador de trámites, acordeones ARIA y preferencias en localStorage.'
-      ],
-      foot: 'Estado actual: Entorno dev activo; remediación completa de las 37 incidencias en curso (diciembre 2026).'
+      eyebrow: 'Capas 1 y 2 · Frontend Accesible',
+      title: 'Astro 7 Estático + Islas React 19',
+      status: 'En curso (Dic. 2026) · Remediación de las 37 incidencias sobre las 6 rutas',
+      cards: [
+        { tag: 'HTML5 semántico', text: '6 rutas estáticas ultraligeras con landmarks claros, Skip Link y jerarquía h1–h3.' },
+        { tag: 'WCAG 2.2 AA', text: 'Corrección de 24 contrastes, 4 encabezados, 3 áreas táctiles ≥ 24 px y 6 footer__logo.' },
+        { tag: 'Aislamiento ARIA', text: 'Figuras 3D y arte ASCII ocultos a NVDA (aria-hidden="true") + islas React bajo demanda.' }
+      ]
     },
     ai: {
-      eyebrow: 'Columna 3 · Arquitectura Híbrida de IA',
+      eyebrow: 'Capa 3 · Motor Híbrido de IA',
       title: 'Asistente Multimodal (Nivel 1 Local + Nivel 2 RAG)',
-      bullets: [
-        'Nivel 1 (Operativo): Motor determinista en navegador sobre base curada (0 ms, sin costo, fallback automático).',
-        'Nivel 2 (Dic. 2026): Proxy serverless hacia LLM rápido (Gemini 2.5 Flash / GPT-4o-mini) con RAG ligero sobre JSON/MD oficiales.',
-        'Control de alucinaciones (Alharbi et al., 2024): grounding estricto, temperatura T ≤ 0,2, enlaces verificables y derivación a ingenierias@uti.edu.ec.',
-        'Privacidad y costos: consultas anónimas sin datos del SGA ni audios guardados (LOPDP); free tier en pruebas y ~USD $5–$20/mes en producción.'
-      ],
-      foot: 'Estado actual: Nivel 1 desplegado en dev; integración Nivel 2 proxy + RAG planificada para diciembre 2026.'
+      status: 'Nivel 1 desplegado en dev · Nivel 2 proxy serverless + RAG en diciembre 2026',
+      cards: [
+        { tag: 'Doble nivel seguro', text: 'Nivel 1 local (0 ms, $0, fallback automático) + Nivel 2 proxy serverless LLM con RAG ligero.' },
+        { tag: 'Cero alucinaciones', text: 'Grounding estricto, temperatura T ≤ 0,2, enlaces verificables y derivación a secretaría.' },
+        { tag: 'LOPDP y costos', text: 'Consultas anónimas sin SGA ni audios guardados · free tier en pruebas y ~$5–$20/mes.' }
+      ]
     },
     data: {
-      eyebrow: 'Columna 4 · Fuente Única de Verdad',
-      title: 'Base Institucional (site.ts + JSON/MD)',
-      bullets: [
-        'Modela las 3 carreras oficiales del campus Quito: Ingeniería en TI (8 sem.), Industrial (9 sem.) y Eléctrica (9 sem.).',
-        'Contiene los 6 trámites prioritarios (matrículas, horarios, titulación, faltas en 72 h, prácticas 240 h y vinculación 160 h).',
-        'Almacena descripciones semánticas curadas de fotografías, laboratorios y recursos audiovisuales.',
-        'Versionado en GitHub: cualquier actualización institucional alimenta tanto al portal como al contexto del asistente.'
-      ],
-      foot: 'Estado actual: Base operativa en src/data/site.ts; ampliación de fichas documentales para RAG en ejecución.'
+      eyebrow: 'Capa 4 · Fuente Única de Verdad',
+      title: 'Base Institucional (site.ts + JSON / MD)',
+      status: 'Activa en repositorio GitHub · Ampliación de fichas documentales en ejecución',
+      cards: [
+        { tag: 'Oferta oficial Quito', text: '3 carreras (TI 8 sem., Industrial 9 sem., Eléctrica 9 sem.), 6 trámites y FAQ.' },
+        { tag: 'Mediación visual', text: 'Descripciones semánticas curadas de fotos, laboratorios y material audiovisual.' },
+        { tag: 'Sincronización única', text: 'Versionada en GitHub: cada cambio actualiza el portal y el contexto del asistente.' }
+      ]
     }
   },
+
+  /* Pasos de la animación "Simular flujo de una consulta" en Slide 9 */
+  archFlowSteps: [
+    { layer: 'user', arrows: [], dir: 'fwd', msg: 'Paso 1/5 · Usuario ciego pulsa Alt+A y pregunta por voz: «Léeme la malla de Industrial».' },
+    { layer: 'web',  arrows: ['1'], dir: 'fwd', msg: 'Paso 2/5 · Astro 7 + React 19 capturan el comando sin mover el foco ni generar ruido en NVDA.' },
+    { layer: 'ai',   arrows: ['2'], dir: 'fwd', msg: 'Paso 3/5 · Motor IA Híbrido procesa la consulta (Nivel 1 local o Nivel 2 RAG con T ≤ 0,2).' },
+    { layer: 'data', arrows: ['3'], dir: 'fwd', msg: 'Paso 4/5 · Fuente única (site.ts + JSON) entrega la malla verificada y su enlace oficial.' },
+    { layer: 'user', arrows: ['1','2','3'], dir: 'back', msg: 'Paso 5/5 · La respuesta resumida regresa al usuario y se anuncia al instante por voz y aria-live.' }
+  ],
 
   /* Mini motor local idéntico al prototipo AssistantWidget.tsx para Slide 11 (interfaz visual) */
   demoTopics: [

@@ -465,69 +465,110 @@
     </div>
   </section>
 
-  <!-- ============ SLIDE 9 · ARQUITECTURA DISTRIBUIDA EN TODO EL ANCHO ============ -->
+  <!-- ============ SLIDE 9 · ARQUITECTURA DISTRIBUIDA EN 4 CAPAS (INTERACTIVA) ============ -->
   <section class="slide" data-slide="9" id="slide-9" data-stable-id="arquitectura-ia">
     <div class="slide-inner">
-      <p class="kicker" data-in="g1">05 · Diagrama completo de implementación práctica (haz clic en cada bloque)</p>
+      <p class="kicker" data-in="g1">05 · Diagrama completo de implementación práctica (haz clic en cada capa o simula el flujo)</p>
       <h2 data-in="g2">Arquitectura distribuida en <em>4 capas</em> + Asistente IA Híbrido</h2>
 
-      <div class="arch-wide-grid" data-in="g3" role="region" aria-label="Flujo distribuido de 4 capas">
+      <div class="arch-toolbar" data-in="g3">
+        <button type="button" class="arch-flow-btn" id="archFlowBtn">▶ Simular flujo de una consulta</button>
+        <div class="arch-flow-status" id="archFlowStatus" aria-live="polite">Haz clic en cualquier capa para inspeccionarla o simula el recorrido de una consulta por voz.</div>
+      </div>
+
+      <div class="arch-wide-grid" id="archWideGrid" data-in="g3" role="region" aria-label="Flujo distribuido de 4 capas">
+        <!-- CAPA 0 -->
         <button type="button" class="arch-col-card l-user" data-layer="user">
           <div class="arch-col-top">
-            <span class="arch-col-num">Capa 0 · Usuario</span>
+            <span class="arch-icon i-user" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+            </span>
             <span class="status-pill status-done">Listo</span>
           </div>
-          <strong>Persona Ciega (Interfaz de Voz y NVDA)</strong>
-          <p>Entrada por <strong>voz</strong> (<code>Web Speech API</code>) y teclado (<code>Alt+A</code>, <code>Tab</code>, <code>H</code>, <code>Esc</code>).</p>
-          <p>Salida auditiva directa vía <code>aria-live="polite"</code> y síntesis de voz.</p>
+          <span class="arch-col-num">Capa 0 · Usuario</span>
+          <strong>Persona Ciega · Voz y NVDA</strong>
+          <div class="arch-tags">
+            <span>Web Speech API</span>
+            <span>Alt + A · Teclado</span>
+            <span>aria-live="polite"</span>
+          </div>
         </button>
 
-        <div class="arch-h-arrow" aria-hidden="true">⇄</div>
+        <div class="arch-connector" data-arch-conn="1" aria-hidden="true">
+          <span class="conn-line"></span>
+          <span class="conn-arrow">⇄</span>
+        </div>
 
+        <!-- CAPAS 1-2 -->
         <button type="button" class="arch-col-card l-web" data-layer="web">
           <div class="arch-col-top">
-            <span class="arch-col-num">Capas 1–2 · Web</span>
-            <span class="status-pill status-wip">Dic.</span>
+            <span class="arch-icon i-web" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+            </span>
+            <span class="status-pill status-wip">Dic. 2026</span>
           </div>
+          <span class="arch-col-num">Capas 1–2 · Web</span>
           <strong>Astro 7 + Islas React 19</strong>
-          <p>6 rutas estáticas WCAG 2.2 AA, <code>Skip Link</code> y jerarquía limpia <code>h1–h3</code>.</p>
-          <p>Aislamiento <code>aria-hidden</code> en 3D/ASCII, acordeones ARIA y <code>localStorage</code>.</p>
+          <div class="arch-tags">
+            <span>6 rutas WCAG 2.2 AA</span>
+            <span>Skip Link · h1–h3</span>
+            <span>aria-hidden 3D</span>
+          </div>
         </button>
 
-        <div class="arch-h-arrow" aria-hidden="true">⇄</div>
+        <div class="arch-connector" data-arch-conn="2" aria-hidden="true">
+          <span class="conn-line"></span>
+          <span class="conn-arrow">⇄</span>
+        </div>
 
+        <!-- CAPA 3 -->
         <button type="button" class="arch-col-card l-ai active" data-layer="ai">
           <div class="arch-col-top">
-            <span class="arch-col-num">Capa 3 · Motor IA</span>
+            <span class="arch-icon i-ai" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/></svg>
+            </span>
             <span class="status-pill status-wip">N1 listo · N2 dic.</span>
           </div>
-          <strong>Asistente IA Híbrido (<code>AssistantWidget</code>)</strong>
+          <span class="arch-col-num">Capa 3 · Motor IA</span>
+          <strong>Asistente IA Híbrido</strong>
           <div class="arch-mini-stack">
-            <div class="arch-mini"><b>Nivel 1 · Local Determinista</b>0 ms · sin costo · fallback seguro</div>
-            <div class="arch-mini"><b>Nivel 2 · LLM Proxy + RAG Ligero</b>Grounding · T ≤ 0,2 · citas · LOPDP</div>
+            <div class="arch-mini is-n1"><b>Nivel 1 · Local</b>0 ms · $0 · fallback</div>
+            <div class="arch-mini is-n2"><b>Nivel 2 · Proxy + RAG</b>Grounding · T ≤ 0,2 · LOPDP</div>
           </div>
         </button>
 
-        <div class="arch-h-arrow" aria-hidden="true">⇄</div>
+        <div class="arch-connector" data-arch-conn="3" aria-hidden="true">
+          <span class="conn-line"></span>
+          <span class="conn-arrow">⇄</span>
+        </div>
 
+        <!-- CAPA 4 -->
         <button type="button" class="arch-col-card l-data" data-layer="data">
           <div class="arch-col-top">
-            <span class="arch-col-num">Capa 4 · Datos</span>
+            <span class="arch-icon i-data" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+            </span>
             <span class="status-pill status-done">Activa</span>
           </div>
-          <strong>Fuente Única (<code>site.ts</code> + JSON)</strong>
-          <p>3 carreras Quito (TI, Industrial, Eléctrica), 6 trámites y FAQ.</p>
-          <p>Descripciones semánticas curadas de fotos y material visual oficial.</p>
+          <span class="arch-col-num">Capa 4 · Datos</span>
+          <strong>Fuente Única Oficial</strong>
+          <div class="arch-tags">
+            <span>site.ts + JSON/MD</span>
+            <span>3 carreras · 6 trámites</span>
+            <span>Descripciones fotos</span>
+          </div>
         </button>
       </div>
 
-      <aside class="arch-inspector-wide" data-in="g4" aria-live="polite">
-        <div class="arch-insp-left">
-          <span class="ai-eyebrow" id="archEyebrow">Columna 3 · Arquitectura Híbrida de IA</span>
-          <h3 id="archTitle">Asistente Multimodal (Nivel 1 Local + Nivel 2 RAG)</h3>
-          <div class="ai-foot" id="archFoot"></div>
+      <aside class="arch-inspector-modern" data-in="g4" aria-live="polite">
+        <div class="arch-insp-head">
+          <div>
+            <span class="ai-eyebrow" id="archEyebrow">Capa 3 · Motor Híbrido de IA</span>
+            <h3 id="archTitle">Asistente Multimodal (Nivel 1 Local + Nivel 2 RAG)</h3>
+          </div>
+          <span class="arch-status-tag" id="archFoot"></span>
         </div>
-        <ul class="arch-insp-bullets" id="archBullets"></ul>
+        <div class="arch-insp-cards" id="archCards"></div>
       </aside>
     </div>
   </section>
