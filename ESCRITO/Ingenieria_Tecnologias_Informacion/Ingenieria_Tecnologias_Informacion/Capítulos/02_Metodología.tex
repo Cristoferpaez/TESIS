@@ -281,18 +281,84 @@ La arquitectura del portal emplea generación de sitios estáticos con islas int
   \item \textbf{Contraste y dimensiones (WCAG 1.4.3 y 2.5.8 --- Nivel AA):} Relación mínima de contraste de 4.5:1 en texto normal y controles interactivos de al menos 24$\times$24 px. Como mejora adicional opcional (Nivel AAA, criterio 1.4.6), se contempla un modo de alto contraste ($\ge 7:1$) complementario a la meta AA.
 \end{itemize}
 
-La Imagen~\ref{img:ejemplo_1} representa el espacio reservado para el esquema de arquitectura de componentes y navegación accesible.
+La Figura~\ref{fig:arquitectura_solucion} ilustra la arquitectura de cuatro capas del portal actualizado y el flujo de interacción no visual del Asistente de Navegación Accesible por IA con el lector de pantalla NVDA.
 
-\begin{imagen}[htbp]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.75\textwidth]{Capítulos/img/img_ejemplo_1.png}
-  \caption{Esquema conceptual de la arquitectura de componentes y navegación modular accesible.}
-  \label{img:ejemplo_1}
+  \begin{tikzpicture}[
+    font=\scriptsize\sffamily,
+    box/.style={
+      rectangle,
+      rounded corners=4pt,
+      draw=black!75,
+      thick,
+      align=center,
+      inner sep=5pt
+    },
+    subbox/.style={
+      rectangle,
+      rounded corners=3pt,
+      draw=orange!75!black,
+      fill=white,
+      align=center,
+      inner sep=4pt,
+      font=\tiny\sffamily
+    },
+    arr/.style={draw=black!75, -Latex, thick},
+    biarr/.style={draw=black!75, Latex-Latex, thick}
+  ]
+    % Usuario Ciego
+    \node[box, fill=blue!8, text width=12.4cm, minimum height=1.15cm] (user) at (0, 0) {
+      \textbf{Usuario Ciego (Interacción No Visual)}\\
+      Entrada: Teclado físico (\texttt{Alt+A}, \texttt{Tab}, \texttt{H}, \texttt{Esc}) y Voz (\texttt{Web Speech API}) \quad$\longleftrightarrow$\quad Salida: Lector \textbf{NVDA} (\texttt{aria-live="polite"})
+    };
+
+    % Capa 1 y Capa 2
+    \node[box, fill=teal!8, text width=5.8cm, minimum height=1.45cm] (c1) at (-3.3, -2.05) {
+      \textbf{Capa 1: Presentación Semántica (Astro 7)}\\
+      6 rutas WCAG 2.2 AA (HTML5 semántico, \textit{Skip Link}, encabezados \texttt{h1}--\texttt{h3}, \texttt{aria-hidden} en gráficos)
+    };
+    \node[box, fill=cyan!8, text width=5.8cm, minimum height=1.45cm] (c2) at (3.3, -2.05) {
+      \textbf{Capa 2: Islas Reactivas (React 19)}\\
+      Acordeones ARIA (\texttt{aria-expanded}), buscador de trámites y persistencia en \texttt{localStorage}
+    };
+
+    % Capa 3: Asistente IA (Contenedor + 2 niveles)
+    \node[box, fill=orange!10, draw=orange!80!black, text width=12.4cm, minimum height=2.25cm] (c3) at (0, -4.95) {};
+    \node[anchor=north, font=\scriptsize\sffamily\bfseries] at ($(c3.north)+(0,-0.12)$) {Capa 3: Asistente de Navegación Accesible por IA (\texttt{AssistantWidget.tsx})};
+    \node[subbox, text width=5.65cm, minimum height=1.25cm] (n1) at (-3.15, -5.25) {
+      \textbf{Nivel 1: Motor Determinista Local}\\
+      Intenciones curadas en el navegador (0 ms, sin costo)\\
+      Respaldo automático (\textit{fallback}) ante fallos de red
+    };
+    \node[subbox, text width=5.65cm, minimum height=1.25cm] (n2) at (3.15, -5.25) {
+      \textbf{Nivel 2: LLM vía Proxy + RAG Ligero}\\
+      API comercial (\textit{grounding} estricto, $T \le 0.2$)\\
+      Resúmenes, descripciones y enlaces verificables
+    };
+
+    % Capa 4: Datos
+    \node[box, fill=green!8, text width=12.4cm, minimum height=1.15cm] (c4) at (0, -7.35) {
+      \textbf{Capa 4: Datos Institucionales Estructurados (\texttt{src/data/site.ts} y JSON/MD)}\\
+      3 carreras (TI, Industrial, Eléctrica), 6 trámites estudiantiles, FAQ y descripciones semánticas oficiales
+    };
+
+    % Flechas
+    \draw[biarr] (user.south -| c1.north) -- node[left, font=\tiny\sffamily] {Navegación NVDA} (c1.north);
+    \draw[biarr] (user.south -| c2.north) -- node[right, font=\tiny\sffamily] {Controles ARIA} (c2.north);
+    \draw[biarr, orange!80!black] (user.south) -- node[pos=0.85, fill=white, draw=orange!50, rounded corners=2pt, inner sep=2pt, font=\tiny\sffamily\bfseries, text=orange!75!black] {\texttt{Alt+A} / Voz $\leftrightarrow$ \texttt{aria-live}} (c3.north);
+    \draw[arr] (c1.south) -- (c1.south |- c3.north);
+    \draw[arr] (c2.south) -- (c2.south |- c3.north);
+    \draw[biarr] (n1.south) -- node[left, font=\tiny\sffamily] {Lectura directa} (n1.south |- c4.north);
+    \draw[biarr] (n2.south) -- node[right, font=\tiny\sffamily] {Recuperación RAG} (n2.south |- c4.north);
+  \end{tikzpicture}
+  \caption{Arquitectura técnica de cuatro capas del portal accesible y flujo de interacción del Asistente de Navegación por IA con NVDA.}
+  \label{fig:arquitectura_solucion}
   \vspace{4pt}
   \footnotesize
   \elaboradopor{Cristofer Paez}
-  \fuente{Diseño estructural del proyecto de titulación}
-\end{imagen}
+  \fuente{Diseño arquitectónico propio del proyecto de titulación}
+\end{figure}
 
 \subsection{Arquitectura del Asistente de Navegación Accesible por IA}
 \label{sec:arquitectura_ia}

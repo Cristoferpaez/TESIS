@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.10.21)  1 DEC 2026 07:28
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.10.21)  1 DEC 2026 07:38
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1257,15 +1257,15 @@ LaTeX Info: Redefining \% on input line 1.
 
 ] (./main.loi
 LaTeX Font Info:    Trying to load font information for OT1+ntxtt on input line
- 5.
+ 4.
 
 (c:/texlive/2026/texmf-dist/tex/latex/newtx/ot1ntxtt.fd
 File: ot1ntxtt.fd 2012/04/20 v3.1
 )
 LaTeX Font Info:    Font shape `OT1/ntxtt/m/n' will be
-(Font)              scaled to size 12.0pt on input line 5.
+(Font)              scaled to size 12.0pt on input line 4.
 LaTeX Font Info:    Font shape `OT1/ntxtlf/m/it' will be
-(Font)              scaled to size 12.0pt on input line 7.
+(Font)              scaled to size 12.0pt on input line 6.
 )
 \tf@loi=\write8
 \openout8 = `main.loi'.
@@ -1764,21 +1764,32 @@ Overfull \hbox (6.09523pt too wide) in paragraph at lines 279--280
 /n/12 .sr-only\OT1/minntx/m/n/12 ) con \OT1/ntxtt/m/n/12 aria-live="polite"
  []
 
-<Capítulos/img/img_ejemplo_1.png, id=699, 1405.25pt x 903.375pt>
-File: Capítulos/img/img_ejemplo_1.png Graphic file (type png)
-<use Capítulos/img/img_ejemplo_1.png>
-Package pdftex.def Info: Capítulos/img/img_ejemplo_1.png  used on input line 2
-88.
-(pdftex.def)             Requested size: 298.75394pt x 192.0577pt.
-Package hyperref Info: bookmark level for unknown imagen defaults to 0 on input
- line 289.
-[40] [41 <./Capítulos/img/img_ejemplo_1.png (PNG copy)>]
-LaTeX Font Info:    Font shape `OT1/ntxtlf/b/n' will be
-(Font)              scaled to size 8.0pt on input line 320.
 LaTeX Font Info:    Font shape `OT1/ntxtt/m/n' will be
-(Font)              scaled to size 8.0pt on input line 331.
-)
-(./Capítulos/03_Implementación.tex [42] [43]
+(Font)              scaled to size 8.0pt on input line 313.
+LaTeX Font Info:    Font shape `OT1/ntxtt/b/n' will be
+(Font)              scaled to size 8.0pt on input line 328.
+LaTeX Font Info:    Font shape `OT1/minntx/m/n' will be
+(Font)              scaled to size 6.5pt on input line 336.
+LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
+(Font)              scaled to size 6.5pt on input line 336.
+LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
+(Font)              scaled to size 6.5pt on input line 336.
+LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
+(Font)              scaled to size 6.5pt on input line 336.
+LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
+(Font)              scaled to size 6.5pt on input line 336.
+LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
+(Font)              scaled to size 6.5pt on input line 336.
+LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
+(Font)              scaled to size 6.5pt on input line 336.
+LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
+(Font)              scaled to size 6.5pt on input line 336.
+LaTeX Font Info:    Font shape `OT1/ntxtt/b/n' will be
+(Font)              scaled to size 6.0pt on input line 349.
+[40] [41]
+LaTeX Font Info:    Font shape `OT1/ntxtlf/b/n' will be
+(Font)              scaled to size 8.0pt on input line 386.
+) (./Capítulos/03_Implementación.tex [42] [43]
 Cap\'{\i }tulo III.
 <Capítulos/img/01_portal_inicio_home.png, id=725, 1445.4pt x 903.375pt>
 File: Capítulos/img/01_portal_inicio_home.png Graphic file (type png)
@@ -1786,6 +1797,8 @@ File: Capítulos/img/01_portal_inicio_home.png Graphic file (type png)
 Package pdftex.def Info: Capítulos/img/01_portal_inicio_home.png  used on inpu
 t line 15.
 (pdftex.def)             Requested size: 350.5399pt x 219.08885pt.
+Package hyperref Info: bookmark level for unknown imagen defaults to 0 on input
+ line 16.
 <Capítulos/img/09_portal_asistente_ia_respuesta_malla.png, id=727, 1445.4pt x 
 903.375pt>
 File: Capítulos/img/09_portal_asistente_ia_respuesta_malla.png Graphic file (t
@@ -2086,29 +2099,30 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: C95FC2A479E70D9396BE9C88EA96CB67;14382.
  ) 
 Here is how much of TeX's memory you used:
- 32239 strings out of 467050
- 580378 string characters out of 5410549
- 1256909 words of memory out of 5000000
- 60753 multiletter control sequences out of 15000+600000
- 714656 words of font info for 198 fonts, out of 8000000 for 9000
+ 32335 strings out of 467050
+ 581658 string characters out of 5410549
+ 1256952 words of memory out of 5000000
+ 60842 multiletter control sequences out of 15000+600000
+ 729672 words of font info for 217 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  92i,12n,131p,1851b,1195s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <c:/texlive/2026/texmf-dist/fonts/type1/public/newtx/NewTXMI.pfb><c:/texlive/
 2026/texmf-dist/fonts/type1/public/newtx/NewTXMI7.pfb><c:/texlive/2026/texmf-di
 st/fonts/type1/public/tex-gyre/qagb.pfb><c:/texlive/2026/texmf-dist/fonts/type1
 /public/tex-gyre/qagr.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/tex-gy
-re/qtmr.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/txfonts/txbtt.pfb><c
-:/texlive/2026/texmf-dist/fonts/type1/public/newtx/txmiaX.pfb><c:/texlive/2026/
-texmf-dist/fonts/type1/public/newtx/txsys.pfb><c:/texlive/2026/texmf-dist/fonts
-/type1/public/txfonts/txtt.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/t
-xfonts/txtt.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/newtx/ztmb.pfb><
-c:/texlive/2026/texmf-dist/fonts/type1/public/newtx/ztmbi.pfb><c:/texlive/2026/
-texmf-dist/fonts/type1/public/newtx/ztmr.pfb><c:/texlive/2026/texmf-dist/fonts/
-type1/public/newtx/ztmri.pfb>
-Output written on main.pdf (63 pages, 2440621 bytes).
+re/qagri.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/tex-gyre/qtmr.pfb><
+c:/texlive/2026/texmf-dist/fonts/type1/public/txfonts/txbtt.pfb><c:/texlive/202
+6/texmf-dist/fonts/type1/public/newtx/txmiaX.pfb><c:/texlive/2026/texmf-dist/fo
+nts/type1/public/newtx/txsys.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public
+/txfonts/txtt.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/txfonts/txtt.p
+fb><c:/texlive/2026/texmf-dist/fonts/type1/public/newtx/ztmb.pfb><c:/texlive/20
+26/texmf-dist/fonts/type1/public/newtx/ztmbi.pfb><c:/texlive/2026/texmf-dist/fo
+nts/type1/public/newtx/ztmr.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/
+newtx/ztmri.pfb>
+Output written on main.pdf (63 pages, 2469689 bytes).
 PDF statistics:
- 1023 PDF objects out of 1200 (max. 8388607)
- 908 compressed objects within 10 object streams
+ 1027 PDF objects out of 1200 (max. 8388607)
+ 911 compressed objects within 10 object streams
  244 named destinations out of 1000 (max. 500000)
- 479 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 474 words of extra memory for PDF output out of 10000 (max. 10000000)
 
