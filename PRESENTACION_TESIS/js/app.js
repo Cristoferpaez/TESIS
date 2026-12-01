@@ -503,6 +503,98 @@
   }
 
   /* ============================================================
+     WIDGET 2B · SLIDE 8: CICLO ITERATIVO ISO 9241-210 INTERACTIVO
+     ============================================================ */
+  const isoWrap = document.getElementById('isoVisualWrap');
+  const isoPills = document.querySelectorAll('[data-iso-select]');
+  const isoNodes = document.querySelectorAll('[data-iso-node]');
+  const isoArrows = document.querySelectorAll('[data-iso-arr]');
+  const isoPlayBtn = document.getElementById('isoPlayBtn');
+  let isoPlayTimer = null;
+  let currentIso = 'all';
+
+  function stopIsoPlay() {
+    if (isoPlayTimer) {
+      clearInterval(isoPlayTimer);
+      isoPlayTimer = null;
+    }
+    if (isoPlayBtn) {
+      isoPlayBtn.classList.remove('is-playing');
+      isoPlayBtn.textContent = '▶ Recorrer ciclo';
+    }
+  }
+
+  function focusIsoPhase(phase) {
+    if (!isoWrap) return;
+    currentIso = phase;
+    isoPills.forEach((b) => b.classList.toggle('active', b.dataset.isoSelect === phase));
+    isoNodes.forEach((n) => n.classList.remove('is-focused'));
+    isoArrows.forEach((a) => a.classList.remove('is-focused'));
+
+    if (phase === 'all') {
+      isoWrap.classList.remove('has-focus');
+      return;
+    }
+
+    isoWrap.classList.add('has-focus');
+    if (phase === 'loop') {
+      document.querySelectorAll('[data-iso-node="loop"], [data-iso-node="4"], [data-iso-node="3"], [data-iso-node="2"]').forEach((el) => el.classList.add('is-focused'));
+      return;
+    }
+    const targetNode = document.querySelector(`[data-iso-node="${phase}"]`);
+    if (targetNode) targetNode.classList.add('is-focused');
+    const targetArr = document.querySelector(`[data-iso-arr="${phase}"]`);
+    if (targetArr) targetArr.classList.add('is-focused');
+  }
+
+  if (isoWrap) {
+    isoPills.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        stopIsoPlay();
+        focusIsoPhase(btn.dataset.isoSelect);
+      });
+    });
+
+    isoNodes.forEach((node) => {
+      const toggleNode = () => {
+        stopIsoPlay();
+        const id = node.dataset.isoNode;
+        focusIsoPhase(currentIso === id ? 'all' : id);
+      };
+      node.addEventListener('click', toggleNode);
+      node.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleNode();
+        }
+      });
+    });
+
+    if (isoPlayBtn) {
+      isoPlayBtn.addEventListener('click', () => {
+        if (isoPlayTimer) {
+          stopIsoPlay();
+          focusIsoPhase('all');
+          return;
+        }
+        const seq = ['1', '2', '3', '4', 'loop', 'all'];
+        let step = 0;
+        isoPlayBtn.classList.add('is-playing');
+        isoPlayBtn.textContent = '⏹ Detener recorrido';
+        focusIsoPhase(seq[step++]);
+        isoPlayTimer = setInterval(() => {
+          if (step >= seq.length) {
+            stopIsoPlay();
+            focusIsoPhase('all');
+            return;
+          }
+          focusIsoPhase(seq[step++]);
+        }, 2100);
+      });
+    }
+  }
+
+  /* ============================================================
      WIDGET 3 · SLIDE 9: INSPECTOR DE ARQUITECTURA DISTRIBUIDA
      ============================================================ */
   const archButtons = document.querySelectorAll('.arch-col-card');

@@ -308,34 +308,95 @@ code, .slide code {
 .soa-item b { font-size: clamp(13.5px, 1vw, 15.5px); color: var(--text); display: block; }
 .soa-item span { font-size: clamp(12.2px, 0.88vw, 14px); color: var(--text-dim); }
 
-/* ============ SLIDE 8: CICLO ITERATIVO VISUAL ISO 9241-210 ============ */
+/* ============ SLIDE 8: CICLO ITERATIVO VISUAL INTERACTIVO ISO 9241-210 ============ */
+.iso-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.iso-pill {
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s var(--ease-out);
+}
+.iso-pill:hover {
+  border-color: var(--purple);
+  color: var(--purple-2);
+}
+.iso-pill.active {
+  background: var(--purple-2);
+  border-color: var(--purple-2);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(91, 33, 182, 0.25);
+}
+.iso-pill.is-play {
+  margin-left: auto;
+  background: linear-gradient(135deg, var(--orange-2), var(--purple-2));
+  border-color: transparent;
+  color: #fff;
+}
+.iso-pill.is-play.is-playing {
+  background: #0f172a;
+}
+
 .iso-visual-wrap {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
-  padding: clamp(10px, 1.2vh, 16px) clamp(14px, 1.5vw, 22px);
-  box-shadow: var(--shadow-whisper);
+  padding: clamp(16px, 2.2vh, 28px) clamp(16px, 1.8vw, 26px);
+  box-shadow: var(--shadow-raised);
 }
-.iso-svg {
+.iso-visual-large .iso-svg {
   width: 100%;
   height: auto;
-  max-height: clamp(220px, 34vh, 315px);
+  max-height: clamp(310px, 50vh, 460px);
   display: block;
+}
+.iso-node, .iso-loop-group {
+  cursor: pointer;
+  transition: opacity 0.28s ease, filter 0.28s ease;
+}
+.iso-node:hover .iso-box {
+  filter: url(#isoGlow);
+}
+.iso-visual-wrap.has-focus .iso-node,
+.iso-visual-wrap.has-focus .iso-arrow,
+.iso-visual-wrap.has-focus .iso-loop-group {
+  opacity: 0.24;
+}
+.iso-visual-wrap.has-focus .iso-node.is-focused,
+.iso-visual-wrap.has-focus .iso-arrow.is-focused,
+.iso-visual-wrap.has-focus .iso-loop-group.is-focused {
+  opacity: 1;
+}
+.iso-node.is-focused .iso-box {
+  filter: url(#isoGlow);
+  stroke-width: 4;
+}
+.iso-arrow {
+  transition: opacity 0.28s ease, stroke 0.28s ease;
+}
+.iso-arrow.is-focused {
+  stroke: #ea580c;
+  stroke-width: 4;
 }
 .iso-loop-dash {
   stroke-dasharray: 8 6;
   animation: dashMove 18s linear infinite;
 }
-@keyframes dashMove { to { stroke-dashoffset: -140; } }
-
-.proto-strip {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
-  background: color-mix(in oklch, var(--purple) 7%, white);
-  border: 1px solid color-mix(in oklch, var(--purple) 25%, transparent);
-  border-radius: var(--radius-card); padding: 11px 14px;
+.iso-loop-group.is-focused .iso-loop-dash {
+  animation-duration: 5s;
+  stroke-width: 4;
 }
-.proto-cell b { display: block; font-size: 0.78rem; text-transform: uppercase; color: var(--purple-2); letter-spacing: 0.05em; }
-.proto-cell span { font-size: clamp(12.5px, 0.9vw, 14.5px); color: var(--text); }
+@keyframes dashMove { to { stroke-dashoffset: -140; } }
 
 /* ============ SLIDE 9: ARQUITECTURA DISTRIBUIDA EN TODO EL ANCHO ============ */
 .arch-wide-grid {
