@@ -411,7 +411,145 @@ code, .slide code {
 .limit-no  h3 { color: #991b1b; font-size: 1rem; margin-bottom: 6px; }
 .limit-yes ul, .limit-no ul { padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: clamp(12.5px, 0.9vw, 14.5px); color: var(--text-dim); }
 
-/* ============ SLIDE 11: INTERFAZ DE VOZ ESTILO CHATGPT VOICE (PERSONA CIEGA) ============ */
+/* ============ SLIDE 11: PRUEBA EN VIVO — INTERFAZ VISUAL (CÓMO LO VEMOS NOSOTROS) ============ */
+.demo-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(12px, 1.5vw, 22px);
+  align-items: stretch;
+}
+.mini-widget {
+  background: #fff;
+  border: 2px solid color-mix(in oklch, var(--orange) 55%, transparent);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: var(--shadow-raised);
+}
+.mw-head {
+  background: linear-gradient(135deg, var(--purple-2), var(--orange-2));
+  color: #fff;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.mw-head strong { font-size: 0.95rem; }
+.mw-head span { font-size: 0.75rem; opacity: 0.92; }
+.mw-body {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  background: #f8fafc;
+  max-height: 245px;
+  overflow-y: auto;
+}
+.mw-msg {
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-size: clamp(12.5px, 0.9vw, 14.5px);
+  line-height: 1.38;
+  max-width: 92%;
+}
+.mw-msg.bot { background: #fff; border: 1px solid #e2e8f0; align-self: flex-start; color: #1e293b; }
+.mw-msg.usr { background: var(--orange-2); color: #fff; align-self: flex-end; font-weight: 600; }
+.mw-live {
+  background: #0f172a;
+  color: #4ade80;
+  font-family: Consolas, monospace;
+  font-size: 0.76rem;
+  padding: 6px 12px;
+}
+.mw-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 12px;
+  background: #fff;
+  border-top: 1px solid #e2e8f0;
+}
+.mw-chip {
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--purple);
+  background: #faf5ff;
+  color: var(--purple-2);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.mw-chip:hover { background: var(--purple-2); color: #fff; }
+.mw-form {
+  display: flex;
+  gap: 6px;
+  padding: 8px 12px;
+  background: #fff;
+  border-top: 1px solid #e2e8f0;
+}
+.mw-form input {
+  flex: 1;
+  padding: 7px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid #cbd5e1;
+  font-family: inherit;
+  font-size: 0.85rem;
+}
+.mw-form button {
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: var(--orange-2);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+.evidence-shots {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ev-shot {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  position: relative;
+  cursor: zoom-in;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  text-align: left;
+  font-family: inherit;
+}
+.ev-shot:hover {
+  transform: translateY(-2px);
+  border-color: var(--purple);
+  box-shadow: var(--shadow-raised);
+}
+.ev-shot img {
+  width: 100%;
+  max-height: clamp(120px, 21vh, 188px);
+  object-fit: cover;
+  object-position: top;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+.ev-shot span { font-size: 0.79rem; color: var(--text-soft); }
+.ev-shot .zoom-badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  padding: 3px 9px;
+  font-size: 0.7rem;
+}
+
+/* ============ SLIDE 12: INTERFAZ DE VOZ ESTILO CHATGPT VOICE (PERSONA CIEGA) ============ */
 .voice-demo-grid {
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
@@ -533,14 +671,14 @@ code, .slide code {
 }
 .ev-open-btn:hover { background: var(--purple-2); color: #fff; }
 
-/* ============ SLIDE 12: CIERRE Y PREGUNTAS ============ */
+/* ============ SLIDE 13: CIERRE Y PREGUNTAS ============ */
 .closing-wrap { text-align: center; display: flex; flex-direction: column; align-items: center; gap: clamp(12px, 1.8vh, 22px); }
 .closing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; width: 100%; text-align: left; }
 
 @media (max-width: 1024px) {
   .route-grid-5 { grid-template-columns: repeat(3, 1fr); }
   .motive-grid, .obj-grid-3, .proto-strip, .closing-grid, .ai-cap-grid { grid-template-columns: repeat(2, 1fr); }
-  .compare-split, .lh-layout, .soa-grid-inv, .scope-grid-2, .voice-demo-grid, .arch-inspector-wide { grid-template-columns: 1fr; }
+  .compare-split, .lh-layout, .soa-grid-inv, .scope-grid-2, .demo-grid, .voice-demo-grid, .arch-inspector-wide { grid-template-columns: 1fr; }
   .arch-wide-grid { grid-template-columns: 1fr; }
   .arch-h-arrow { transform: rotate(90deg); height: 18px; }
 }

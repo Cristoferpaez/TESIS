@@ -524,7 +524,57 @@
   selectArch('ai');
 
   /* ============================================================
-     WIDGET 4 · SLIDE 11: INTERFAZ DE VOZ ESTILO CHATGPT VOICE
+     WIDGET 4 · SLIDE 11: PRUEBA EN VIVO — INTERFAZ VISUAL (CHAT)
+     ============================================================ */
+  const mwBody = document.getElementById('mwBody');
+  const mwLive = document.getElementById('mwLive');
+  const mwChips = document.getElementById('mwChips');
+  const mwForm = document.getElementById('mwForm');
+  const mwInput = document.getElementById('mwInput');
+
+  function pushDemoQuery(text) {
+    const clean = text.trim();
+    if (!clean || !mwBody || !mwLive) return;
+    const uDiv = document.createElement('div');
+    uDiv.className = 'mw-msg usr';
+    uDiv.textContent = clean;
+    mwBody.appendChild(uDiv);
+
+    const low = clean.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const match = DATA.demoTopics.find((t) => t.keys.some((k) => low.includes(k)));
+    const answer = match
+      ? `${match.answer} [Fuente oficial: ${match.link}]`
+      : 'No dispongo de ese dato en la base verificada de la facultad. Puedes escribir a ingenierias@uti.edu.ec o consultar /tramites y /carreras.';
+
+    const bDiv = document.createElement('div');
+    bDiv.className = 'mw-msg bot';
+    bDiv.textContent = answer;
+    mwBody.appendChild(bDiv);
+    mwBody.scrollTop = mwBody.scrollHeight;
+
+    mwLive.textContent = `NVDA (aria-live="polite"): "${answer}"`;
+  }
+
+  if (mwChips && DATA.demoTopics) {
+    DATA.demoTopics.slice(0, 5).forEach((t) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'mw-chip';
+      btn.textContent = t.userLabel;
+      btn.addEventListener('click', () => pushDemoQuery(t.userLabel));
+      mwChips.appendChild(btn);
+    });
+  }
+  if (mwForm && mwInput) {
+    mwForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      pushDemoQuery(mwInput.value);
+      mwInput.value = '';
+    });
+  }
+
+  /* ============================================================
+     WIDGET 5 · SLIDE 12: INTERFAZ DE VOZ ESTILO CHATGPT VOICE
      ============================================================ */
   const voiceStage = document.getElementById('voiceStage');
   const blindToggleBtn = document.getElementById('blindToggleBtn');

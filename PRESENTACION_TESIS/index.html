@@ -55,7 +55,7 @@
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
           <path d="M4 6h16M4 12h16M4 18h16"/>
         </svg>
-        <span id="managerCount">Gestionar · 12</span>
+        <span id="managerCount">Gestionar · 13</span>
       </button>
       <div class="breadcrumb" id="breadcrumb" aria-label="Secciones"></div>
     </div>
@@ -590,8 +590,46 @@
     </div>
   </section>
 
-  <!-- ============ SLIDE 11 · PRUEBA EN VIVO: MODO VOZ PARA PERSONAS CIEGAS ============ -->
-  <section class="slide" data-slide="11" id="slide-11" data-stable-id="demo-asistente">
+  <!-- ============ SLIDE 11 · PRUEBA EN VIVO: INTERFAZ VISUAL (CÓMO LO VEMOS NOSOTROS) ============ -->
+  <section class="slide" data-slide="11" id="slide-11" data-stable-id="demo-visual">
+    <div class="slide-inner">
+      <p class="kicker" data-in="g1">05 · Evidencia y prueba interactiva del prototipo Nivel 1 (interfaz visual)</p>
+      <h2 data-in="g2">Prueba en vivo: <em>cómo lo vemos nosotros</em></h2>
+      <div class="demo-grid" data-in="g3">
+        <div class="mini-widget">
+          <div class="mw-head">
+            <strong>Asistente IA Accesible · Interfaz visual del portal</strong>
+            <span>Atajo real: Alt + A · Texto + aria-live</span>
+          </div>
+          <div class="mw-body" id="mwBody">
+            <div class="mw-msg bot">¡Hola! Haz clic en un botón de prueba o escribe una consulta para ver cómo responde el asistente en pantalla y qué anuncia por <code>aria-live</code>.</div>
+          </div>
+          <div class="mw-live" id="mwLive" role="status" aria-live="polite">NVDA (aria-live="polite"): Esperando consulta...</div>
+          <div class="mw-chips" id="mwChips" aria-label="Consultas rápidas de prueba"></div>
+          <form class="mw-form" id="mwForm">
+            <input type="text" id="mwInput" placeholder="Prueba: léeme la malla de Industrial, horarios, fotos..." aria-label="Escribe una consulta de prueba">
+            <button type="submit">Consultar</button>
+          </form>
+        </div>
+
+        <div class="evidence-shots">
+          <button type="button" class="ev-shot" data-zoom-img="assets/09_portal_asistente_ia_respuesta_malla.png" data-zoom-title="Captura real en dev-facultad.indoamericatech.com — Asistente IA respondiendo">
+            <span class="zoom-badge">🔍 Ampliar</span>
+            <img src="assets/09_portal_asistente_ia_respuesta_malla.png" alt="Captura real del asistente respondiendo en dev-facultad.indoamericatech.com">
+            <span><strong>Captura real en vivo (dev):</strong> consulta sobre malla de Ingeniería Industrial con enlace directo.</span>
+          </button>
+          <button type="button" class="ev-shot" data-zoom-img="assets/01_portal_inicio_home.png" data-zoom-title="Captura real del portal en desarrollo — Inicio">
+            <span class="zoom-badge">🔍 Ampliar</span>
+            <img src="assets/01_portal_inicio_home.png" alt="Captura real del portal en desarrollo">
+            <span><strong>Entorno dev activo:</strong> <code>https://dev-facultad.indoamericatech.com/</code> (compilación estática Astro 7 en 3,2 s).</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 12 · PRUEBA EN VIVO: MODO VOZ PARA PERSONAS CIEGAS ============ -->
+  <section class="slide" data-slide="12" id="slide-12" data-stable-id="demo-voz-ciegos">
     <div class="slide-inner">
       <p class="kicker" data-in="g1">05 · Experiencia real para la persona ciega (interfaz de voz estilo ChatGPT Voice)</p>
       <h2 data-in="g2">¿Cómo lo usa una persona ciega? <em>100 % por voz y audio</em></h2>
@@ -654,8 +692,8 @@
     </div>
   </section>
 
-  <!-- ============ SLIDE 12 · CIERRE Y PREGUNTAS ============ -->
-  <section class="slide" data-slide="12" id="slide-12" data-stable-id="cierre">
+  <!-- ============ SLIDE 13 · CIERRE Y PREGUNTAS ============ -->
+  <section class="slide" data-slide="13" id="slide-13" data-stable-id="cierre">
     <div class="slide-inner">
       <div class="closing-wrap">
         <p class="kicker" data-in="g1">Resumen del avance · Capítulos I y II</p>
@@ -706,7 +744,7 @@
 </button>
 
 <div class="dots" id="dots" aria-label="Navegación rápida"></div>
-<div class="counter" id="counter">Slide 1 / 12</div>
+<div class="counter" id="counter">Slide 1 / 13</div>
 <div class="hint"><kbd>←</kbd> <kbd>→</kbd> navegar · <kbd>N</kbd> notas · <kbd>R</kbd> presentador · <kbd>L</kbd> láser · <kbd>M</kbd> gestionar · <kbd>?</kbd> ayuda</div>
 
 <!-- ============ CONSOLA PRESENTADOR ============ -->
@@ -746,13 +784,13 @@
   <div class="manager-head">
     <div>
       <h3>Gestionar diapositivas</h3>
-      <p id="managerSummary">12 visibles · 0 ocultas</p>
+      <p id="managerSummary">13 visibles · 0 ocultas</p>
     </div>
     <button class="manager-close" id="managerClose" type="button" aria-label="Cerrar">✕</button>
   </div>
   <div class="manager-tools">
-    <button class="mtool" id="managerShowAll" type="button">✓ Mostrar todas (12)</button>
-    <button class="mtool" id="managerHideOpt" type="button">★ Ocultar Estado del Arte (11)</button>
+    <button class="mtool" id="managerShowAll" type="button">✓ Mostrar todas (13)</button>
+    <button class="mtool" id="managerHideOpt" type="button">★ Ocultar Estado del Arte (12)</button>
   </div>
   <div class="manager-list" id="managerList"></div>
   <p class="manager-hint">Desmarca cualquier diapositiva (por ejemplo, Estado del Arte) para saltarla durante tu exposición; el ajuste se guarda en tu navegador.</p>
@@ -761,7 +799,7 @@
 <!-- ============ NOTAS DEL PRESENTADOR ============ -->
 <aside class="notes-panel" id="notesPanel" aria-live="polite">
   <div class="notes-head">
-    <span>Guion del presentador · Slide <b id="notesSlide">1/12</b></span>
+    <span>Guion del presentador · Slide <b id="notesSlide">1/13</b></span>
     <button id="notesClose" type="button" aria-label="Cerrar notas">✕</button>
   </div>
   <p id="notesText"></p>

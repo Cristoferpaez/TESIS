@@ -11,7 +11,7 @@ window.THESIS_DATA = {
     { id: 'intro', label: 'Inicio', slides: ['portada', 'agenda'] },
     { id: 'problema', label: 'Problema', slides: ['motivacion', 'problematica', 'linea-base', 'pregunta-objetivos'] },
     { id: 'marco', label: 'Marco', slides: ['estado-del-arte', 'metodologia-iso'] },
-    { id: 'practica', label: 'Implementación', slides: ['arquitectura-ia', 'alcance-practico', 'demo-asistente', 'cierre'] }
+    { id: 'practica', label: 'Implementación', slides: ['arquitectura-ia', 'alcance-practico', 'demo-visual', 'demo-voz-ciegos', 'cierre'] }
   ],
 
   slidesMeta: {
@@ -75,11 +75,17 @@ window.THESIS_DATA = {
       optional: false,
       notes: 'Explicar el flujo GitHub -> GitHub Actions -> dev-facultad.indoamericatech.com sin tocar producción. Mostrar el semáforo de qué está hecho hoy, qué se hace en diciembre y qué pasa a enero de 2027, junto con las exclusiones claras.'
     },
-    'demo-asistente': {
-      title: 'Experiencia real de voz para la persona ciega',
+    'demo-visual': {
+      title: 'Prueba en vivo: cómo lo vemos nosotros',
       section: 'Implementación',
       optional: false,
-      notes: 'Demostrar cómo interactúa realmente una persona ciega: NO mirando un chat visual, sino mediante una interfaz de voz estilo ChatGPT Voice. Pulsa el botón de "Simular pantalla en negro" y prueba 1 o 2 comandos hablados para que el tribunal escuche al asistente responder en vivo.'
+      notes: 'Mostrar primero la interfaz visual del prototipo Nivel 1 tal como la vemos las personas sin discapacidad: haz clic en un botón rápido o escribe una consulta para ver la respuesta estructurada con enlace verificable y el espejo técnico aria-live, además de las capturas ampliables del entorno dev.'
+    },
+    'demo-voz-ciegos': {
+      title: '¿Cómo lo usa una persona ciega? (Modo voz)',
+      section: 'Implementación',
+      optional: false,
+      notes: 'Contrastar inmediatamente con la experiencia real de la persona ciega: NO necesita mirar el chat visual, sino interactuar 100 % por voz y audio (estilo ChatGPT Voice). Pulsa "Simular vista sin pantalla" y ejecuta 1 o 2 comandos hablados para que el tribunal escuche al asistente responder en vivo.'
     },
     'cierre': {
       title: 'Cierre y próximos hitos',
@@ -259,7 +265,47 @@ window.THESIS_DATA = {
     }
   },
 
-  /* Comandos de voz interactivos para Slide 11 (experiencia ChatGPT Voice) */
+  /* Mini motor local idéntico al prototipo AssistantWidget.tsx para Slide 11 (interfaz visual) */
+  demoTopics: [
+    {
+      keys: ['industrial', 'malla industrial', 'leeme la malla'],
+      userLabel: 'Léeme la malla de Industrial',
+      answer: 'Resumen de la malla: Ingeniería Industrial (9 semestres, presencial y semipresencial, campus Quito) forma en optimización de procesos productivos, Lean manufacturing, investigación de operaciones, logística y calidad.',
+      link: '/carreras/ingenieria-industrial'
+    },
+    {
+      keys: ['ti', 'tecnologias', 'sistemas', 'ciberseguridad'],
+      userLabel: 'Resumen malla de TI',
+      answer: 'Resumen de la malla: Ingeniería en Tecnologías de la Información (8 semestres, presencial, campus Quito) abarca redes de datos, ciberseguridad, ciencia de datos y desarrollo de software.',
+      link: '/carreras/ingenieria-ti'
+    },
+    {
+      keys: ['horario', 'horarios', 'clases'],
+      userLabel: '¿Qué horarios manejan?',
+      answer: 'Los horarios se publican por carrera, nivel y paralelo al inicio de cada periodo académico. Ante cruces de materias puedes solicitar ajuste antes del cierre de matrículas.',
+      link: '/tramites/horarios'
+    },
+    {
+      keys: ['foto', 'fotos', 'laboratorio', 'imagenes', 'visual'],
+      userLabel: 'Describe las fotos del portal',
+      answer: 'Descripción semántica: El portal muestra fotografías de estudiantes de la Facultad de Ingenierías en actividades académicas, laboratorios de cómputo y redes, talleres de automatización industrial e ilustraciones 3D representativas de cada carrera.',
+      link: '/carreras'
+    },
+    {
+      keys: ['titulacion', 'titularme', 'grado', 'tesis'],
+      userLabel: 'Requisitos de titulación',
+      answer: 'Existen tres modalidades de titulación: Trabajo de Integración Curricular, Examen Complexivo y Artículo Científico. El proceso dura aproximadamente un periodo académico desde su registro.',
+      link: '/tramites/titulacion'
+    },
+    {
+      keys: ['falta', 'faltas', 'justificar', '72'],
+      userLabel: 'Justificar una falta',
+      answer: 'Dispones de 72 horas hábiles desde la inasistencia para presentar la solicitud oficial junto con el respaldo (certificado médico o calamidad).',
+      link: '/tramites/justificacion-faltas'
+    }
+  ],
+
+  /* Comandos de voz interactivos para Slide 12 (experiencia ChatGPT Voice) */
   voiceDemoTopics: [
     {
       id: 'industrial',
