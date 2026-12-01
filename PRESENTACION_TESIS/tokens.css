@@ -1,0 +1,99 @@
+/* La raíz manda sobre toda la escala (los tamaños están en rem).
+   Se ata a la ALTURA además del ancho porque una diapositiva se
+   limita por el alto: así el contenido cabe a 1920x1080, 1600x900,
+   1366x768 y 1280x720 sin que aparezca scroll. */
+html { font-size: clamp(10.5px, min(1.00vw, 1.68vh), 16.5px); }
+
+:root {
+  --color-paper: oklch(97.6% 0.009 285);
+  --color-paper-2: oklch(94.8% 0.014 285);
+  --color-surface: oklch(99.2% 0.006 285);
+  --color-ink: oklch(19% 0.025 270);
+  --color-ink-2: oklch(38% 0.03 270);
+  --color-muted: oklch(48% 0.025 270);
+  --color-rule: oklch(84% 0.02 285);
+  --color-rule-strong: oklch(64% 0.12 295);
+  --color-brand: oklch(51% 0.22 295);
+  --color-brand-strong: oklch(43% 0.21 295);
+  --color-signal: oklch(68% 0.2 48);
+  --color-signal-strong: oklch(58% 0.2 44);
+  --color-good: oklch(58% 0.16 150);
+  --color-warn: oklch(72% 0.16 78);
+  --color-danger: oklch(58% 0.21 25);
+  --color-focus: oklch(62% 0.2 295);
+  --color-accent-ink: oklch(98% 0.008 285);
+
+  /* Calibri institucional con alternativas locales para todos los niveles. */
+  --font-main: Calibri, "Segoe UI", Arial, sans-serif;
+  --font-display: var(--font-main);
+  --font-body: var(--font-main);
+  --font-data: var(--font-main);
+
+  /* Escala de lectura para proyector, limitada por ancho y alto. */
+  --type-title: clamp(36px, min(3.1vw, 5.6vh), 60px);
+  --type-subtitle: clamp(23px, min(1.7vw, 3vh), 34px);
+  --type-body: clamp(21px, min(1.45vw, 2.65vh), 29px);
+  --type-card-title: clamp(21px, min(1.45vw, 2.6vh), 29px);
+  --type-card-body: clamp(19px, min(1.3vw, 2.3vh), 25px);
+  --type-table: clamp(19px, min(1.2vw, 2.15vh), 24px);
+  --type-caption: clamp(18px, min(1.1vw, 2vh), 22px);
+  --type-label: clamp(18px, min(1.12vw, 2.05vh), 22px);
+  --type-detail: clamp(18px, min(1.05vw, 1.95vh), 21px);
+
+  --space-3xs: 0.125rem;
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.25rem;
+  --text-lg: 1.5625rem;
+  --text-xl: 1.953rem;
+  --text-2xl: 2.441rem;
+  --text-display: clamp(2.75rem, 5vw + 0.5rem, 5.25rem);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+  --radius-control: 8px;
+  --radius-card: 14px;
+  --radius-pill: 999px;
+  --shadow-raised: 0 12px 34px oklch(20% 0.03 270 / 0.09);
+  --shadow-whisper: 0 2px 10px oklch(20% 0.03 270 / 0.06);
+
+  --z-base: 1;
+  --z-raised: 10;
+  --z-sticky: 200;
+  --z-modal: 400;
+  --z-tooltip: 600;
+
+  /* Alias de compatibilidad con la implementación V5. */
+  --bg: var(--color-paper);
+  --bg-alt: var(--color-paper-2);
+  --surface: var(--color-surface);
+  --line: var(--color-rule);
+  --line-strong: var(--color-rule-strong);
+  --orange: var(--color-signal);
+  --orange-2: var(--color-signal-strong);
+  --purple: var(--color-brand);
+  --purple-2: var(--color-brand-strong);
+  --text: var(--color-ink);
+  --text-dim: var(--color-ink-2);
+  --text-soft: var(--color-muted);
+  --good: var(--color-good);
+  --warn: var(--color-warn);
+  --danger: var(--color-danger);
+  --shadow: var(--shadow-raised);
+  --ease: var(--ease-out);
+  --radius: var(--radius-card);
+}
