@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Actualización accesible del portal web · Facultad de Ingenierías — Cristofer Paez</title>
+<title>Actualización accesible del portal web · Facultad de Ingenierías — Cristofer Damian Paez Paredes</title>
 <meta name="description" content="Presentación de avance de tesis (hasta Capítulo II): Actualización de un sitio web mediante diseño centrado en el usuario para mejorar la accesibilidad y la experiencia de personas con discapacidad.">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="stylesheet" href="css/styles.css">
@@ -80,9 +80,9 @@
           <span class="title-line accent" data-in="g4">diseño centrado en el usuario</span>
           <span class="title-line accent" data-in="g5">para mejorar la accesibilidad y la experiencia de personas con discapacidad</span>
         </h1>
-        <p class="subtitle" data-in="g6">Portal de la Facultad de Ingenierías · Enfoque exclusivo en personas ciegas · Asistente de Navegación Accesible por IA</p>
+        <p class="subtitle" data-in="g6">Portal de la Facultad de Ingenierías · Asistente de Navegación Accesible por IA</p>
         <div class="meta" data-in="g6">
-          <span class="meta-author">Cristofer Alexander Paez Caza</span>
+          <span class="meta-author">Cristofer Damian Paez Paredes</span>
           <span class="meta-sep">·</span><span>Tutora: Ing. María Cristina Jiménez Hernández, Mg.</span>
         </div>
         <div class="meta-institution" data-in="g7">
@@ -112,7 +112,7 @@
           <span class="rc-num">02</span>
           <strong>Problemática y Pregunta</strong>
           <ul>
-            <li>Lectura serial vs. IA</li>
+            <li>Simulación con audio (NVDA vs IA)</li>
             <li>Línea base (6 rutas, 37 incid.)</li>
             <li>Pregunta y objetivos</li>
           </ul>
@@ -122,16 +122,16 @@
           <strong>Estado del Arte</strong>
           <span class="status-pill status-opt">Opcional</span>
           <ul>
+            <li>Qué aporta esta tesis</li>
             <li>WCAG en Ecuador</li>
             <li>LLM + ceguera (2023–2024)</li>
-            <li>Brecha identificada</li>
           </ul>
         </button>
         <button type="button" class="route-card" data-jump="metodologia-iso">
           <span class="rc-num">04</span>
           <strong>Metodología ISO 9241-210</strong>
           <ul>
-            <li>4 actividades y avance</li>
+            <li>Ciclo iterativo visual</li>
             <li>Protocolo futuro (n = 5)</li>
             <li>Métricas + SUS (Bangor)</li>
           </ul>
@@ -140,13 +140,13 @@
           <span class="rc-num">05</span>
           <strong>Implementación Práctica</strong>
           <ul>
-            <li>Diagrama interactivo 4 capas</li>
+            <li>Arquitectura 4 capas distribuida</li>
             <li>Cómo se hace y hasta dónde</li>
-            <li>Demo en vivo del asistente</li>
+            <li>Interfaz de voz estilo ChatGPT</li>
           </ul>
         </button>
       </div>
-      <p class="thesis-line" data-in="g4">Haz clic en cualquier bloque para saltar directamente a esa sección (o pulsa <kbd>M</kbd> para ocultar/mostrar la lámina opcional).</p>
+      <p class="thesis-line" data-in="g4">Haz clic en cualquier bloque para saltar directo a esa sección (o pulsa <kbd>M</kbd> para ocultar/mostrar la lámina opcional).</p>
     </div>
   </section>
 
@@ -178,16 +178,23 @@
     </div>
   </section>
 
-  <!-- ============ SLIDE 4 · PROBLEMÁTICA (SIMULADOR INTERACTIVO) ============ -->
+  <!-- ============ SLIDE 4 · PROBLEMÁTICA CON AUDIO REAL ============ -->
   <section class="slide" data-slide="4" id="slide-4" data-stable-id="problematica">
     <div class="slide-inner">
-      <p class="kicker" data-in="g1">02 · Planteamiento del problema</p>
+      <p class="kicker" data-in="g1">02 · Planteamiento del problema (simulación con audio)</p>
       <h2 data-in="g2">La barrera real: <em>lectura serial</em> y contenido visual sin mediación</h2>
       <div class="sim-toolbar" data-in="g3">
-        <span style="font-weight:700; color:var(--text-soft); font-size:0.9rem;">Simulación interactiva (consulta: «malla de Ingeniería Industrial»):</span>
-        <button type="button" class="sim-btn active-bad" id="simSerialBtn">▶ Simular lectura NVDA convencional</button>
-        <button type="button" class="sim-btn" id="simAiBtn">⚡ Simular consulta con Asistente IA (Alt+A / Voz)</button>
+        <button type="button" class="sim-btn active-bad" id="simSerialBtn">
+          🔊 Escuchar NVDA convencional
+          <span class="audio-wave" id="waveSerial" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
+        <button type="button" class="sim-btn" id="simAiBtn">
+          ⚡ Escuchar consulta con Asistente IA
+          <span class="audio-wave" id="waveAi" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
+        <button type="button" class="sim-btn btn-stop" id="simStopBtn">⏹ Detener audio</button>
       </div>
+
       <div class="compare-split" data-in="g4">
         <div class="compare-box is-highlight-bad" id="compareSerial">
           <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -202,7 +209,7 @@
             <span class="nvda-line">[Tab 52] Fatiga auditiva · tiempo elevado para un dato puntual.</span>
           </div>
           <div class="compare-metrics">
-            <span class="metric-chip bad">Múltiples pulsaciones</span>
+            <span class="metric-chip bad">Decenas de pulsaciones</span>
             <span class="metric-chip bad">Fotos/3D/videos sin descripción</span>
           </div>
         </div>
@@ -213,23 +220,26 @@
             <span class="metric-chip good">Acceso directo</span>
           </div>
           <div class="nvda-stream" id="nvdaAiStream" aria-label="Simulación de respuesta directa del asistente IA">
-            <span class="nvda-line">[Alt+A / Micrófono] Usuario: «Léeme la malla de Industrial»</span>
-            <span class="nvda-line">[aria-live="polite"] NVDA anuncia automáticamente:</span>
+            <span class="nvda-line">[Voz / Alt+A] Usuario: «Léeme la malla de Industrial»</span>
+            <span class="nvda-line">[aria-live="polite"] Respuesta directa por audio:</span>
             <span class="nvda-line">«Ingeniería Industrial (9 semestres, presencial/semipresencial):</span>
             <span class="nvda-line">optimización de procesos, Lean manufacturing, operaciones y calidad.»</span>
             <span class="nvda-line">[Enlace verificable] → /carreras/ingenieria-industrial</span>
           </div>
           <div class="compare-metrics">
-            <span class="metric-chip good">1 atajo o comando de voz</span>
+            <span class="metric-chip good">1 comando de voz o atajo</span>
             <span class="metric-chip good">Consultas · resúmenes · fotos/videos</span>
           </div>
         </div>
       </div>
-      <p class="thesis-line" data-in="g5">El portal actual contiene fotografías, ilustraciones y figuras 3D (y podría añadir más multimedia): sin mediación semántica son inaccesibles para una persona ciega.</p>
+
+      <div class="audio-caption-bar" data-in="g5">
+        <span id="audioCaptionTxt">Pulsa cualquiera de los botones superiores para escuchar con voz real cómo cambia la experiencia de una persona ciega.</span>
+      </div>
     </div>
   </section>
 
-  <!-- ============ SLIDE 5 · DIAGNÓSTICO DE LÍNEA BASE (INTERACTIVO) ============ -->
+  <!-- ============ SLIDE 5 · DIAGNÓSTICO DE LÍNEA BASE (AMPLIABLE) ============ -->
   <section class="slide" data-slide="5" id="slide-5" data-stable-id="linea-base">
     <div class="slide-inner">
       <p class="kicker" data-in="g1">02 · Diagnóstico empírico de línea base (30 nov. 2026)</p>
@@ -247,13 +257,14 @@
             <ul class="lh-issues-list" id="lhIssues"></ul>
           </div>
           <div style="background:#faf5ff; border:1px solid #d8b4fe; border-radius:10px; padding:9px 12px; font-size:0.86rem; color:#4c1d95;">
-            <strong>Hallazgo metodológico clave:</strong> Google Lighthouse solo evalúa ~<strong>30–40 %</strong> de WCAG (reglas sintácticas). Por eso un <strong>94,83</strong> promedio oculta las <strong>37 incidencias acumuladas</strong> (24 contraste + 4 encabezados + 3 áreas táctiles + 6 <code>footer__logo</code>) y no mide el costo real de la lectura serial en NVDA.
+            <strong>Hallazgo metodológico clave:</strong> Google Lighthouse solo cubre ~<strong>30–40 %</strong> de WCAG (reglas sintácticas). Por eso un <strong>94,83</strong> oculta las <strong>37 incidencias acumuladas</strong> (24 contraste + 4 encabezados + 3 áreas táctiles + 6 <code>footer__logo</code>) y no mide el esfuerzo serial en NVDA.
           </div>
         </div>
-        <div class="lh-shot-wrap">
+        <button type="button" class="lh-shot-wrap" id="lhShotWrap" aria-label="Ampliar captura del reporte de Google Lighthouse">
+          <span class="zoom-badge">🔍 Clic para ampliar</span>
           <img id="lhImg" src="assets/captura_lh_inicio.png" alt="Reporte real de Google Lighthouse">
           <span class="lh-shot-caption" id="lhCap">Reporte real Lighthouse v13.6.0 · Inicio (30 nov. 2026)</span>
-        </div>
+        </button>
       </div>
     </div>
   </section>
@@ -291,91 +302,153 @@
     </div>
   </section>
 
-  <!-- ============ SLIDE 7 · ESTADO DEL ARTE (OPCIONAL) ============ -->
+  <!-- ============ SLIDE 7 · ESTADO DEL ARTE (INVERTIDO: APORTE A LA IZQUIERDA) ============ -->
   <section class="slide" data-slide="7" id="slide-7" data-stable-id="estado-del-arte">
     <div class="slide-inner">
       <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
-        <p class="kicker" data-in="g1" style="margin:0;">03 · Estado del arte</p>
+        <p class="kicker" data-in="g1" style="margin:0;">03 · Aporte diferencial y estado del arte</p>
         <span class="status-pill status-opt" data-in="g1">Lámina opcional</span>
       </div>
-      <h2 data-in="g2">De diagnósticos pasivos a <em>asistentes LLM verificables</em></h2>
-      <div class="soa-grid" data-in="g3">
+      <h2 data-in="g2">Qué aporta esta tesis frente a los <em>diagnósticos pasivos</em></h2>
+      <div class="soa-grid-inv" data-in="g3">
+        <!-- IZQUIERDA: FOCO CENTRAL = QUÉ APORTA ESTA TESIS -->
+        <div class="gap-panel">
+          <div>
+            <span class="status-pill status-wip">Aporte central de esta tesis</span>
+            <h3 style="margin-top:10px; color:var(--purple-2); font-size:1.4rem;">De auditorías pasivas a un portal con IA verificable</h3>
+            <p style="margin-top:8px; font-size:0.96rem; color:var(--text-dim); line-height:1.42;">Los trabajos en Ecuador se limitan a diagnosticar sin construir ni probar con personas ciegas; y los estudios recientes de LLM evalúan herramientas genéricas sin trasladar salvaguardas a un portal universitario real.</p>
+          </div>
+          <div class="gap-chips">
+            <span>WCAG 2.2 AA (6 rutas)</span>
+            <span>Interfaz de voz + Alt+A</span>
+            <span>RAG con fuentes oficiales</span>
+            <span>Control antialucinaciones</span>
+            <span>Evaluación real n = 5</span>
+          </div>
+          <p style="font-weight:700; color:var(--purple-2); font-size:0.94rem;">→ Esta tesis integra corrección técnica + mediación por IA controlada + validación empírica en la Facultad de Ingenierías.</p>
+        </div>
+
+        <!-- DERECHA: ANTECEDENTES REVISADOS -->
         <div class="soa-list">
           <div class="soa-item">
             <span class="soa-tag">ECUADOR</span>
             <div>
-              <b>Acosta y Luján-Mora (2017) · Campoverde-Molina (2020) · Chiriboga (2024)</b>
-              <span>Reportan fallos WCAG recurrentes en universidades y demuestran que las auditorías automáticas no bastan sin usuarios reales.</span>
+              <b>Acosta y Luján-Mora (2017) · Campoverde (2020) · Chiriboga (2024)</b>
+              <span>Reportan fallos WCAG recurrentes en universidades y demuestran que los validadores automáticos no bastan sin usuarios reales.</span>
             </div>
           </div>
           <div class="soa-item">
             <span class="soa-tag">NVDA / HCI</span>
             <div>
-              <b>Borodin et al. (2010) · Vigo y Harper (2013) · Binyamin y Aslam (2024)</b>
-              <span>Evidencian la fatiga de la navegación acústica serial y cómo los saltos de encabezados disparan pulsaciones y desorientación.</span>
+              <b>Borodin et al. (2010) · Vigo y Harper (2013) · Binyamin (2024)</b>
+              <span>Evidencian la fatiga de la lectura serial y cómo las jerarquías rotas multiplican pulsaciones y desorientación.</span>
             </div>
           </div>
           <div class="soa-item">
             <span class="soa-tag is-llm">VOZ · 2018</span>
             <div>
               <b>Pradhan, Mehta y Findlater (CHI 2018)</b>
-              <span>Antecedente en asistentes de voz independientes (Alexa/Siri): útil en voz, pero previo a los LLM y ajeno a portales web.</span>
+              <span>Antecedente en asistentes de voz independientes (Alexa/Siri): muestra el valor de la voz, pero es previo a los LLM web.</span>
             </div>
           </div>
           <div class="soa-item">
             <span class="soa-tag is-llm">LLM 2023–24</span>
             <div>
-              <b>Huh et al. (UIST '23) · Kodandaram, Adnin y Alharbi et al. (ASSETS '24)</b>
-              <span>Demuestran que los LLM reducen la carga de lectura serial y median imágenes para personas ciegas, pero exigen <strong>control de alucinaciones</strong> y fuentes verificables.</span>
+              <b>Huh et al. (UIST '23) · Kodandaram, Adnin y Alharbi (ASSETS '24)</b>
+              <span>Prueban que los LLM reducen la lectura serial y describen imágenes para ciegos, pero exigen <strong>verificación de errores</strong>.</span>
             </div>
           </div>
-        </div>
-        <div class="gap-panel">
-          <div>
-            <span class="status-pill status-wip">Brecha identificada</span>
-            <h3 style="margin-top:8px; color:var(--purple-2); font-size:1.25rem;">Qué aporta esta tesis</h3>
-            <p style="margin-top:6px; font-size:0.95rem; color:var(--text-dim); line-height:1.42;">Los estudios locales se quedan en diagnóstico automático, y los estudios recientes de LLM abordan herramientas genéricas sin trasladar salvaguardas a un portal universitario real.</p>
-          </div>
-          <div class="gap-chips">
-            <span>WCAG 2.2 AA (6 rutas)</span>
-            <span>Atajo Alt+A + Voz</span>
-            <span>RAG con fuentes oficiales</span>
-            <span>Control antialucinaciones</span>
-            <span>Evaluación real n = 5</span>
-          </div>
-          <p style="font-weight:700; color:var(--purple-2); font-size:0.92rem;">→ Primer prototipo integrado y evaluable para personas ciegas en la Facultad de Ingenierías.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ SLIDE 8 · METODOLOGÍA ISO 9241-210 + PROTOCOLO ============ -->
+  <!-- ============ SLIDE 8 · CICLO ITERATIVO VISUAL ISO 9241-210 ============ -->
   <section class="slide" data-slide="8" id="slide-8" data-stable-id="metodologia-iso">
     <div class="slide-inner">
       <p class="kicker" data-in="g1">04 · Metodología ISO 9241-210:2019 y protocolo experimental</p>
-      <h2 data-in="g2">Ciclo iterativo centrado en el humano · <em>estado real</em></h2>
-      <div class="iso-row" data-in="g3">
-        <div class="iso-step is-done">
-          <span class="status-pill status-done">Completada</span>
-          <h3>1 · Contexto de uso</h3>
-          <p>Caracterización de navegación no visual con NVDA y auditoría base de 6 rutas (30 nov. 2026: 94,83/100; 37 incidencias).</p>
-        </div>
-        <div class="iso-step is-done">
-          <span class="status-pill status-done">Completada</span>
-          <h3>2 · Requisitos</h3>
-          <p>6 RF + 5 RNF bajo WCAG 2.2 Nivel AA (y mejora opcional AAA 7:1) + arquitectura híbrida del Asistente IA.</p>
-        </div>
-        <div class="iso-step is-wip">
-          <span class="status-pill status-wip">En curso · Dic.</span>
-          <h3>3 · Desarrollo</h3>
-          <p>Prototipo Nivel 1 desplegado (<code>Alt+A</code> + voz). En ejecución: remediación de 37 incidencias e integración Nivel 2 RAG.</p>
-        </div>
-        <div class="iso-step is-next">
-          <span class="status-pill status-next">Enero 2027</span>
-          <h3>4 · Validación</h3>
-          <p>Re-auditoría de las 6 rutas en Lighthouse + pruebas empíricas con <strong>n = 5 personas ciegas</strong> y escala SUS.</p>
-        </div>
+      <h2 data-in="g2">Ciclo iterativo centrado en el humano · <em>mapa visual de avance</em></h2>
+
+      <div class="iso-visual-wrap" data-in="g3">
+        <svg class="iso-svg" viewBox="0 0 1160 285" role="img" aria-label="Ciclo iterativo visual de las cuatro actividades de la norma ISO 9241-210 con flechas de avance y retroalimentación">
+          <defs>
+            <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+            </marker>
+            <marker id="arrRet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#ea580c"/>
+            </marker>
+          </defs>
+
+          <!-- Flechas de flujo principal -->
+          <line x1="258" y1="108" x2="306" y2="108" stroke="#64748b" stroke-width="3" marker-end="url(#arrDark)"/>
+          <line x1="556" y1="108" x2="604" y2="108" stroke="#64748b" stroke-width="3" marker-end="url(#arrDark)"/>
+          <line x1="854" y1="108" x2="902" y2="108" stroke="#64748b" stroke-width="3" marker-end="url(#arrDark)"/>
+
+          <!-- Curva de retroalimentación iterativa (Validación -> Desarrollo y Requisitos) -->
+          <path class="iso-loop-dash" d="M 1030 202 C 1030 264, 730 264, 730 208" fill="none" stroke="#ea580c" stroke-width="3" marker-end="url(#arrRet)"/>
+          <path class="iso-loop-dash" d="M 1030 202 C 1030 278, 430 278, 430 208" fill="none" stroke="#7c3aed" stroke-width="2" opacity="0.55" marker-end="url(#arrDark)"/>
+          <rect x="655" y="244" width="290" height="24" rx="12" fill="#fff7ed" stroke="#fdba74"/>
+          <text x="800" y="260" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9a3412">↺ Retroalimentación iterativa con usuarios ciegos</text>
+
+          <!-- NODO 1: COMPLETADO -->
+          <g transform="translate(12, 14)">
+            <rect width="244" height="186" rx="16" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.5"/>
+            <circle cx="38" cy="38" r="20" fill="#16a34a"/>
+            <text x="38" y="44" text-anchor="middle" fill="#fff" font-size="18" font-weight="800">1</text>
+            <rect x="132" y="24" width="98" height="24" rx="12" fill="#dcfce7" stroke="#86efac"/>
+            <text x="181" y="40" text-anchor="middle" fill="#166534" font-size="11" font-weight="800">✓ COMPLETADA</text>
+            <text x="18" y="84" fill="#0f172a" font-size="16" font-weight="800">Contexto de uso</text>
+            <text x="18" y="108" fill="#334155" font-size="13">• Navegación no visual (NVDA)</text>
+            <text x="18" y="128" fill="#334155" font-size="13">• Auditoría base 6 rutas</text>
+            <text x="18" y="148" fill="#166534" font-size="13" font-weight="700">• 94,83/100 · 37 incidencias</text>
+            <text x="18" y="170" fill="#64748b" font-size="11.5">Semanas 1–3 (Oct.–Nov. 2026)</text>
+          </g>
+
+          <!-- NODO 2: COMPLETADO -->
+          <g transform="translate(310, 14)">
+            <rect width="244" height="186" rx="16" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.5"/>
+            <circle cx="38" cy="38" r="20" fill="#16a34a"/>
+            <text x="38" y="44" text-anchor="middle" fill="#fff" font-size="18" font-weight="800">2</text>
+            <rect x="132" y="24" width="98" height="24" rx="12" fill="#dcfce7" stroke="#86efac"/>
+            <text x="181" y="40" text-anchor="middle" fill="#166534" font-size="11" font-weight="800">✓ COMPLETADA</text>
+            <text x="18" y="84" fill="#0f172a" font-size="16" font-weight="800">Requisitos y diseño</text>
+            <text x="18" y="108" fill="#334155" font-size="13">• 6 RF + 5 RNF (WCAG 2.2 AA)</text>
+            <text x="18" y="128" fill="#334155" font-size="13">• Mejora AAA opcional (7:1)</text>
+            <text x="18" y="148" fill="#166534" font-size="13" font-weight="700">• Arquitectura IA Híbrida</text>
+            <text x="18" y="170" fill="#64748b" font-size="11.5">Semanas 3–5 (Nov. 2026)</text>
+          </g>
+
+          <!-- NODO 3: EN CURSO -->
+          <g transform="translate(608, 14)">
+            <rect width="244" height="186" rx="16" fill="#fff7ed" stroke="#ea580c" stroke-width="3"/>
+            <circle cx="38" cy="38" r="20" fill="#ea580c"/>
+            <text x="38" y="44" text-anchor="middle" fill="#fff" font-size="18" font-weight="800">3</text>
+            <rect x="124" y="24" width="106" height="24" rx="12" fill="#ffedd5" stroke="#fdba74"/>
+            <text x="177" y="40" text-anchor="middle" fill="#9a3412" font-size="11" font-weight="800">⚙ EN CURSO (HOY)</text>
+            <text x="18" y="84" fill="#0f172a" font-size="16" font-weight="800">Desarrollo modular</text>
+            <text x="18" y="108" fill="#334155" font-size="13">• Prototipo Nivel 1 desplegado</text>
+            <text x="18" y="128" fill="#334155" font-size="13">• Corregir 37 incidencias</text>
+            <text x="18" y="148" fill="#9a3412" font-size="13" font-weight="700">• Conectar Nivel 2 (RAG)</text>
+            <text x="18" y="170" fill="#64748b" font-size="11.5">Semanas 5–10 (Dic. 2026)</text>
+          </g>
+
+          <!-- NODO 4: PLANIFICADO -->
+          <g transform="translate(906, 14)">
+            <rect width="244" height="186" rx="16" fill="#faf5ff" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray="6 4"/>
+            <circle cx="38" cy="38" r="20" fill="#7c3aed"/>
+            <text x="38" y="44" text-anchor="middle" fill="#fff" font-size="18" font-weight="800">4</text>
+            <rect x="132" y="24" width="98" height="24" rx="12" fill="#ede9fe" stroke="#c4b5fd"/>
+            <text x="181" y="40" text-anchor="middle" fill="#5b21b6" font-size="11" font-weight="800">◷ ENERO 2027</text>
+            <text x="18" y="84" fill="#0f172a" font-size="16" font-weight="800">Validación real</text>
+            <text x="18" y="108" fill="#334155" font-size="13">• Re-auditoría 6 rutas (LH)</text>
+            <text x="18" y="128" fill="#334155" font-size="13">• Pruebas n = 5 ciegos (NVDA)</text>
+            <text x="18" y="148" fill="#5b21b6" font-size="13" font-weight="700">• Tiempo, pulsaciones y SUS</text>
+            <text x="18" y="170" fill="#64748b" font-size="11.5">Semanas 11–16 (Ene. 2027)</text>
+          </g>
+        </svg>
       </div>
+
       <div class="proto-strip" data-in="g4">
         <div class="proto-cell">
           <b>Muestra planificada</b>
@@ -383,11 +456,11 @@
         </div>
         <div class="proto-cell">
           <b>Reclutamiento y ética</b>
-          <span>FENCE y Bienestar Estudiantil; consentimiento informado accesible (NVDA) y anonimato <code>P01–P05</code>.</span>
+          <span>FENCE y Bienestar Estudiantil; consentimiento accesible (NVDA) y anonimato <code>P01–P05</code>.</span>
         </div>
         <div class="proto-cell">
           <b>Métricas antes / después</b>
-          <span><strong>Tiempo por tarea (s)</strong>, <strong>pulsaciones de teclado</strong> y <strong>tasa de éxito (%)</strong> en 3 tareas académicas.</span>
+          <span><strong>Tiempo por tarea (s)</strong>, <strong>pulsaciones de teclado</strong> y <strong>tasa de éxito (%)</strong> en 3 tareas.</span>
         </div>
         <div class="proto-cell">
           <b>Escala SUS (única)</b>
@@ -397,56 +470,70 @@
     </div>
   </section>
 
-  <!-- ============ SLIDE 9 · DIAGRAMA COMPLETO DE IMPLEMENTACIÓN (INTERACTIVO) ============ -->
+  <!-- ============ SLIDE 9 · ARQUITECTURA DISTRIBUIDA EN TODO EL ANCHO ============ -->
   <section class="slide" data-slide="9" id="slide-9" data-stable-id="arquitectura-ia">
     <div class="slide-inner">
-      <p class="kicker" data-in="g1">05 · Diagrama completo de implementación práctica (clic en cada capa)</p>
-      <h2 data-in="g2">Arquitectura en <em>4 capas</em> y Asistente IA Híbrido</h2>
-      <div class="arch-interactive" data-in="g3">
-        <div class="arch-diagram" role="region" aria-label="Diagrama interactivo de 4 capas">
-          <button type="button" class="arch-layer l-user" data-layer="user">
-            <div class="arch-layer-head">
-              <strong>Usuario Ciego · Interacción No Visual</strong>
-              <span class="status-pill status-done">Operativo</span>
-            </div>
-            <div class="arch-layer-sub">Entrada: Teclado (<code>Alt+A</code>, <code>Tab</code>, <code>H</code>, <code>Esc</code>) + Voz (<code>Web Speech API</code>) ⇄ Salida: <strong>NVDA</strong> (<code>aria-live="polite"</code>)</div>
-          </button>
-          <div class="arch-arrow-down" aria-hidden="true">↕ Navegación NVDA / Controles ARIA / Atajo Alt+A</div>
-          <button type="button" class="arch-layer l-web" data-layer="web">
-            <div class="arch-layer-head">
-              <strong>Capas 1 y 2 · Astro 7 (HTML5 Semántico) + Islas React 19</strong>
-              <span class="status-pill status-wip">Remediando 37 incid.</span>
-            </div>
-            <div class="arch-layer-sub">6 rutas WCAG 2.2 AA · <code>Skip Link</code> · encabezados <code>h1–h3</code> · <code>aria-hidden</code> en figuras 3D/ASCII · <code>localStorage</code></div>
-          </button>
-          <div class="arch-arrow-down" aria-hidden="true">↕ Hidratación cliente + Consulta multimodal</div>
-          <button type="button" class="arch-layer l-ai active" data-layer="ai">
-            <div class="arch-layer-head">
-              <strong>Capa 3 · Asistente IA Multimodal (<code>AssistantWidget.tsx</code>)</strong>
-              <span class="status-pill status-wip">Nivel 1 listo · Nivel 2 dic.</span>
-            </div>
-            <div class="arch-sub-split">
-              <div class="arch-mini"><b>Nivel 1 · Local Determinista</b>0 ms · sin costo · fallback seguro</div>
-              <div class="arch-mini"><b>Nivel 2 · LLM Proxy + RAG Ligero</b>Grounding · T ≤ 0,2 · citas · LOPDP</div>
-            </div>
-          </button>
-          <div class="arch-arrow-down" aria-hidden="true">↕ Lectura directa / Recuperación de fragmentos oficiales</div>
-          <button type="button" class="arch-layer l-data" data-layer="data">
-            <div class="arch-layer-head">
-              <strong>Capa 4 · Datos Institucionales (<code>src/data/site.ts</code> + JSON/MD)</strong>
-              <span class="status-pill status-done">Fuente única</span>
-            </div>
-            <div class="arch-layer-sub">3 carreras Quito (TI, Industrial, Eléctrica) · 6 trámites · FAQ · descripciones semánticas de fotos y multimedia</div>
-          </button>
-        </div>
+      <p class="kicker" data-in="g1">05 · Diagrama completo de implementación práctica (haz clic en cada bloque)</p>
+      <h2 data-in="g2">Arquitectura distribuida en <em>4 capas</em> + Asistente IA Híbrido</h2>
 
-        <aside class="arch-inspector" aria-live="polite">
-          <span class="ai-eyebrow" id="archEyebrow">Capa 3 · Arquitectura Híbrida de IA</span>
-          <h3 id="archTitle">Asistente Multimodal (Nivel 1 Local + Nivel 2 RAG)</h3>
-          <ul id="archBullets"></ul>
-          <div class="ai-foot" id="archFoot"></div>
-        </aside>
+      <div class="arch-wide-grid" data-in="g3" role="region" aria-label="Flujo distribuido de 4 capas">
+        <button type="button" class="arch-col-card l-user" data-layer="user">
+          <div class="arch-col-top">
+            <span class="arch-col-num">Capa 0 · Usuario</span>
+            <span class="status-pill status-done">Listo</span>
+          </div>
+          <strong>Persona Ciega (Interfaz de Voz y NVDA)</strong>
+          <p>Entrada por <strong>voz</strong> (<code>Web Speech API</code>) y teclado (<code>Alt+A</code>, <code>Tab</code>, <code>H</code>, <code>Esc</code>).</p>
+          <p>Salida auditiva directa vía <code>aria-live="polite"</code> y síntesis de voz.</p>
+        </button>
+
+        <div class="arch-h-arrow" aria-hidden="true">⇄</div>
+
+        <button type="button" class="arch-col-card l-web" data-layer="web">
+          <div class="arch-col-top">
+            <span class="arch-col-num">Capas 1–2 · Web</span>
+            <span class="status-pill status-wip">Dic.</span>
+          </div>
+          <strong>Astro 7 + Islas React 19</strong>
+          <p>6 rutas estáticas WCAG 2.2 AA, <code>Skip Link</code> y jerarquía limpia <code>h1–h3</code>.</p>
+          <p>Aislamiento <code>aria-hidden</code> en 3D/ASCII, acordeones ARIA y <code>localStorage</code>.</p>
+        </button>
+
+        <div class="arch-h-arrow" aria-hidden="true">⇄</div>
+
+        <button type="button" class="arch-col-card l-ai active" data-layer="ai">
+          <div class="arch-col-top">
+            <span class="arch-col-num">Capa 3 · Motor IA</span>
+            <span class="status-pill status-wip">N1 listo · N2 dic.</span>
+          </div>
+          <strong>Asistente IA Híbrido (<code>AssistantWidget</code>)</strong>
+          <div class="arch-mini-stack">
+            <div class="arch-mini"><b>Nivel 1 · Local Determinista</b>0 ms · sin costo · fallback seguro</div>
+            <div class="arch-mini"><b>Nivel 2 · LLM Proxy + RAG Ligero</b>Grounding · T ≤ 0,2 · citas · LOPDP</div>
+          </div>
+        </button>
+
+        <div class="arch-h-arrow" aria-hidden="true">⇄</div>
+
+        <button type="button" class="arch-col-card l-data" data-layer="data">
+          <div class="arch-col-top">
+            <span class="arch-col-num">Capa 4 · Datos</span>
+            <span class="status-pill status-done">Activa</span>
+          </div>
+          <strong>Fuente Única (<code>site.ts</code> + JSON)</strong>
+          <p>3 carreras Quito (TI, Industrial, Eléctrica), 6 trámites y FAQ.</p>
+          <p>Descripciones semánticas curadas de fotos y material visual oficial.</p>
+        </button>
       </div>
+
+      <aside class="arch-inspector-wide" data-in="g4" aria-live="polite">
+        <div class="arch-insp-left">
+          <span class="ai-eyebrow" id="archEyebrow">Columna 3 · Arquitectura Híbrida de IA</span>
+          <h3 id="archTitle">Asistente Multimodal (Nivel 1 Local + Nivel 2 RAG)</h3>
+          <div class="ai-foot" id="archFoot"></div>
+        </div>
+        <ul class="arch-insp-bullets" id="archBullets"></ul>
+      </aside>
     </div>
   </section>
 
@@ -483,9 +570,9 @@
           <div class="limit-yes">
             <h3>✓ Hasta dónde SÍ llega este proyecto</h3>
             <ul>
-              <li><strong>6 rutas prioritarias</strong> del portal de la Facultad de Ingenierías (Inicio, TI, Industrial, Eléctrica, Trámites y FAQ).</li>
+              <li><strong>6 rutas prioritarias</strong> del portal (Inicio, TI, Industrial, Eléctrica, Trámites y FAQ).</li>
               <li>Conformidad técnica <strong>WCAG 2.2 Nivel AA</strong> + mejora opcional de alto contraste (AAA).</li>
-              <li><strong>Asistente IA anónimo multimodal</strong> (texto + voz): consultas, resúmenes de documentos y descripciones visuales.</li>
+              <li><strong>Asistente IA anónimo multimodal</strong> (voz + teclado): consultas, resúmenes de documentos y descripciones visuales.</li>
               <li>Validación empírica con <strong>5 participantes ciegos</strong> y guía de mantenimiento.</li>
             </ul>
           </div>
@@ -503,36 +590,64 @@
     </div>
   </section>
 
-  <!-- ============ SLIDE 11 · DEMO INTERACTIVA DEL PROTOTIPO ============ -->
+  <!-- ============ SLIDE 11 · PRUEBA EN VIVO: MODO VOZ PARA PERSONAS CIEGAS ============ -->
   <section class="slide" data-slide="11" id="slide-11" data-stable-id="demo-asistente">
     <div class="slide-inner">
-      <p class="kicker" data-in="g1">05 · Evidencia y prueba interactiva del prototipo Nivel 1</p>
-      <h2 data-in="g2">Prueba en vivo: <em>Asistente de Navegación Accesible</em></h2>
-      <div class="demo-grid" data-in="g3">
-        <div class="mini-widget">
-          <div class="mw-head">
-            <strong>Asistente IA Accesible · Simulador en vivo</strong>
-            <span>Atajo real: Alt + A · Voz + aria-live</span>
+      <p class="kicker" data-in="g1">05 · Experiencia real para la persona ciega (interfaz de voz estilo ChatGPT Voice)</p>
+      <h2 data-in="g2">¿Cómo lo usa una persona ciega? <em>100 % por voz y audio</em></h2>
+      <div class="voice-demo-grid" data-in="g3">
+        <!-- IZQUIERDA: ORBE DE VOZ ESTILO CHATGPT VOICE (SIN DEPENDER DE LA VISTA) -->
+        <div class="voice-stage" id="voiceStage">
+          <div class="voice-stage-top">
+            <span class="voice-badge">● Modo Voz Accesible · Alt + A</span>
+            <button type="button" class="blind-toggle-btn" id="blindToggleBtn">🕶️ Simular vista sin pantalla</button>
           </div>
-          <div class="mw-body" id="mwBody">
-            <div class="mw-msg bot">¡Hola! Haz clic en un botón de prueba o escribe una consulta para ver el resumen conciso y lo que verbalizaría NVDA.</div>
+
+          <button type="button" class="voice-orb-wrap" id="voiceOrbWrap" aria-label="Activar micrófono y hablar con el asistente">
+            <span class="voice-orb"></span>
+          </button>
+
+          <div class="voice-status-txt" id="voiceStatusTxt" data-idle="Pulsa el orbe para hablar o elige un comando hablado abajo">Pulsa el orbe para hablar o elige un comando hablado abajo</div>
+
+          <div class="voice-transcript" id="voiceTranscript" role="status" aria-live="polite">
+            La persona ciega <strong>no necesita mirar el chat</strong>: activa el modo voz con <code>Alt+A</code>, pregunta en lenguaje natural como en <strong>ChatGPT Voice</strong> y escucha al instante la respuesta resumida.
           </div>
-          <div class="mw-live" id="mwLive" role="status" aria-live="polite">NVDA (aria-live="polite"): Esperando consulta...</div>
-          <div class="mw-chips" id="mwChips" aria-label="Consultas rápidas de prueba"></div>
-          <form class="mw-form" id="mwForm">
-            <input type="text" id="mwInput" placeholder="Prueba: léeme la malla de Industrial, horarios, fotos..." aria-label="Escribe una consulta de prueba">
-            <button type="submit">Consultar</button>
-          </form>
+
+          <div class="voice-cmd-row" id="voiceCmdRow" aria-label="Comandos hablados de demostración"></div>
+
+          <div class="voice-actions-bar">
+            <button type="button" class="voice-mic-btn" id="voiceMicBtn">🎙️ Hablar por micrófono real</button>
+            <button type="button" class="voice-stop-btn" id="voiceStopBtn">⏹ Detener voz</button>
+          </div>
         </div>
 
-        <div class="evidence-shots">
-          <div class="ev-shot">
-            <img src="assets/09_portal_asistente_ia_respuesta_malla.png" alt="Captura real del asistente respondiendo en dev-facultad.indoamericatech.com">
-            <span><strong>Captura real en vivo (dev):</strong> consulta sobre malla de Ingeniería Industrial con enlace directo.</span>
+        <!-- DERECHA: QUÉ HACE EL ASISTENTE + CAPTURAS AMPLIABLES DE RESPALDO -->
+        <div class="ai-cap-col" id="aiCapCol">
+          <div class="ai-cap-grid">
+            <div class="ai-cap-card">
+              <strong>1 · Acceso por voz directa</strong>
+              <p>Se abre con <code>Alt+A</code> y escucha al instante (estilo ChatGPT Voice), evitando navegar menús complejos con el teclado.</p>
+            </div>
+            <div class="ai-cap-card">
+              <strong>2 · Resumen de documentos</strong>
+              <p>Sintetiza mallas de 8–9 semestres o reglamentos de 50 páginas en 30 segundos de audio claro y estructurado.</p>
+            </div>
+            <div class="ai-cap-card">
+              <strong>3 · Descripción de fotos/videos</strong>
+              <p>Traduce a lenguaje natural fotografías de laboratorios, eventos e ilustraciones 3D que el usuario ciego no puede ver.</p>
+            </div>
+            <div class="ai-cap-card">
+              <strong>4 · Cero alucinaciones</strong>
+              <p>Responde solo con datos oficiales de la facultad, cita el enlace de origen y deriva a secretaría si falta un dato.</p>
+            </div>
           </div>
-          <div class="ev-shot">
-            <img src="assets/01_portal_inicio_home.png" alt="Captura real del portal en desarrollo">
-            <span><strong>Entorno dev activo:</strong> <code>https://dev-facultad.indoamericatech.com/</code> (compilación estática Astro 7 en 3,2 s).</span>
+
+          <div class="evidence-mini-bar">
+            <span><strong>Soporte visual (personas videntes / prototipo dev):</strong> el widget también se muestra en pantalla en <code>dev-facultad.indoamericatech.com</code>.</span>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="ev-open-btn" data-zoom-img="assets/09_portal_asistente_ia_respuesta_malla.png" data-zoom-title="Captura real en dev-facultad.indoamericatech.com — Widget Asistente IA">🔍 Ver widget</button>
+              <button type="button" class="ev-open-btn" data-zoom-img="assets/01_portal_inicio_home.png" data-zoom-title="Captura real del portal en desarrollo — Inicio">🔍 Ver portal</button>
+            </div>
           </div>
         </div>
       </div>
@@ -552,7 +667,7 @@
           </div>
           <div class="u-card" style="border-top:4px solid var(--orange);">
             <h3>2 · Ingeniería en curso</h3>
-            <p>Prototipo Nivel 1 operativo en <code>dev-facultad</code>. En diciembre: remediación WCAG 2.2 AA + Nivel 2 RAG con control de alucinaciones.</p>
+            <p>Prototipo Nivel 1 operativo en <code>dev-facultad</code>. En diciembre: remediación WCAG 2.2 AA + Nivel 2 RAG con interfaz de voz.</p>
           </div>
           <div class="u-card" style="border-top:4px solid var(--purple);">
             <h3>3 · Validación (Ene. 2027)</h3>
@@ -561,13 +676,26 @@
         </div>
         <div style="margin-top:8px;" data-in="g4">
           <p style="font-size:clamp(22px, 2.2vw, 34px); font-weight:800; color:var(--purple-2);">¿Preguntas o recomendaciones?</p>
-          <p style="color:var(--text-soft); margin-top:4px;">Cristofer Alexander Paez Caza · <code>cristoferpaez57@gmail.com</code> · Universidad Indoamérica</p>
+          <p style="color:var(--text-soft); margin-top:4px;">Cristofer Damian Paez Paredes · <code>cristoferpaez57@gmail.com</code> · Universidad Indoamérica</p>
         </div>
       </div>
     </div>
   </section>
 
 </main>
+
+<!-- ============ LIGHTBOX MODAL (AMPLIAR CAPTURAS) ============ -->
+<div class="lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
+  <div class="lightbox-card">
+    <div class="lightbox-head">
+      <strong id="lightboxTitle">Captura de evidencia</strong>
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Cerrar imagen ampliada">✕</button>
+    </div>
+    <div class="lightbox-body">
+      <img id="lightboxImg" src="" alt="Evidencia ampliada">
+    </div>
+  </div>
+</div>
 
 <!-- ============ CONTROLES DE NAVEGACIÓN ============ -->
 <button class="nav nav-prev" id="navPrev" type="button" aria-label="Diapositiva anterior">
@@ -607,7 +735,7 @@
   <span><kbd>R</kbd> Modo presentador</span>
   <span><kbd>L</kbd> Puntero láser</span>
   <span><kbd>F</kbd> Pantalla completa</span>
-  <span><kbd>Esc</kbd> Cerrar paneles</span>
+  <span><kbd>Esc</kbd> Cerrar / Silenciar</span>
 </aside>
 
 <div class="laser-pointer" id="laserPointer" aria-hidden="true"></div>

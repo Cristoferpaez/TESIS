@@ -4,7 +4,7 @@
 **Entorno auditado:** Entorno de Desarrollo Continuo Oficial  
 **URL de prueba:** https://dev-facultad.indoamericatech.com  
 **Herramienta de auditoría:** Google Lighthouse v13.6.0 (Motor Chromium Headless 157.0.0.0)  
-**Autor:** Cristofer Alexander Paez Caza  
+**Autor:** Cristofer Damian Paez Paredes  
 
 ---
 

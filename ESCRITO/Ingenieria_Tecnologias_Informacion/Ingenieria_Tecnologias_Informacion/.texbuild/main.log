@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.10.21)  28 OCT 2026 12:42
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.10.21)  1 DEC 2026 09:45
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -573,13 +573,227 @@ Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
 Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 284.
 )
 \Hy@SectionHShift=\skip130
+) (c:/texlive/2026/texmf-dist/tex/latex/pgf/frontendlayer/tikz.sty (c:/texlive/2026/texmf-dist/tex/latex/pgf/basiclayer/pgf.sty (c:/texlive/2026/texmf-dist/tex/latex/pgf/utilities/pgfrcs.sty (c:/texlive/2026/texmf-dist/tex/generic/pgf/utilities/pgfutil-common.tex
+\pgfutil@everybye=\toks33
+\pgfutil@tempdima=\dimen258
+\pgfutil@tempdimb=\dimen259
+) (c:/texlive/2026/texmf-dist/tex/generic/pgf/utilities/pgfutil-latex.def
+\pgfutil@abb=\box56
+) (c:/texlive/2026/texmf-dist/tex/generic/pgf/utilities/pgfrcs.code.tex (c:/texlive/2026/texmf-dist/tex/generic/pgf/pgf.revision.tex)
+Package: pgfrcs 2026-08-01 v3.1.12 (3.1.12)
+))
+Package: pgf 2026-08-01 v3.1.12 (3.1.12)
+ (c:/texlive/2026/texmf-dist/tex/latex/pgf/basiclayer/pgfcore.sty (c:/texlive/2026/texmf-dist/tex/latex/pgf/systemlayer/pgfsys.sty (c:/texlive/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsys.code.tex
+Package: pgfsys 2026-08-01 v3.1.12 (3.1.12)
+ (c:/texlive/2026/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex
+\pgfkeys@pathtoks=\toks34
+\pgfkeys@temptoks=\toks35
+ (c:/texlive/2026/texmf-dist/tex/generic/pgf/utilities/pgfkeyslibraryfiltered.code.tex
+\pgfkeys@tmptoks=\toks36
+))
+\pgf@x=\dimen260
+\pgf@y=\dimen261
+\pgf@xa=\dimen262
+\pgf@ya=\dimen263
+\pgf@xb=\dimen264
+\pgf@yb=\dimen265
+\pgf@xc=\dimen266
+\pgf@yc=\dimen267
+\pgf@xd=\dimen268
+\pgf@yd=\dimen269
+\w@pgf@writea=\write3
+\r@pgf@reada=\read4
+\c@pgf@counta=\count334
+\c@pgf@countb=\count335
+\c@pgf@countc=\count336
+\c@pgf@countd=\count337
+\t@pgf@toka=\toks37
+\t@pgf@tokb=\toks38
+\t@pgf@tokc=\toks39
+\pgf@sys@id@count=\count338
+ (c:/texlive/2026/texmf-dist/tex/generic/pgf/systemlayer/pgf.cfg
+File: pgf.cfg 2026-08-01 v3.1.12 (3.1.12)
 )
-LaTeX Font Info:    Trying to load font information for OT1+ntxtlf on input line 24.
+Driver file for pgf: pgfsys-pdftex.def
+ (c:/texlive/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-pdftex.def
+File: pgfsys-pdftex.def 2026-08-01 v3.1.12 (3.1.12)
+ (c:/texlive/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-common-pdf.def
+File: pgfsys-common-pdf.def 2026-08-01 v3.1.12 (3.1.12)
+))) (c:/texlive/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsyssoftpath.code.tex
+File: pgfsyssoftpath.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgfsyssoftpath@smallbuffer@items=\count339
+\pgfsyssoftpath@bigbuffer@items=\count340
+) (c:/texlive/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsysprotocol.code.tex
+File: pgfsysprotocol.code.tex 2026-08-01 v3.1.12 (3.1.12)
+)) (c:/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcore.code.tex
+Package: pgfcore 2026-08-01 v3.1.12 (3.1.12)
+ (c:/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex (c:/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathutil.code.tex) (c:/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathparser.code.tex
+\pgfmath@dimen=\dimen270
+\pgfmath@count=\count341
+\pgfmath@box=\box57
+\pgfmath@toks=\toks40
+\pgfmath@stack@operand=\toks41
+\pgfmath@stack@operation=\toks42
+) (c:/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.code.tex) (c:/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.basic.code.tex) (c:/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.trigonometric.code.tex) (c:/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.random.code.tex) (c:/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.comparison.code.tex) (c:/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.base.code.tex) (c:/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.round.code.tex) (c:/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.misc.code.tex) (c:/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.integerarithmetics.code.tex) (c:/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathcalc.code.tex) (c:/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfloat.code.tex
+\c@pgfmathroundto@lastzeros=\count342
+)) (c:/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfint.code.tex) (c:/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepoints.code.tex
+File: pgfcorepoints.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgf@picminx=\dimen271
+\pgf@picmaxx=\dimen272
+\pgf@picminy=\dimen273
+\pgf@picmaxy=\dimen274
+\pgf@pathminx=\dimen275
+\pgf@pathmaxx=\dimen276
+\pgf@pathminy=\dimen277
+\pgf@pathmaxy=\dimen278
+\pgf@xx=\dimen279
+\pgf@xy=\dimen280
+\pgf@yx=\dimen281
+\pgf@yy=\dimen282
+\pgf@zx=\dimen283
+\pgf@zy=\dimen284
+) (c:/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathconstruct.code.tex
+File: pgfcorepathconstruct.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgf@path@lastx=\dimen285
+\pgf@path@lasty=\dimen286
+) (c:/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathusage.code.tex
+File: pgfcorepathusage.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgf@shorten@end@additional=\dimen287
+\pgf@shorten@start@additional=\dimen288
+) (c:/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorescopes.code.tex
+File: pgfcorescopes.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgfpic=\box58
+\pgf@hbox=\box59
+\pgf@layerbox@main=\box60
+\pgf@picture@serial@count=\count343
+) (c:/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoregraphicstate.code.tex
+File: pgfcoregraphicstate.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgflinewidth=\dimen289
+) (c:/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransformations.code.tex
+File: pgfcoretransformations.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgf@pt@x=\dimen290
+\pgf@pt@y=\dimen291
+\pgf@pt@temp=\dimen292
+) (c:/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorequick.code.tex
+File: pgfcorequick.code.tex 2026-08-01 v3.1.12 (3.1.12)
+) (c:/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreobjects.code.tex
+File: pgfcoreobjects.code.tex 2026-08-01 v3.1.12 (3.1.12)
+) (c:/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathprocessing.code.tex
+File: pgfcorepathprocessing.code.tex 2026-08-01 v3.1.12 (3.1.12)
+) (c:/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorearrows.code.tex
+File: pgfcorearrows.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgfarrowsep=\dimen293
+) (c:/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreshade.code.tex
+File: pgfcoreshade.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgf@max=\dimen294
+\pgf@sys@shading@range@num=\count344
+\pgf@shadingcount=\count345
+) (c:/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreimage.code.tex
+File: pgfcoreimage.code.tex 2026-08-01 v3.1.12 (3.1.12)
+) (c:/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreexternal.code.tex
+File: pgfcoreexternal.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgfexternal@startupbox=\box61
+) (c:/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorelayers.code.tex
+File: pgfcorelayers.code.tex 2026-08-01 v3.1.12 (3.1.12)
+) (c:/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransparency.code.tex
+File: pgfcoretransparency.code.tex 2026-08-01 v3.1.12 (3.1.12)
+) (c:/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepatterns.code.tex
+File: pgfcorepatterns.code.tex 2026-08-01 v3.1.12 (3.1.12)
+) (c:/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorerdf.code.tex
+File: pgfcorerdf.code.tex 2026-08-01 v3.1.12 (3.1.12)
+))) (c:/texlive/2026/texmf-dist/tex/generic/pgf/modules/pgfmoduleshapes.code.tex
+File: pgfmoduleshapes.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgfnodeparttextbox=\box62
+) (c:/texlive/2026/texmf-dist/tex/generic/pgf/modules/pgfmoduleplot.code.tex
+File: pgfmoduleplot.code.tex 2026-08-01 v3.1.12 (3.1.12)
+) (c:/texlive/2026/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-0-65.sty
+Package: pgfcomp-version-0-65 2026-08-01 v3.1.12 (3.1.12)
+\pgf@nodesepstart=\dimen295
+\pgf@nodesepend=\dimen296
+) (c:/texlive/2026/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-1-18.sty
+Package: pgfcomp-version-1-18 2026-08-01 v3.1.12 (3.1.12)
+)) (c:/texlive/2026/texmf-dist/tex/latex/pgf/utilities/pgffor.sty (c:/texlive/2026/texmf-dist/tex/latex/pgf/utilities/pgfkeys.sty (c:/texlive/2026/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex)) (c:/texlive/2026/texmf-dist/tex/latex/pgf/math/pgfmath.sty (c:/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex)) (c:/texlive/2026/texmf-dist/tex/generic/pgf/utilities/pgffor.code.tex
+Package: pgffor 2026-08-01 v3.1.12 (3.1.12)
+\pgffor@iter=\dimen297
+\pgffor@skip=\dimen298
+\pgffor@stack=\toks43
+\pgffor@toks=\toks44
+)) (c:/texlive/2026/texmf-dist/tex/generic/pgf/frontendlayer/tikz/tikz.code.tex
+Package: tikz 2026-08-01 v3.1.12 (3.1.12)
+ (c:/texlive/2026/texmf-dist/tex/generic/pgf/libraries/pgflibraryplothandlers.code.tex
+File: pgflibraryplothandlers.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgf@plot@mark@count=\count346
+\pgfplotmarksize=\dimen299
+)
+\tikz@lastx=\dimen300
+\tikz@lasty=\dimen301
+\tikz@lastxsaved=\dimen302
+\tikz@lastysaved=\dimen303
+\tikz@lastmovetox=\dimen304
+\tikz@lastmovetoy=\dimen305
+\tikzleveldistance=\dimen306
+\tikzsiblingdistance=\dimen307
+\tikz@figbox=\box63
+\tikz@figbox@bg=\box64
+\tikz@tempbox=\box65
+\tikz@tempbox@bg=\box66
+\tikztreelevel=\count347
+\tikznumberofchildren=\count348
+\tikznumberofcurrentchild=\count349
+\tikz@fig@count=\count350
+ (c:/texlive/2026/texmf-dist/tex/generic/pgf/modules/pgfmodulematrix.code.tex
+File: pgfmodulematrix.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgfmatrixcurrentrow=\count351
+\pgfmatrixcurrentcolumn=\count352
+\pgf@matrix@numberofcolumns=\count353
+)
+\tikz@expandcount=\count354
+ (c:/texlive/2026/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarytopaths.code.tex
+File: tikzlibrarytopaths.code.tex 2026-08-01 v3.1.12 (3.1.12)
+))) (c:/texlive/2026/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.geometric.code.tex
+File: tikzlibraryshapes.geometric.code.tex 2026-08-01 v3.1.12 (3.1.12)
+ (c:/texlive/2026/texmf-dist/tex/generic/pgf/libraries/shapes/pgflibraryshapes.geometric.code.tex
+File: pgflibraryshapes.geometric.code.tex 2026-08-01 v3.1.12 (3.1.12)
+)) (c:/texlive/2026/texmf-dist/tex/generic/pgf/libraries/pgflibraryarrows.meta.code.tex
+File: pgflibraryarrows.meta.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgfarrowinset=\dimen308
+\pgfarrowlength=\dimen309
+\pgfarrowwidth=\dimen310
+\pgfarrowlinewidth=\dimen311
+) (c:/texlive/2026/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarypositioning.code.tex
+File: tikzlibrarypositioning.code.tex 2026-08-01 v3.1.12 (3.1.12)
+) (c:/texlive/2026/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarycalc.code.tex
+File: tikzlibrarycalc.code.tex 2026-08-01 v3.1.12 (3.1.12)
+) (c:/texlive/2026/texmf-dist/tex/latex/listings/listings.sty
+\lst@mode=\count355
+\lst@gtempboxa=\box67
+\lst@token=\toks45
+\lst@length=\count356
+\lst@currlwidth=\dimen312
+\lst@column=\count357
+\lst@pos=\count358
+\lst@lostspace=\dimen313
+\lst@width=\dimen314
+\lst@newlines=\count359
+\lst@lineno=\count360
+\lst@maxwidth=\dimen315
+ (c:/texlive/2026/texmf-dist/tex/latex/listings/lstpatch.sty
+File: lstpatch.sty 2025/11/14 1.11b (Carsten Heinz)
+) (c:/texlive/2026/texmf-dist/tex/latex/listings/lstmisc.sty
+File: lstmisc.sty 2025/11/14 1.11b (Carsten Heinz)
+\c@lstnumber=\count361
+\lst@skipnumbers=\count362
+\lst@framebox=\box68
+) (c:/texlive/2026/texmf-dist/tex/latex/listings/listings.cfg
+File: listings.cfg 2025/11/14 1.11b listings configuration
+))
+Package: listings 2025/11/14 1.11b (Carsten Heinz)
+LaTeX Font Info:    Trying to load font information for OT1+ntxtlf on input line 39.
  (c:/texlive/2026/texmf-dist/tex/latex/newtx/ot1ntxtlf.fd
 File: ot1ntxtlf.fd 2021/05/24 v1.0 font definition file for OT1/ntx/tlf
 )
 LaTeX Font Info:    Font shape `OT1/ntxtlf/m/n' will be
-(Font)              scaled to size 12.0pt on input line 24.
+(Font)              scaled to size 12.0pt on input line 39.
  (.texbuild/main.aux
 LaTeX Info: Redefining \. on input line 11.
 LaTeX Info: Redefining \% on input line 11.
@@ -588,69 +802,69 @@ Package babel Info: 'spanish' activates 'spanish' shorthands.
 )
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/ntxmi/m/it on input line 24.
-LaTeX Font Info:    Trying to load font information for OML+ntxmi on input line 24.
+LaTeX Font Info:    Checking defaults for OML/ntxmi/m/it on input line 39.
+LaTeX Font Info:    Trying to load font information for OML+ntxmi on input line 39.
  (c:/texlive/2026/texmf-dist/tex/latex/newtx/omlntxmi.fd
 File: omlntxmi.fd 2015/08/25 Fontinst v1.933 font definitions for OML/ntxmi.
 )
-LaTeX Font Info:    ... okay on input line 24.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 24.
-LaTeX Font Info:    ... okay on input line 24.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 24.
-LaTeX Font Info:    ... okay on input line 24.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 24.
-LaTeX Font Info:    ... okay on input line 24.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 24.
-LaTeX Font Info:    ... okay on input line 24.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 24.
-LaTeX Font Info:    ... okay on input line 24.
-LaTeX Font Info:    Checking defaults for U/ntxexa/m/n on input line 24.
-LaTeX Font Info:    Trying to load font information for U+ntxexa on input line 24.
+LaTeX Font Info:    ... okay on input line 39.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 39.
+LaTeX Font Info:    ... okay on input line 39.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 39.
+LaTeX Font Info:    ... okay on input line 39.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 39.
+LaTeX Font Info:    ... okay on input line 39.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 39.
+LaTeX Font Info:    ... okay on input line 39.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 39.
+LaTeX Font Info:    ... okay on input line 39.
+LaTeX Font Info:    Checking defaults for U/ntxexa/m/n on input line 39.
+LaTeX Font Info:    Trying to load font information for U+ntxexa on input line 39.
  (c:/texlive/2026/texmf-dist/tex/latex/newtx/untxexa.fd
 File: untxexa.fd 2012/04/16 Fontinst v1.933 font definitions for U/ntxexa.
 )
-LaTeX Font Info:    ... okay on input line 24.
-LaTeX Font Info:    Checking defaults for LMS/ntxsy/m/n on input line 24.
-LaTeX Font Info:    Trying to load font information for LMS+ntxsy on input line 24.
+LaTeX Font Info:    ... okay on input line 39.
+LaTeX Font Info:    Checking defaults for LMS/ntxsy/m/n on input line 39.
+LaTeX Font Info:    Trying to load font information for LMS+ntxsy on input line 39.
  (c:/texlive/2026/texmf-dist/tex/latex/newtx/lmsntxsy.fd
 File: lmsntxsy.fd 2016/07/02 Fontinst v1.933 font definitions for LMS/ntxsy.
 )
-LaTeX Font Info:    ... okay on input line 24.
-LaTeX Font Info:    Checking defaults for LMX/ntxexx/m/n on input line 24.
-LaTeX Font Info:    Trying to load font information for LMX+ntxexx on input line 24.
+LaTeX Font Info:    ... okay on input line 39.
+LaTeX Font Info:    Checking defaults for LMX/ntxexx/m/n on input line 39.
+LaTeX Font Info:    Trying to load font information for LMX+ntxexx on input line 39.
  (c:/texlive/2026/texmf-dist/tex/latex/newtx/lmxntxexx.fd
 File: lmxntxexx.fd 2016/07/03 Fontinst v1.933 font definitions for LMX/ntxexx.
 )
-LaTeX Font Info:    ... okay on input line 24.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 24.
-LaTeX Font Info:    ... okay on input line 24.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 24.
-LaTeX Font Info:    ... okay on input line 24.
+LaTeX Font Info:    ... okay on input line 39.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 39.
+LaTeX Font Info:    ... okay on input line 39.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 39.
+LaTeX Font Info:    ... okay on input line 39.
  (c:/texlive/2026/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count334
-\scratchdimen=\dimen258
-\scratchbox=\box56
-\nofMPsegments=\count335
-\nofMParguments=\count336
-\everyMPshowfont=\toks33
-\MPscratchCnt=\count337
-\MPscratchDim=\dimen259
-\MPnumerator=\count338
-\makeMPintoPDFobject=\count339
-\everyMPtoPDFconversion=\toks34
+\scratchcounter=\count363
+\scratchdimen=\dimen316
+\scratchbox=\box69
+\nofMPsegments=\count364
+\nofMParguments=\count365
+\everyMPshowfont=\toks46
+\MPscratchCnt=\count366
+\MPscratchDim=\dimen317
+\MPnumerator=\count367
+\makeMPintoPDFobject=\count368
+\everyMPtoPDFconversion=\toks47
 ) (c:/texlive/2026/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
 Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 485.
  (c:/texlive/2026/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Live
 ))
-\c@mv@tabular=\count340
-\c@mv@boldtabular=\count341
-LaTeX Info: Command `\dddot' is already robust on input line 24.
-LaTeX Info: Command `\ddddot' is already robust on input line 24.
-LaTeX Info: Redefining \. on input line 24.
-LaTeX Info: Redefining \% on input line 24.
+\c@mv@tabular=\count369
+\c@mv@boldtabular=\count370
+LaTeX Info: Command `\dddot' is already robust on input line 39.
+LaTeX Info: Command `\ddddot' is already robust on input line 39.
+LaTeX Info: Redefining \. on input line 39.
+LaTeX Info: Redefining \% on input line 39.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -688,92 +902,94 @@ LaTeX Info: Redefining \% on input line 24.
 
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: hyperref package is loaded.
+Package caption Info: listings package is loaded.
 Package caption Info: End \AtBeginDocument code.
-Package hyperref Info: Link coloring OFF on input line 24.
+Package hyperref Info: Link coloring OFF on input line 39.
 (.texbuild/main.out) (.texbuild/main.out)
-\@outlinefile=\write3
-\openout3 = `main.out'.
+\@outlinefile=\write4
+\openout4 = `main.out'.
 
+\c@lstlisting=\count371
 Package babel Info: Main language set to 'spanish'.
-<Logos/LOGO-UTI-1.png, id=215, 3011.25pt x 3011.25pt>
+<Logos/LOGO-UTI-1.png, id=214, 3011.25pt x 3011.25pt>
 File: Logos/LOGO-UTI-1.png Graphic file (type png)
 <use Logos/LOGO-UTI-1.png>
-Package pdftex.def Info: Logos/LOGO-UTI-1.png  used on input line 95.
+Package pdftex.def Info: Logos/LOGO-UTI-1.png  used on input line 110.
 (pdftex.def)             Requested size: 85.32527pt x 85.32527pt.
 LaTeX Font Info:    Font shape `OT1/ntxtlf/m/n' will be
-(Font)              scaled to size 16.0pt on input line 95.
+(Font)              scaled to size 16.0pt on input line 110.
 LaTeX Font Info:    Font shape `OT1/ntxtlf/b/n' will be
-(Font)              scaled to size 16.0pt on input line 95.
+(Font)              scaled to size 16.0pt on input line 110.
 LaTeX Font Info:    Font shape `OT1/ntxtlf/m/n' will be
-(Font)              scaled to size 14.0pt on input line 95.
+(Font)              scaled to size 14.0pt on input line 110.
 LaTeX Font Info:    Font shape `OT1/ntxtlf/b/n' will be
-(Font)              scaled to size 14.0pt on input line 95.
+(Font)              scaled to size 14.0pt on input line 110.
 LaTeX Font Info:    Font shape `OT1/ntxtlf/b/n' will be
-(Font)              scaled to size 12.0pt on input line 95.
-LaTeX Font Info:    Trying to load font information for OT1+minntx on input line 95.
+(Font)              scaled to size 12.0pt on input line 110.
+LaTeX Font Info:    Trying to load font information for OT1+minntx on input line 110.
  (c:/texlive/2026/texmf-dist/tex/latex/newtx/ot1minntx.fd
 File: ot1minntx.fd 2023/09/09 v1.1 font definition file for OT1/minntx
 )
 LaTeX Font Info:    Font shape `OT1/minntx/m/n' will be
-(Font)              scaled to size 12.0pt on input line 95.
+(Font)              scaled to size 12.0pt on input line 110.
 LaTeX Font Info:    Font shape `OT1/minntx/m/n' will be
-(Font)              scaled to size 8.8pt on input line 95.
+(Font)              scaled to size 8.8pt on input line 110.
 LaTeX Font Info:    Font shape `OT1/minntx/m/n' will be
-(Font)              scaled to size 6.6pt on input line 95.
+(Font)              scaled to size 6.6pt on input line 110.
 LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
-(Font)              scaled to size 12.0pt on input line 95.
+(Font)              scaled to size 12.0pt on input line 110.
 LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
-(Font)              scaled to size 8.8pt on input line 95.
+(Font)              scaled to size 8.8pt on input line 110.
 LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
-(Font)              scaled to size 6.6pt on input line 95.
+(Font)              scaled to size 6.6pt on input line 110.
 LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
-(Font)              scaled to size 12.0pt on input line 95.
+(Font)              scaled to size 12.0pt on input line 110.
 LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
-(Font)              scaled to size 8.8pt on input line 95.
+(Font)              scaled to size 8.8pt on input line 110.
 LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
-(Font)              scaled to size 6.6pt on input line 95.
+(Font)              scaled to size 6.6pt on input line 110.
 LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
-(Font)              scaled to size 12.0pt on input line 95.
+(Font)              scaled to size 12.0pt on input line 110.
 LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
-(Font)              scaled to size 8.8pt on input line 95.
+(Font)              scaled to size 8.8pt on input line 110.
 LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
-(Font)              scaled to size 6.6pt on input line 95.
-LaTeX Font Info:    Trying to load font information for U+ntxmia on input line 95.
+(Font)              scaled to size 6.6pt on input line 110.
+LaTeX Font Info:    Trying to load font information for U+ntxmia on input line 110.
  (c:/texlive/2026/texmf-dist/tex/latex/newtx/untxmia.fd
 File: untxmia.fd 2024/04/09 Fontinst v1.933 font definitions for U/ntxmia.
 )
 LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
-(Font)              scaled to size 12.0pt on input line 95.
+(Font)              scaled to size 12.0pt on input line 110.
 LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
-(Font)              scaled to size 8.8pt on input line 95.
+(Font)              scaled to size 8.8pt on input line 110.
 LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
-(Font)              scaled to size 6.6pt on input line 95.
-LaTeX Font Info:    Trying to load font information for U+ntxsym on input line 95.
+(Font)              scaled to size 6.6pt on input line 110.
+LaTeX Font Info:    Trying to load font information for U+ntxsym on input line 110.
  (c:/texlive/2026/texmf-dist/tex/latex/newtx/untxsym.fd
 File: untxsym.fd 2023/08/16 Fontinst v1.933 font definitions for U/ntxsym.
 )
 LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
-(Font)              scaled to size 12.0pt on input line 95.
+(Font)              scaled to size 12.0pt on input line 110.
 LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
-(Font)              scaled to size 8.8pt on input line 95.
+(Font)              scaled to size 8.8pt on input line 110.
 LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
-(Font)              scaled to size 6.6pt on input line 95.
-LaTeX Font Info:    Trying to load font information for U+ntxsyc on input line 95.
+(Font)              scaled to size 6.6pt on input line 110.
+LaTeX Font Info:    Trying to load font information for U+ntxsyc on input line 110.
  (c:/texlive/2026/texmf-dist/tex/latex/newtx/untxsyc.fd
 File: untxsyc.fd 2012/04/12 Fontinst v1.933 font definitions for U/ntxsyc.
 )
 LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
-(Font)              scaled to size 12.0pt on input line 95.
+(Font)              scaled to size 12.0pt on input line 110.
 LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
-(Font)              scaled to size 8.8pt on input line 95.
+(Font)              scaled to size 8.8pt on input line 110.
 LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
-(Font)              scaled to size 6.6pt on input line 95.
+(Font)              scaled to size 6.6pt on input line 110.
 LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
-(Font)              scaled to size 12.0pt on input line 95.
+(Font)              scaled to size 12.0pt on input line 110.
 LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
-(Font)              scaled to size 8.8pt on input line 95.
+(Font)              scaled to size 8.8pt on input line 110.
 LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
-(Font)              scaled to size 6.6pt on input line 95.
+(Font)              scaled to size 6.6pt on input line 110.
  [1
 
 {c:/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{c:/texlive/2026/texmf-dist/fonts/enc/dvips/newtx/ntx-ot1-tlf.enc} <./Logos/LOGO-UTI-1.png>] (./Preliminares/01_RepositorioDigital.tex) (./Preliminares/02_AprobaciónTutor.tex
@@ -803,52 +1019,73 @@ LaTeX Info: Redefining \% on input line 1.
  [7
 
 ])
-\tf@toc=\write4
-\openout4 = `main.toc'.
+\tf@toc=\write5
+\openout5 = `main.toc'.
 
- [8] (.texbuild/main.lot
+ [8] [9] (.texbuild/main.lot
 LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
 )
-\tf@lot=\write5
-\openout5 = `main.lot'.
+\tf@lot=\write6
+\openout6 = `main.lot'.
 
- [9
+ [10
 
 ] (.texbuild/main.lof
 LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
 )
-\tf@lof=\write6
-\openout6 = `main.lof'.
-
- [10
-
-] (.texbuild/main.loi)
-\tf@loi=\write7
-\openout7 = `main.loi'.
+\tf@lof=\write7
+\openout7 = `main.lof'.
 
  [11
 
-] (.texbuild/main.loe)
-\tf@loe=\write8
-\openout8 = `main.loe'.
+] (.texbuild/main.loi
+LaTeX Font Info:    Trying to load font information for OT1+ntxtt on input line 4.
+ (c:/texlive/2026/texmf-dist/tex/latex/newtx/ot1ntxtt.fd
+File: ot1ntxtt.fd 2012/04/20 v3.1
+)
+LaTeX Font Info:    Font shape `OT1/ntxtt/m/n' will be
+(Font)              scaled to size 12.0pt on input line 4.
+LaTeX Font Info:    Font shape `OT1/ntxtlf/m/it' will be
+(Font)              scaled to size 12.0pt on input line 6.
+)
+\tf@loi=\write8
+\openout8 = `main.loi'.
 
  [12
 
-] (.texbuild/main.loa)
-\tf@loa=\write9
-\openout9 = `main.loa'.
+] (.texbuild/main.loe)
+\tf@loe=\write9
+\openout9 = `main.loe'.
 
  [13
 
+] (.texbuild/main.loa
+Overfull \hbox (2.4606pt too wide) in paragraph at lines 1--1
+ [][]  []\OT1/minntx/m/n/12 Ane-xo A: Evi-den-cias de la Au-di-tor[]^^Pa T[]ecni-ca de L[]^^Pnea Ba-se (Goo-gle Lighthou- 
+ []
+
+)
+\tf@loa=\write10
+\openout10 = `main.loa'.
+
+ [14
+
 ]) (./Preliminares/08_Resumen.tex
-LaTeX Font Info:    Font shape `OT1/ntxtlf/m/it' will be
-(Font)              scaled to size 12.0pt on input line 6.
-) (./Preliminares/09_Abstract.tex [14
+Overfull \hbox (41.14436pt too wide) in paragraph at lines 6--6
+\OT1/ntxtt/m/n/12 facultad . indoamericatech . com/$[] \OT1/minntx/m/n/12 y su en-torno de de-sa-rro-llo []$\OT1/ntxtt/m/n/12 https : / / dev-[]facultad .
+ []
+
+) (./Preliminares/09_Abstract.tex [15
 
 
-]) [15
+]
+Overfull \hbox (44.6046pt too wide) in paragraph at lines 6--6
+\OT1/minntx/m/n/12 gi-nee-ring web por-tal at Uni-ver-si-dad In-doam[]eri-ca ([]$\OT1/ntxtt/m/n/12 https : / / facultad . indoamericatech .
+ []
+
+) [16
 
 ] (./Capítulos/01_Introducción.tex
 Cap\'{\i }tulo I.
@@ -856,245 +1093,704 @@ LaTeX Font Info:    Font shape `OT1/ntxtlf/b/n' will be
 (Font)              scaled to size 17.28pt on input line 1.
 LaTeX Font Info:    Font shape `OT1/ntxtlf/b/n' will be
 (Font)              scaled to size 14.4pt on input line 4.
-[16
+[17
 
 
-] [17] [18]
+] [18] [19]
 LaTeX Font Info:    Font shape `OT1/ntxtlf/m/n' will be
-(Font)              scaled to size 10.95pt on input line 38.
-LaTeX Font Info:    Font shape `OT1/minntx/m/n' will be
-(Font)              scaled to size 10.95pt on input line 43.
-LaTeX Font Info:    Font shape `OT1/minntx/m/n' will be
-(Font)              scaled to size 8.0pt on input line 43.
-LaTeX Font Info:    Font shape `OT1/minntx/m/n' will be
-(Font)              scaled to size 6.1pt on input line 43.
-LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
-(Font)              scaled to size 10.95pt on input line 43.
-LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
-(Font)              scaled to size 8.0pt on input line 43.
-LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
-(Font)              scaled to size 6.1pt on input line 43.
-LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
-(Font)              scaled to size 10.95pt on input line 43.
-LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
-(Font)              scaled to size 8.0pt on input line 43.
-LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
-(Font)              scaled to size 6.1pt on input line 43.
-LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
-(Font)              scaled to size 10.95pt on input line 43.
-LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
-(Font)              scaled to size 8.0pt on input line 43.
-LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
-(Font)              scaled to size 6.1pt on input line 43.
-LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
-(Font)              scaled to size 10.95pt on input line 43.
-LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
-(Font)              scaled to size 8.0pt on input line 43.
-LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
-(Font)              scaled to size 6.1pt on input line 43.
-LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
-(Font)              scaled to size 10.95pt on input line 43.
-LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
-(Font)              scaled to size 8.0pt on input line 43.
-LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
-(Font)              scaled to size 6.1pt on input line 43.
-LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
-(Font)              scaled to size 10.95pt on input line 43.
-LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
-(Font)              scaled to size 8.0pt on input line 43.
-LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
-(Font)              scaled to size 6.1pt on input line 43.
-LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
-(Font)              scaled to size 10.95pt on input line 43.
-LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
-(Font)              scaled to size 8.0pt on input line 43.
-LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
-(Font)              scaled to size 6.1pt on input line 43.
-LaTeX Font Info:    Font shape `OT1/ntxtlf/b/n' will be
 (Font)              scaled to size 10.95pt on input line 45.
+LaTeX Font Info:    Font shape `OT1/minntx/m/n' will be
+(Font)              scaled to size 10.95pt on input line 50.
+LaTeX Font Info:    Font shape `OT1/minntx/m/n' will be
+(Font)              scaled to size 8.0pt on input line 50.
+LaTeX Font Info:    Font shape `OT1/minntx/m/n' will be
+(Font)              scaled to size 6.1pt on input line 50.
+LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
+(Font)              scaled to size 10.95pt on input line 50.
+LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
+(Font)              scaled to size 8.0pt on input line 50.
+LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
+(Font)              scaled to size 6.1pt on input line 50.
+LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
+(Font)              scaled to size 10.95pt on input line 50.
+LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
+(Font)              scaled to size 8.0pt on input line 50.
+LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
+(Font)              scaled to size 6.1pt on input line 50.
+LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
+(Font)              scaled to size 10.95pt on input line 50.
+LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
+(Font)              scaled to size 8.0pt on input line 50.
+LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
+(Font)              scaled to size 6.1pt on input line 50.
+LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
+(Font)              scaled to size 10.95pt on input line 50.
+LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
+(Font)              scaled to size 8.0pt on input line 50.
+LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
+(Font)              scaled to size 6.1pt on input line 50.
+LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
+(Font)              scaled to size 10.95pt on input line 50.
+LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
+(Font)              scaled to size 8.0pt on input line 50.
+LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
+(Font)              scaled to size 6.1pt on input line 50.
+LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
+(Font)              scaled to size 10.95pt on input line 50.
+LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
+(Font)              scaled to size 8.0pt on input line 50.
+LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
+(Font)              scaled to size 6.1pt on input line 50.
+LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
+(Font)              scaled to size 10.95pt on input line 50.
+LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
+(Font)              scaled to size 8.0pt on input line 50.
+LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
+(Font)              scaled to size 6.1pt on input line 50.
+LaTeX Font Info:    Font shape `OT1/ntxtlf/b/n' will be
+(Font)              scaled to size 10.95pt on input line 52.
 
-Underfull \hbox (badness 1668) in paragraph at lines 45--45
-[]\OT1/ntxtlf/b/n/10.95 Enfoque y apor-te
+Underfull \hbox (badness 10000) in paragraph at lines 52--52
+[]\OT1/ntxtlf/b/n/10.95 Limitaciones Ob-
  []
 
 
-Underfull \hbox (badness 1783) in paragraph at lines 47--47
-\OT1/minntx/m/n/10.95 uni-ver-si-ta-rios ecua-
+Underfull \hbox (badness 2980) in paragraph at lines 54--54
+[]\OT1/minntx/m/n/10.95 Acosta y Luj[]an-
  []
 
 
-Underfull \hbox (badness 1728) in paragraph at lines 47--47
-[]\OT1/minntx/m/n/10.95 Los re-sul-ta-dos co-
+Underfull \hbox (badness 1057) in paragraph at lines 54--54
+\OT1/minntx/m/n/10.95 en uni-ver-si-da-des de
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 49--49
+Underfull \hbox (badness 4569) in paragraph at lines 54--55
+\OT1/minntx/m/n/10.95 llas re-cu-rren-tes en
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 56--56
 []\OT1/minntx/m/n/10.95 Campoverde-
  []
 
 
-Underfull \hbox (badness 2941) in paragraph at lines 49--49
-\OT1/minntx/m/n/10.95 dios se-lec-cio-na-dos;
+Underfull \hbox (badness 2027) in paragraph at lines 56--56
+[]\OT1/minntx/m/n/10.95 Revisi[]on sis-tem[]ati-ca
  []
 
 
-Underfull \hbox (badness 1895) in paragraph at lines 49--50
-\OT1/minntx/m/n/10.95 bi-na-ci[]on de he-rra-
+Underfull \hbox (badness 4726) in paragraph at lines 56--56
+[]\OT1/minntx/m/n/10.95 Estudio se-cun-da-rio
  []
 
 
-Underfull \hbox (badness 4739) in paragraph at lines 51--51
-[]\OT1/minntx/m/n/10.95 Evaluaci[]on de 61
+Underfull \hbox (badness 10000) in paragraph at lines 56--57
+[]\OT1/minntx/m/n/10.95 Sustenta com-bi-nar
  []
 
 
-Underfull \hbox (badness 6876) in paragraph at lines 51--51
-\OT1/minntx/m/n/10.95 p[]agi-nas uni-ver-si-ta-
+Underfull \hbox (badness 10000) in paragraph at lines 58--58
+[]\OT1/minntx/m/n/10.95 Chiriboga-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 53--53
-[]\OT1/minntx/m/n/10.95 Se de-sa-rroll[]o
+Underfull \hbox (badness 10000) in paragraph at lines 58--58
+\OT1/minntx/m/n/10.95 Casanova et
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 53--53
-\OT1/minntx/m/n/10.95 en un con-tex-to
+Underfull \hbox (badness 10000) in paragraph at lines 58--58
+\OT1/minntx/m/n/10.95 en uni-ver-si-da-des
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 53--54
-[]\OT1/minntx/m/n/10.95 Justifica com-bi-nar
+Underfull \hbox (badness 10000) in paragraph at lines 60--60
+[]\OT1/minntx/m/n/10.95 Estudios des-crip-ti-
  []
 
 
-Underfull \hbox (badness 1337) in paragraph at lines 55--55
-[]\OT1/minntx/m/n/10.95 Vollenwyder et
+Underfull \hbox (badness 4981) in paragraph at lines 60--60
+\OT1/minntx/m/n/10.95 vos sin asis-ten-cia
+ []
+
+LaTeX Font Info:    Font shape `OT1/ntxtlf/m/n' will be
+(Font)              scaled to size 10.0pt on input line 72.
+LaTeX Font Info:    Font shape `OT1/ntxtlf/b/n' will be
+(Font)              scaled to size 10.0pt on input line 73.
+[20] [21] [22]
+LaTeX Font Info:    Font shape `OT1/ntxtlf/m/it' will be
+(Font)              scaled to size 10.95pt on input line 107.
+LaTeX Font Info:    Font shape `OT1/ntxtt/m/n' will be
+(Font)              scaled to size 10.0pt on input line 125.
+LaTeX Font Info:    Font shape `OT1/minntx/m/n' will be
+(Font)              scaled to size 10.0pt on input line 125.
+LaTeX Font Info:    Font shape `OT1/minntx/m/n' will be
+(Font)              scaled to size 7.3pt on input line 125.
+LaTeX Font Info:    Font shape `OT1/minntx/m/n' will be
+(Font)              scaled to size 5.5pt on input line 125.
+LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
+(Font)              scaled to size 10.0pt on input line 125.
+LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
+(Font)              scaled to size 7.3pt on input line 125.
+LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
+(Font)              scaled to size 5.5pt on input line 125.
+LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
+(Font)              scaled to size 10.0pt on input line 125.
+LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
+(Font)              scaled to size 7.3pt on input line 125.
+LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
+(Font)              scaled to size 5.5pt on input line 125.
+LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
+(Font)              scaled to size 10.0pt on input line 125.
+LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
+(Font)              scaled to size 7.3pt on input line 125.
+LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
+(Font)              scaled to size 5.5pt on input line 125.
+LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
+(Font)              scaled to size 10.0pt on input line 125.
+LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
+(Font)              scaled to size 7.3pt on input line 125.
+LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
+(Font)              scaled to size 5.5pt on input line 125.
+LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
+(Font)              scaled to size 10.0pt on input line 125.
+LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
+(Font)              scaled to size 7.3pt on input line 125.
+LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
+(Font)              scaled to size 5.5pt on input line 125.
+LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
+(Font)              scaled to size 10.0pt on input line 125.
+LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
+(Font)              scaled to size 7.3pt on input line 125.
+LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
+(Font)              scaled to size 5.5pt on input line 125.
+LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
+(Font)              scaled to size 10.0pt on input line 125.
+LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
+(Font)              scaled to size 7.3pt on input line 125.
+LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
+(Font)              scaled to size 5.5pt on input line 125.
+LaTeX Font Info:    Trying to load font information for OT1+txtt on input line 131.
+ (c:/texlive/2026/texmf-dist/tex/latex/txfonts/ot1txtt.fd
+File: ot1txtt.fd 2000/12/15 v3.1
+)
+LaTeX Font Info:    Font shape `OT1/ntxtt/m/it' in size <12> not available
+(Font)              Font shape `OT1/txtt/m/sl' tried instead on input line 131.
+ [23]
+LaTeX Font Info:    Trying to load font information for TS1+ntxtlf on input line 141.
+ (c:/texlive/2026/texmf-dist/tex/latex/newtx/ts1ntxtlf.fd
+File: ts1ntxtlf.fd 2015/01/18 v1.0 fd file for TS1/ntxtlf
+)
+LaTeX Font Info:    Font shape `TS1/ntxtlf/m/n' will be
+(Font)              scaled to size 12.0pt on input line 141.
+ [24{c:/texlive/2026/texmf-dist/fonts/enc/dvips/tex-gyre/q-ts1.enc}]
+Overfull \hbox (9.95929pt too wide) in paragraph at lines 152--153
+\OT1/ntxtt/m/n/12 github . com / indoamerica-[]tech / portal-[]facultad-[]ingenierias$[]\OT1/minntx/m/n/12 ) y con
+ []
+
+[25]
+LaTeX Font Info:    Font shape `OT1/ntxtt/b/n' will be
+(Font)              scaled to size 12.0pt on input line 173.
+
+Overfull \hbox (65.23123pt too wide) in paragraph at lines 174--175
+[]\OT1/ntxtlf/b/n/12 Carrera de In-ge-nier[]^^Pa en Tec-no-log[]^^Pas de la In-for-ma-ci[]on (\OT1/ntxtt/b/n/12 /carreras/ingenieria-ti\OT1/ntxtlf/b/n/12 ):
  []
 
 
-Underfull \hbox (badness 1931) in paragraph at lines 55--55
-[]\OT1/minntx/m/n/10.95 Estudio ex-pe-ri-men-
+Overfull \hbox (3.15543pt too wide) in paragraph at lines 175--176
+[]\OT1/ntxtlf/b/n/12 Carrera de In-ge-nier[]^^Pa In-dus-trial (\OT1/ntxtt/b/n/12 /carreras/ingenieria-industrial\OT1/ntxtlf/b/n/12 ):
+ []
+
+[26]
+Overfull \hbox (31.61816pt too wide) in paragraph at lines 183--184
+[]\OT1/ntxtlf/b/n/12 Asistente de Na-ve-ga-ci[]on Ac-ce-si-ble por IA Mul-ti-mo-dal (\OT1/ntxtt/b/n/12 AssistantWidget.tsx\OT1/ntxtlf/b/n/12 ):
  []
 
 
-Underfull \hbox (badness 2393) in paragraph at lines 55--55
-\OT1/minntx/m/n/10.95 tal de la re-la-ci[]on
+Overfull \hbox (10.49898pt too wide) in paragraph at lines 188--189
+[]\OT1/minntx/m/n/12 Repositorio ofi-cial del soft-wa-re: []$\OT1/ntxtt/m/n/12 https : / / github . com / indoamerica-[]tech /
  []
 
 
-Underfull \hbox (badness 3375) in paragraph at lines 55--55
-\OT1/minntx/m/n/10.95 en-tre ac-ce-si-bi-li-dad,
+Overfull \hbox (57.48729pt too wide) in paragraph at lines 189--190
+[]\OT1/minntx/m/n/12 Entorno de de-sa-rro-llo con-ti-nuo (CI/CD): []$\OT1/ntxtt/m/n/12 https : / / dev-[]facultad . indoamericatech .
  []
 
 
-Underfull \hbox (badness 1910) in paragraph at lines 55--55
-\OT1/minntx/m/n/10.95 usa-bi-li-dad y ex-pe-
+Overfull \hbox (70.19096pt too wide) in paragraph at lines 190--191
+[]\OT1/minntx/m/n/12 Entorno de pro-duc-ci[]on ins-ti-tu-cio-nal (re-fe-ren-cia): []$\OT1/ntxtt/m/n/12 https : / / facultad . indoamericatech .
  []
 
-
-Underfull \hbox (badness 1052) in paragraph at lines 55--56
-[]\OT1/minntx/m/n/10.95 Sustenta la eva-lua-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 57--57
-[]\OT1/minntx/m/n/10.95 ISO 9241-
- []
-
-
-Underfull \hbox (badness 4699) in paragraph at lines 57--57
-[]\OT1/minntx/m/n/10.95 No re-em-pla-za las
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 57--58
-\OT1/minntx/m/n/10.95 im-ple-men-ta-ci[]on y
- []
-
-[19] [20] [21] [22] [23] [24] [25] [26] [27] [28] [29] [30] [31]
-Underfull \hbox (badness 10000) in paragraph at lines 270--270
-[]\OT1/minntx/m/n/10.95 Por de-ter-mi-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 270--270
-\OT1/minntx/m/n/10.95 nar me-dian-te
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 270--270
-[]\OT1/minntx/m/n/10.95 Por de-ter-mi-nar
- []
-
-
-Underfull \hbox (badness 1831) in paragraph at lines 272--272
-[]\OT1/minntx/m/n/10.95 Tareas com-ple-ta-das
- []
-
-
-Underfull \hbox (badness 6412) in paragraph at lines 272--273
-[]\OT1/minntx/m/n/10.95 Establecer des-pu[]es
- []
-
-
-Underfull \hbox (badness 2384) in paragraph at lines 274--275
-\OT1/minntx/m/n/10.95 de me-di-ci[]on y la
- []
-
-
-Underfull \hbox (badness 2547) in paragraph at lines 276--276
-[]\OT1/minntx/m/n/10.95 Errores du-ran-te la
- []
-
-
-Underfull \hbox (badness 1107) in paragraph at lines 278--278
-[]\OT1/minntx/m/n/10.95 Satisfacci[]on de los
- []
-
-[32] [33]) (./Capítulos/02_Metodología.tex [34]
+[27] [28]) (./Capítulos/02_Metodología.tex [29]
 Cap\'{\i }tulo II.
-[35
+[30
 
 ]
-<Capítulos/img/img_ejemplo_1.png, id=492, 1405.25pt x 903.375pt>
-File: Capítulos/img/img_ejemplo_1.png Graphic file (type png)
-<use Capítulos/img/img_ejemplo_1.png>
-Package pdftex.def Info: Capítulos/img/img_ejemplo_1.png  used on input line 61.
-(pdftex.def)             Requested size: 318.67209pt x 204.86337pt.
-Package hyperref Info: bookmark level for unknown imagen defaults to 0 on input line 62.
- [36]) (./Capítulos/03_Implementación.tex [37 <./Capítulos/img/img_ejemplo_1.png (PNG copy)>]
+Overfull \hbox (5.90807pt too wide) in paragraph at lines 19--20
+\OT1/ntxtt/m/n/12 indoamericatech . com/$[]\OT1/minntx/m/n/12 ): Ini-cio (\OT1/ntxtt/m/n/12 /\OT1/minntx/m/n/12 ), Ca-rre-ra de TI (\OT1/ntxtt/m/n/12 /carreras/ingenieria-ti\OT1/minntx/m/n/12 ),
+ []
+
+
+Overfull \hbox (19.9698pt too wide) in paragraph at lines 19--20
+\OT1/minntx/m/n/12 de In-ge-nier[]^^Pa El[]ectri-ca (\OT1/ntxtt/m/n/12 /carreras/ingenieria-electrica\OT1/minntx/m/n/12 ), Tr[]ami-tes (\OT1/ntxtt/m/n/12 /tramites\OT1/minntx/m/n/12 )
+ []
+
+
+Overfull \hbox (84.06996pt too wide) in paragraph at lines 21--22
+\OT1/minntx/m/n/12 JSON fuen-te fue-ron ar-chi-va-dos en la car-pe-ta de evi-den-cias \OT1/ntxtt/m/n/12 EVIDENCIAS[]PORTAL[]ACTUALIZADO
+ []
+
+
+Overfull \hbox (21.36455pt too wide) in paragraph at lines 28--29
+[]\OT1/ntxtlf/b/n/12 Contraste crom[]ati-co in-su-fi-cien-te ($\OML/ntxmi/m/it/12 V[]$\OT1/ntxtlf/b/n/12 , 24 in-ci-den-cias --- re-gla \OT1/ntxtt/b/n/12 color-contrast\OT1/ntxtlf/b/n/12 ,
+ []
+
+[31]
+Overfull \hbox (44.0083pt too wide) in paragraph at lines 29--30
+[]\OT1/ntxtlf/b/n/12 Ruptura en la je-rar-qu[]^^Pa de en-ca-be-za-dos ($\OML/ntxmi/m/it/12 V[]$\OT1/ntxtlf/b/n/12 , 4 in-ci-den-cias --- re-gla \OT1/ntxtt/b/n/12 heading-order\OT1/ntxtlf/b/n/12 ,
+ []
+
+
+Overfull \hbox (14.62042pt too wide) in paragraph at lines 30--31
+[]\OT1/ntxtlf/b/n/12 Controles con []area t[]actil in-su-fi-cien-te ($\OML/ntxmi/m/it/12 V[]$\OT1/ntxtlf/b/n/12 , 3 in-ci-den-cias --- re-gla \OT1/ntxtt/b/n/12 target-size\OT1/ntxtlf/b/n/12 ,
+ []
+
+
+Overfull \hbox (25.1271pt too wide) in paragraph at lines 31--32
+\OT1/minntx/m/n/12 po en el pie de p[]agi-na com-par-ti-do (\OT1/ntxtt/m/n/12 a.footer[][]logo\OT1/minntx/m/n/12 ) po-see \OT1/ntxtt/m/n/12 aria-label=[]Inicio"
+ []
+
+LaTeX Font Info:    Font shape `OT1/ntxtt/m/n' will be
+(Font)              scaled to size 10.95pt on input line 58.
+
+Underfull \hbox (badness 3333) in paragraph at lines 58--59
+[]\OT1/minntx/m/n/10.95 Portal web de la Fa-cul-tad de In-ge-nier[]^^Pas de la
+ []
+
+
+Underfull \hbox (badness 5667) in paragraph at lines 58--59
+\OT1/minntx/m/n/10.95 Uni-ver-si-dad In-doam[]eri-ca ([]$\OT1/ntxtt/m/n/10.95 https : / / dev-[]facultad .
+ []
+
+
+Underfull \hbox (badness 2213) in paragraph at lines 58--59
+\OT1/ntxtt/m/n/10.95 indoamericatech . com/$[]\OT1/minntx/m/n/10.95 , r[]epli-ca dev de []$\OT1/ntxtt/m/n/10.95 https : / /
+ []
+
+[32] [33]
+LaTeX Font Info:    Font shape `OT1/ntxtlf/m/n' will be
+(Font)              scaled to size 8.0pt on input line 108.
+LaTeX Font Info:    Trying to load font information for OT1+qag on input line 108.
+ (c:/texlive/2026/texmf-dist/tex/latex/tex-gyre/ot1qag.fd
+File: ot1qag.fd 2009/09/25 v1.2 font definition file for OT1/qag
+)
+LaTeX Font Info:    Font shape `OT1/minntx/m/n' will be
+(Font)              scaled to size 6.0pt on input line 111.
+LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
+(Font)              scaled to size 6.0pt on input line 111.
+LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
+(Font)              scaled to size 6.0pt on input line 111.
+LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
+(Font)              scaled to size 6.0pt on input line 111.
+LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
+(Font)              scaled to size 6.0pt on input line 111.
+LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
+(Font)              scaled to size 6.0pt on input line 111.
+LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
+(Font)              scaled to size 6.0pt on input line 111.
+LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
+(Font)              scaled to size 6.0pt on input line 111.
+LaTeX Font Info:    Font shape `OT1/ntxtlf/m/n' will be
+(Font)              scaled to size 6.0pt on input line 117.
+ [34{c:/texlive/2026/texmf-dist/fonts/enc/dvips/tex-gyre/q-rm.enc}] [35]
+Underfull \hbox (badness 10000) in paragraph at lines 168--168
+[]\OT1/ntxtlf/b/n/10.95 L[]^^Pnea Ba-se
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 170--170
+[]\OT1/minntx/m/n/10.95 Puntaje Ac-ce-si-bi-li-dad
+ []
+
+
+Underfull \hbox (badness 3803) in paragraph at lines 170--171
+[]\OT1/minntx/m/n/10.95 Google Lighthou-se
+ []
+
+
+Underfull \hbox (badness 7451) in paragraph at lines 172--172
+[]\OT1/minntx/m/n/10.95 Incidencias de con-tras-te
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 174--174
+[]\OT1/minntx/m/n/10.95 Saltos en en-ca-be-za-dos
+ []
+
+
+Underfull \hbox (badness 1655) in paragraph at lines 176--176
+[][]\OT1/minntx/m/n/10.95 Areas t[]acti-les me-no-res a
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 178--178
+[]\OT1/minntx/m/n/10.95 Discrepancia nombre-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 182--182
+[]\OT1/minntx/m/n/10.95 Interacci[]on mul-ti-mo-dal
+ []
+
+
+Underfull \hbox (badness 2894) in paragraph at lines 182--183
+[]\OT1/minntx/m/n/10.95 Pruebas te-cla-do +
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 184--185
+[]\OT1/minntx/m/n/10.95 Regiones
+ []
+
+
+Overfull \hbox (11.86104pt too wide) in paragraph at lines 184--185
+\OT1/ntxtt/m/n/10.95 aria-live="polite"| 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 186--186
+[]\OT1/minntx/m/n/10.95 Reducci[]on
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 186--187
+[]\OT1/minntx/m/n/10.95 Cronometraje con
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 188--188
+[]\OT1/minntx/m/n/10.95 Reducci[]on
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 192--192
+[]\OT1/minntx/m/n/10.95 Satisfacci[]on per-ci-bi-da
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 192--193
+[]\OT1/minntx/m/n/10.95 Cuestionario SUS
+ []
+
+
+Underfull \hbox (badness 4621) in paragraph at lines 219--220
+[]\OT1/minntx/m/n/10.95 Normalizar ni-ve-les de t[]^^Ptu-los, con-tras-tes y
+ []
+
+
+Underfull \hbox (badness 3364) in paragraph at lines 219--220
+\OT1/minntx/m/n/10.95 acor-deo-nes con atri-bu-tos \OT1/ntxtt/m/n/10.95 aria-expanded \OT1/minntx/m/n/10.95 y
+ []
+
+
+Underfull \hbox (badness 3179) in paragraph at lines 221--222
+\OT1/minntx/m/n/10.95 Speech API), ca-paz de res-pon-der con-sul-tas
+ []
+
+
+Underfull \hbox (badness 1205) in paragraph at lines 223--223
+[]\OT1/minntx/m/n/10.95 Conformidad Vi-sual y
+ []
+
+[36] [37] [38]
+Overfull \hbox (70.5592pt too wide) in paragraph at lines 273--274
+[]\OT1/ntxtlf/b/n/12 Capa del Asis-ten-te de Na-ve-ga-ci[]on Ac-ce-si-ble por IA: \OT1/minntx/m/n/12 Com-po-nen-te \OT1/ntxtt/m/n/12 AssistantWidget.tsx
+ []
+
+[39]
+Overfull \hbox (6.09523pt too wide) in paragraph at lines 279--280
+\OT1/minntx/m/n/12 yec-ta en una re-gi[]on ocul-ta vi-sual-men-te (\OT1/ntxtt/m/n/12 .sr-only\OT1/minntx/m/n/12 ) con \OT1/ntxtt/m/n/12 aria-live="polite"
+ []
+
+LaTeX Font Info:    Font shape `OT1/ntxtt/m/n' will be
+(Font)              scaled to size 8.0pt on input line 313.
+LaTeX Font Info:    Font shape `OT1/ntxtt/b/n' will be
+(Font)              scaled to size 8.0pt on input line 328.
+LaTeX Font Info:    Font shape `OT1/minntx/m/n' will be
+(Font)              scaled to size 6.5pt on input line 336.
+LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
+(Font)              scaled to size 6.5pt on input line 336.
+LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
+(Font)              scaled to size 6.5pt on input line 336.
+LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
+(Font)              scaled to size 6.5pt on input line 336.
+LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
+(Font)              scaled to size 6.5pt on input line 336.
+LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
+(Font)              scaled to size 6.5pt on input line 336.
+LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
+(Font)              scaled to size 6.5pt on input line 336.
+LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
+(Font)              scaled to size 6.5pt on input line 336.
+LaTeX Font Info:    Font shape `OT1/ntxtt/b/n' will be
+(Font)              scaled to size 6.0pt on input line 349.
+[40] [41]
+LaTeX Font Info:    Font shape `OT1/ntxtlf/b/n' will be
+(Font)              scaled to size 8.0pt on input line 386.
+) (./Capítulos/03_Implementación.tex [42] [43]
 Cap\'{\i }tulo III.
-<Capítulos/fig/fig_ejemplo_2.png, id=508, 1405.25pt x 903.375pt>
-File: Capítulos/fig/fig_ejemplo_2.png Graphic file (type png)
-<use Capítulos/fig/fig_ejemplo_2.png>
-Package pdftex.def Info: Capítulos/fig/fig_ejemplo_2.png  used on input line 21.
-(pdftex.def)             Requested size: 318.67209pt x 204.86337pt.
-[38
+<Capítulos/img/01_portal_inicio_home.png, id=727, 1445.4pt x 903.375pt>
+File: Capítulos/img/01_portal_inicio_home.png Graphic file (type png)
+<use Capítulos/img/01_portal_inicio_home.png>
+Package pdftex.def Info: Capítulos/img/01_portal_inicio_home.png  used on input line 15.
+(pdftex.def)             Requested size: 350.5399pt x 219.08885pt.
+Package hyperref Info: bookmark level for unknown imagen defaults to 0 on input line 16.
+<Capítulos/img/09_portal_asistente_ia_respuesta_malla.png, id=729, 1445.4pt x 903.375pt>
+File: Capítulos/img/09_portal_asistente_ia_respuesta_malla.png Graphic file (type png)
+<use Capítulos/img/09_portal_asistente_ia_respuesta_malla.png>
+Package pdftex.def Info: Capítulos/img/09_portal_asistente_ia_respuesta_malla.png  used on input line 26.
+(pdftex.def)             Requested size: 350.5399pt x 219.08885pt.
+
+Overfull \hbox (212.37303pt too wide) in paragraph at lines 36--37
+[]\OT1/minntx/m/n/12 El Lis-ta-do []III.1[] pre-sen-ta el frag-men-to esen-cial im-ple-men-ta-do en \OT1/ntxtt/m/n/12 src/components/interactive/AssistantWidget.tsx\OT1/minntx/m/n/12 ,
+ []
+
+[44
+
+] [45 <./Capítulos/img/01_portal_inicio_home.png (PNG copy)> <./Capítulos/img/09_portal_asistente_ia_respuesta_malla.png (PNG copy)>]
+Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on input line 38.
+ [46]
+Overfull \hbox (45.22597pt too wide) in paragraph at lines 85--86
+\OT1/minntx/m/n/12 (\OT1/ntxtt/m/n/12 CareerFigure.astro\OT1/minntx/m/n/12 ) y el ar-te AS-CII de-co-ra-ti-vo in-cor-po-ren \OT1/ntxtt/m/n/12 aria-hidden="true"
+ []
+
+<Capítulos/img/captura_lh_inicio.png, id=792, 1284.8pt x 1104.125pt>
+File: Capítulos/img/captura_lh_inicio.png Graphic file (type png)
+<use Capítulos/img/captura_lh_inicio.png>
+Package pdftex.def Info: Capítulos/img/captura_lh_inicio.png  used on input line 94.
+(pdftex.def)             Requested size: 310.70361pt x 267.00027pt.
+<Capítulos/img/captura_lh_carrera_ti.png, id=793, 1284.8pt x 1104.125pt>
+File: Capítulos/img/captura_lh_carrera_ti.png Graphic file (type png)
+<use Capítulos/img/captura_lh_carrera_ti.png>
+Package pdftex.def Info: Capítulos/img/captura_lh_carrera_ti.png  used on input line 105.
+(pdftex.def)             Requested size: 310.70361pt x 267.00027pt.
+
+Underfull \hbox (badness 10000) in paragraph at lines 126--126
+[]\OT1/ntxtlf/b/n/10.95 L[]^^Pnea Ba-se
+ []
+
+
+Underfull \hbox (badness 5741) in paragraph at lines 128--128
+[]\OT1/minntx/m/n/10.95 Pendiente (ene.
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 130--130
+[]\OT1/minntx/m/n/10.95 Incidencias de con-tras-te
+ []
+
+
+Underfull \hbox (badness 5741) in paragraph at lines 130--130
+[]\OT1/minntx/m/n/10.95 Pendiente (ene.
+ []
+
+
+Underfull \hbox (badness 5741) in paragraph at lines 132--132
+[]\OT1/minntx/m/n/10.95 Pendiente (ene.
+ []
+
+
+Underfull \hbox (badness 5741) in paragraph at lines 134--134
+[]\OT1/minntx/m/n/10.95 Pendiente (ene.
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 136--136
+[]\OT1/minntx/m/n/10.95 Discrepancias de nom-bre
+ []
+
+
+Underfull \hbox (badness 5741) in paragraph at lines 136--136
+[]\OT1/minntx/m/n/10.95 Pendiente (ene.
+ []
+
+
+Underfull \hbox (badness 1082) in paragraph at lines 138--138
+[]\OT1/ntxtlf/b/n/10.95 Pendiente (ene.
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 138--139
+[]\OT1/ntxtlf/b/n/10.95 0 (Re-duc-ci[]on
+ []
+
+
+Underfull \hbox (badness 3646) in paragraph at lines 140--140
+[]\OT1/minntx/m/n/10.95 Asistente IA (\OT1/ntxtt/m/n/10.95 Alt+A\OT1/minntx/m/n/10.95 , voz,
+ []
+
+
+Underfull \hbox (badness 1888) in paragraph at lines 142--142
+[]\OT1/minntx/m/n/10.95 A re-gis-trar en
+ []
+
+
+Underfull \hbox (badness 5741) in paragraph at lines 142--142
+[]\OT1/minntx/m/n/10.95 Pendiente (ene.
+ []
+
+
+Underfull \hbox (badness 1888) in paragraph at lines 144--144
+[]\OT1/minntx/m/n/10.95 A re-gis-trar en
+ []
+
+
+Underfull \hbox (badness 5741) in paragraph at lines 144--144
+[]\OT1/minntx/m/n/10.95 Pendiente (ene.
+ []
+
+
+Underfull \hbox (badness 1888) in paragraph at lines 146--146
+[]\OT1/minntx/m/n/10.95 A re-gis-trar en
+ []
+
+
+Underfull \hbox (badness 5741) in paragraph at lines 146--146
+[]\OT1/minntx/m/n/10.95 Pendiente (ene.
+ []
+
+
+Underfull \hbox (badness 1888) in paragraph at lines 148--148
+[]\OT1/minntx/m/n/10.95 A re-gis-trar en
+ []
+
+
+Underfull \hbox (badness 5741) in paragraph at lines 148--148
+[]\OT1/minntx/m/n/10.95 Pendiente (ene.
+ []
+
+LaTeX Font Info:    Font shape `OT1/ntxtlf/m/n' will be
+(Font)              scaled to size 8.8pt on input line 162.
+LaTeX Font Info:    Font shape `OT1/ntxtlf/m/n' will be
+(Font)              scaled to size 6.6pt on input line 162.
+[47] [48]) (./Capítulos/04_Conclusiones.tex [49 <./Capítulos/img/captura_lh_inicio.png (PNG copy)>] [50 <./Capítulos/img/captura_lh_carrera_ti.png (PNG copy)>] [51]
+Cap\'{\i }tulo IV.
+[52
 
 ]
-<Capítulos/img/img_ejemplo_2.png, id=515, 1405.25pt x 903.375pt>
-File: Capítulos/img/img_ejemplo_2.png Graphic file (type png)
-<use Capítulos/img/img_ejemplo_2.png>
-Package pdftex.def Info: Capítulos/img/img_ejemplo_2.png  used on input line 55.
-(pdftex.def)             Requested size: 318.67209pt x 204.86337pt.
- [39 <./Capítulos/fig/fig_ejemplo_2.png (PNG copy)>]) (./Capítulos/04_Conclusiones.tex [40 <./Capítulos/img/img_ejemplo_2.png (PNG copy)>]
-Cap\'{\i }tulo IV.
-) (./Capítulos/05_Referencias.tex [41
+Overfull \hbox (72.22726pt too wide) in paragraph at lines 16--17
+\OT1/minntx/m/n/12 ofi-cial ([]$\OT1/ntxtt/m/n/12 https : / / github . com / indoamerica-[]tech / portal-[]facultad-[]ingenierias$[]\OT1/minntx/m/n/12 ),
+ []
 
-] (.texbuild/main.bbl [42
-
-] [43
-
-])) (./Capítulos/06_Glosario.tex [44]) [45
+) (./Capítulos/05_Referencias.tex [53] (.texbuild/main.bbl [54
 
 
-] (./Anexos/01_Anexo.tex
+] [55])) (./Capítulos/06_Glosario.tex [56]
+Overfull \hbox (16.6084pt too wide) in paragraph at lines 8--9
+\OT1/minntx/m/n/12 del W3C que pro-vee ro-les, es-ta-dos y pro-pie-da-des (\OT1/ntxtt/m/n/12 aria-label\OT1/minntx/m/n/12 , \OT1/ntxtt/m/n/12 aria-expanded\OT1/minntx/m/n/12 ,
+ []
+
+LaTeX Font Info:    Font shape `OT1/ntxtlf/b/it' will be
+(Font)              scaled to size 12.0pt on input line 12.
+
+Overfull \hbox (0.28386pt too wide) in paragraph at lines 13--14
+[]\OT1/minntx/m/n/12 Norma in-ter-na-cio-nal de er-go-nom[]^^Pa de la in-ter-ac-ci[]on humano-sistema
+ []
+
+[57
+
+
+]
+Overfull \hbox (0.78801pt too wide) in paragraph at lines 16--17
+[]\OT1/ntxtlf/m/it/12 Retrieval-Augmented Ge-ne-ra-tion \OT1/minntx/m/n/12 (Ge-ne-ra-ci[]on Au-men-ta-da por Re-cu-pe-ra-ci[]on).
+ []
+
+) [58] (./Anexos/01_Anexo.tex
 Ap\'{e}ndice A.
-) [46
+
+Underfull \hbox (badness 10000) in paragraph at lines 17--17
+[]\OT1/ntxtt/m/n/8 color-contrast \OT1/ntxtlf/m/n/8 (6: \OT1/ntxtt/m/n/8 .section-index\OT1/ntxtlf/m/n/8 , \OT1/ntxtt/m/n/8 .bento[][]step\OT1/ntxtlf/m/n/8 ,
+ []
 
 
-] (.texbuild/main.aux
+Underfull \hbox (badness 10000) in paragraph at lines 17--17
+\OT1/ntxtt/m/n/8 .tramites[][]footer\OT1/ntxtlf/m/n/8 ); \OT1/ntxtt/m/n/8 target-size \OT1/ntxtlf/m/n/8 (3: \OT1/ntxtt/m/n/8 button.panel[][]pip\OT1/ntxtlf/m/n/8 );
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 19--19
+[]\OT1/ntxtt/m/n/8 color-contrast \OT1/ntxtlf/m/n/8 (3: \OT1/ntxtt/m/n/8 .badge-orange\OT1/ntxtlf/m/n/8 , \OT1/ntxtt/m/n/8 h3.col[][]title\OT1/ntxtlf/m/n/8 );
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 19--19
+\OT1/ntxtt/m/n/8 heading-order \OT1/ntxtlf/m/n/8 (1: \OT1/ntxtt/m/n/8 h4 \OT1/ntxtlf/m/n/8 en \OT1/ntxtt/m/n/8 .skills-grid\OT1/ntxtlf/m/n/8 );
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 21--21
+[]\OT1/ntxtt/m/n/8 color-contrast \OT1/ntxtlf/m/n/8 (3: \OT1/ntxtt/m/n/8 .badge-orange\OT1/ntxtlf/m/n/8 , \OT1/ntxtt/m/n/8 h3.col[][]title\OT1/ntxtlf/m/n/8 );
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 21--21
+\OT1/ntxtt/m/n/8 heading-order \OT1/ntxtlf/m/n/8 (1: \OT1/ntxtt/m/n/8 h4 \OT1/ntxtlf/m/n/8 en \OT1/ntxtt/m/n/8 .skills-grid\OT1/ntxtlf/m/n/8 );
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 23--23
+[]\OT1/ntxtt/m/n/8 color-contrast \OT1/ntxtlf/m/n/8 (3: \OT1/ntxtt/m/n/8 .badge-orange\OT1/ntxtlf/m/n/8 , \OT1/ntxtt/m/n/8 h3.col[][]title\OT1/ntxtlf/m/n/8 );
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 23--23
+\OT1/ntxtt/m/n/8 heading-order \OT1/ntxtlf/m/n/8 (1: \OT1/ntxtt/m/n/8 h4 \OT1/ntxtlf/m/n/8 en \OT1/ntxtt/m/n/8 .skills-grid\OT1/ntxtlf/m/n/8 );
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 25--25
+[]\OT1/ntxtt/m/n/8 color-contrast \OT1/ntxtlf/m/n/8 (8: \OT1/ntxtt/m/n/8 .section-index\OT1/ntxtlf/m/n/8 , \OT1/ntxtt/m/n/8 .filter-btn\OT1/ntxtlf/m/n/8 ,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 25--25
+\OT1/ntxtlf/m/n/8 6 \OT1/ntxtt/m/n/8 .card-link\OT1/ntxtlf/m/n/8 ); \OT1/ntxtt/m/n/8 heading-order \OT1/ntxtlf/m/n/8 (1: \OT1/ntxtt/m/n/8 h3 \OT1/ntxtlf/m/n/8 en tar-je-tas);
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 27--27
+[]\OT1/ntxtt/m/n/8 color-contrast \OT1/ntxtlf/m/n/8 (1: \OT1/ntxtt/m/n/8 .section-index\OT1/ntxtlf/m/n/8 );
+ []
+
+<Capítulos/img/captura_lh_carrera_industrial.png, id=874, 1284.8pt x 1104.125pt>
+File: Capítulos/img/captura_lh_carrera_industrial.png Graphic file (type png)
+<use Capítulos/img/captura_lh_carrera_industrial.png>
+Package pdftex.def Info: Capítulos/img/captura_lh_carrera_industrial.png  used on input line 42.
+(pdftex.def)             Requested size: 187.21962pt x 160.87743pt.
+<Capítulos/img/captura_lh_carrera_electrica.png, id=875, 1284.8pt x 1104.125pt>
+File: Capítulos/img/captura_lh_carrera_electrica.png Graphic file (type png)
+<use Capítulos/img/captura_lh_carrera_electrica.png>
+Package pdftex.def Info: Capítulos/img/captura_lh_carrera_electrica.png  used on input line 43.
+(pdftex.def)             Requested size: 187.21962pt x 160.87743pt.
+<Capítulos/img/captura_lh_tramites.png, id=876, 1284.8pt x 1104.125pt>
+File: Capítulos/img/captura_lh_tramites.png Graphic file (type png)
+<use Capítulos/img/captura_lh_tramites.png>
+Package pdftex.def Info: Capítulos/img/captura_lh_tramites.png  used on input line 54.
+(pdftex.def)             Requested size: 187.21962pt x 160.87743pt.
+<Capítulos/img/captura_lh_faq.png, id=877, 1284.8pt x 1104.125pt>
+File: Capítulos/img/captura_lh_faq.png Graphic file (type png)
+<use Capítulos/img/captura_lh_faq.png>
+Package pdftex.def Info: Capítulos/img/captura_lh_faq.png  used on input line 55.
+(pdftex.def)             Requested size: 187.21962pt x 160.87743pt.
+[59
+
+
+] [60 <./Capítulos/img/captura_lh_carrera_industrial.png (PNG copy)> <./Capítulos/img/captura_lh_carrera_electrica.png (PNG copy)> <./Capítulos/img/captura_lh_tramites.png (PNG copy)> <./Capítulos/img/captura_lh_faq.png (PNG copy)>]
+Ap\'{e}ndice B.
+[61
+
+]) [62] (.texbuild/main.aux
 LaTeX Info: Redefining \. on input line 11.
 LaTeX Info: Redefining \% on input line 11.
 )
@@ -1103,21 +1799,21 @@ LaTeX2e <2026-06-01>
 L3 programming layer <2020/03/25>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 4AE6D31393F8D38642F9BA8D8069EF0E;9999.
+(rerunfilecheck)             Checksum: C95FC2A479E70D9396BE9C88EA96CB67;14382.
  ) 
 Here is how much of TeX's memory you used:
- 18988 strings out of 467050
- 300837 string characters out of 5410549
- 735702 words of memory out of 5000000
- 47900 multiletter control sequences out of 15000+600000
- 674994 words of font info for 129 fonts, out of 8000000 for 9000
+ 32338 strings out of 467050
+ 581900 string characters out of 5410549
+ 1256953 words of memory out of 5000000
+ 60842 multiletter control sequences out of 15000+600000
+ 729672 words of font info for 217 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 89i,12n,131p,1029b,879s stack positions out of 10000i,1000n,20000p,200000b,200000s
-<c:/texlive/2026/texmf-dist/fonts/type1/public/newtx/NewTXMI.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/newtx/txmiaX.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/newtx/txsys.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/newtx/ztmb.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/newtx/ztmr.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/newtx/ztmri.pfb>
-Output written on .texbuild/main.pdf (47 pages, 348811 bytes).
+ 92i,12n,131p,1851b,1195s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<c:/texlive/2026/texmf-dist/fonts/type1/public/newtx/NewTXMI.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/newtx/NewTXMI7.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/tex-gyre/qagb.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/tex-gyre/qagr.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/tex-gyre/qagri.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/tex-gyre/qtmr.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/txfonts/txbtt.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/newtx/txmiaX.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/newtx/txsys.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/txfonts/txtt.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/txfonts/txtt.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/newtx/ztmb.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/newtx/ztmbi.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/newtx/ztmr.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/newtx/ztmri.pfb>
+Output written on .texbuild/main.pdf (63 pages, 2470417 bytes).
 PDF statistics:
- 625 PDF objects out of 1000 (max. 8388607)
- 552 compressed objects within 6 object streams
- 121 named destinations out of 1000 (max. 500000)
- 445 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 1029 PDF objects out of 1200 (max. 8388607)
+ 913 compressed objects within 10 object streams
+ 246 named destinations out of 1000 (max. 500000)
+ 474 words of extra memory for PDF output out of 10000 (max. 10000000)
 

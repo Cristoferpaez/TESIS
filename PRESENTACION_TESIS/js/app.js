@@ -1,9 +1,10 @@
 /* ============================================================
    APP.JS — Motor interactivo de presentación (100% offline)
-   Basado en la arquitectura de https://presentacion-tesis-pied.vercel.app/
-   Funciones: navegación, GSAP, Slide Manager (M), Notas (N),
-   Presentador (R), Láser (L), Pantalla completa (F), Pausa (P),
-   Opciones (H), Ayuda (?) y widgets interactivos de la tesis.
+   Incluye: navegación, GSAP, Slide Manager (M), Notas (N),
+   Presentador (R), Láser (L), Pantalla completa (F), Audio real
+   Web Speech Synthesis (Slide 4 y Slide 11), Lightbox de capturas
+   (Slide 5 y Slide 11), Inspector 4 capas (Slide 9) y Modo Voz
+   tipo ChatGPT Voice + simulación pantalla negra (Slide 11).
    ============================================================ */
 
 (function () {
@@ -12,6 +13,7 @@
   const DATA = window.THESIS_DATA;
   const hasGSAP = typeof window.gsap !== 'undefined';
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const synth = typeof window !== 'undefined' && 'speechSynthesis' in window ? window.speechSynthesis : null;
 
   const allSlides = Array.from(document.querySelectorAll('.slide'));
   const dotsWrap = document.getElementById('dots');
@@ -54,12 +56,17 @@
   const managerShowAll = document.getElementById('managerShowAll');
   const managerHideOpt = document.getElementById('managerHideOpt');
 
-  const STORAGE_HIDDEN = 'cristofer-tesis-hidden-v1';
+  /* Lightbox */
+  const lightboxModal = document.getElementById('lightboxModal');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxTitle = document.getElementById('lightboxTitle');
+  const lightboxClose = document.getElementById('lightboxClose');
+
+  const STORAGE_HIDDEN = 'cristofer-tesis-hidden-v2';
   const STORAGE_OPTIONS = 'presentationOptionsVisible';
 
   let hiddenIds = loadHidden();
   let currentVisibleIdx = 0;
-  let busy = false;
   let notesOpen = false;
   let managerOpen = false;
   let motionPaused = false;
@@ -68,37 +75,80 @@
   let shortcutsOpen = false;
   let optionsVisible = readBool(STORAGE_OPTIONS, true);
   let startTs = Date.now();
+  let simTimer = null;
 
   function readBool(key, def) {
-    try {
-      const v = localStorage.getItem(key);
-      return v === null ? def : v === 'true';
-    } catch { return def; }
+    try { const v = localStorage.getItem(key); return v === null ? def : v === 'true'; } catch { return def; }
   }
-
   function loadHidden() {
-    try {
-      const raw = localStorage.getItem(STORAGE_HIDDEN);
-      return raw ? new Set(JSON.parse(raw)) : new Set();
-    } catch { return new Set(); }
+    try { const raw = localStorage.getItem(STORAGE_HIDDEN); return raw ? new Set(JSON.parse(raw)) : new Set(); } catch { return new Set(); }
   }
-
   function saveHidden() {
     try { localStorage.setItem(STORAGE_HIDDEN, JSON.stringify(Array.from(hiddenIds))); } catch {}
   }
-
   function getVisibleSlides() {
     return allSlides.filter((s) => !hiddenIds.has(s.dataset.stableId));
   }
 
-  /* ---- Render breadcrumbs & dots ---- */
+  /* ---- Speech helper (100% offline Web Speech Synthesis) ---- */
+  function stopAllAudio() {
+    clearInterval(simTimer);
+    if (synth) synth.cancel();
+    document.querySelectorAll('.audio-wave').forEach((w) => w.classList.remove('playing'));
+    const orb = document.getElementById('voiceOrbWrap');
+    if (orb) orb.classList.remove('state-listening', 'state-speaking');
+    const st = document.getElementById('voiceStatusTxt');
+    if (st && st.dataset.idle) st.textContent = st.dataset.idle;
+  }
+
+  function pickSpanishVoice() {
+    if (!synth) return null;
+    const voices = synth.getVoices() || [];
+    return (
+      voices.find((v) => /es[-_](EC|MX|ES|419|US)/i.test(v.lang)) ||
+      voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('es')) ||
+      null
+    );
+  }
+
+  function speakText(text, opts = {}) {
+    if (!synth) return false;
+    synth.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'es-EC';
+    u.rate = opts.rate ?? 1.05;
+    u.pitch = opts.pitch ?? 1.0;
+    const voice = pickSpanishVoice();
+    if (voice) u.voice = voice;
+    if (opts.onstart) u.onstart = opts.onstart;
+    if (opts.onend) u.onend = opts.onend;
+    if (opts.onerror) u.onerror = opts.onerror;
+    synth.speak(u);
+    return true;
+  }
+
+  /* ---- Lightbox ---- */
+  function openLightbox(src, title) {
+    lightboxImg.src = src;
+    lightboxImg.alt = title;
+    lightboxTitle.textContent = title;
+    lightboxModal.hidden = false;
+  }
+  function closeLightbox() {
+    lightboxModal.hidden = true;
+  }
+  lightboxClose.addEventListener('click', closeLightbox);
+  lightboxModal.addEventListener('click', (e) => {
+    if (e.target === lightboxModal) closeLightbox();
+  });
+
+  /* ---- Chrome render ---- */
   function renderChrome() {
     const visible = getVisibleSlides();
     if (currentVisibleIdx >= visible.length) currentVisibleIdx = Math.max(0, visible.length - 1);
     const activeSlide = visible[currentVisibleIdx];
     const activeId = activeSlide ? activeSlide.dataset.stableId : '';
 
-    // Dots
     dotsWrap.innerHTML = '';
     visible.forEach((s, idx) => {
       const btn = document.createElement('button');
@@ -110,29 +160,24 @@
       dotsWrap.appendChild(btn);
     });
 
-    // Breadcrumbs
     crumbsWrap.innerHTML = '';
     DATA.sections.forEach((sec) => {
       const firstIdx = visible.findIndex((s) => sec.slides.includes(s.dataset.stableId));
       if (firstIdx === -1) return;
       const btn = document.createElement('button');
-      const isCurrentSec = sec.slides.includes(activeId);
-      btn.className = 'crumb' + (isCurrentSec ? ' active' : '');
+      btn.className = 'crumb' + (sec.slides.includes(activeId) ? ' active' : '');
       btn.textContent = sec.label;
       btn.addEventListener('click', () => goTo(firstIdx));
       crumbsWrap.appendChild(btn);
     });
 
-    // Counter & Progress
     counterEl.textContent = `Slide ${currentVisibleIdx + 1} / ${visible.length}`;
-    const pct = visible.length > 1 ? ((currentVisibleIdx) / (visible.length - 1)) * 100 : 100;
+    const pct = visible.length > 1 ? (currentVisibleIdx / (visible.length - 1)) * 100 : 100;
     progressBar.style.width = `${pct}%`;
 
-    // Prev / Next disabled state
     prevBtn.disabled = currentVisibleIdx === 0;
     nextBtn.disabled = currentVisibleIdx === visible.length - 1;
 
-    // Notes & Presenter
     const meta = DATA.slidesMeta[activeId] || {};
     notesSlide.textContent = `${currentVisibleIdx + 1}/${visible.length}`;
     notesText.textContent = meta.notes || '';
@@ -161,8 +206,8 @@
     window.gsap.killTweensOf(items);
     window.gsap.fromTo(
       items,
-      { opacity: 0, y: 18 },
-      { opacity: 1, y: 0, duration: 0.42, stagger: 0.06, ease: 'power3.out', clearProps: 'transform' }
+      { opacity: 0, y: 16 },
+      { opacity: 1, y: 0, duration: 0.4, stagger: 0.055, ease: 'power3.out', clearProps: 'transform' }
     );
   }
 
@@ -171,20 +216,18 @@
     if (!visible.length) return;
     const clamped = Math.max(0, Math.min(targetIdx, visible.length - 1));
     if (!instant && clamped === currentVisibleIdx) return;
-    if (busy && !instant) return;
+
+    stopAllAudio();
+    closeLightbox();
 
     const prevSlide = allSlides.find((s) => s.classList.contains('active'));
     const nextSlide = visible[clamped];
-
     currentVisibleIdx = clamped;
-    if (prevSlide && prevSlide !== nextSlide) {
-      prevSlide.classList.remove('active');
-    }
+    if (prevSlide && prevSlide !== nextSlide) prevSlide.classList.remove('active');
     nextSlide.classList.add('active');
     animateIn(nextSlide);
     renderChrome();
 
-    // Update URL hash
     if (nextSlide.dataset.stableId) {
       history.replaceState(null, '', '#' + nextSlide.dataset.stableId);
     }
@@ -208,7 +251,6 @@
       const id = s.dataset.stableId;
       const meta = DATA.slidesMeta[id] || { title: id, section: '' };
       const isVisible = !hiddenIds.has(id);
-
       const row = document.createElement('label');
       row.className = 'm-item' + (isVisible ? '' : ' is-hidden');
       row.innerHTML = `
@@ -219,14 +261,9 @@
       `;
       const cb = row.querySelector('input');
       cb.addEventListener('change', () => {
-        if (cb.checked) {
-          hiddenIds.delete(id);
-        } else if (getVisibleSlides().length > 1) {
-          hiddenIds.add(id);
-        } else {
-          cb.checked = true;
-          return;
-        }
+        if (cb.checked) hiddenIds.delete(id);
+        else if (getVisibleSlides().length > 1) hiddenIds.add(id);
+        else { cb.checked = true; return; }
         saveHidden();
         renderManagerList();
         goTo(currentVisibleIdx, true);
@@ -242,18 +279,15 @@
     if (managerOpen) renderManagerList();
   }
 
-  /* ---- Presenter Console & Timer ---- */
+  /* ---- Presenter Timer ---- */
   function fmtTime(sec) {
     const abs = Math.max(0, Math.floor(sec));
-    const m = String(Math.floor(abs / 60)).padStart(2, '0');
-    const s = String(abs % 60).padStart(2, '0');
-    return `${m}:${s}`;
+    return `${String(Math.floor(abs / 60)).padStart(2, '0')}:${String(abs % 60).padStart(2, '0')}`;
   }
   setInterval(() => {
     const elapsed = (Date.now() - startTs) / 1000;
-    const rem = DATA.targetMinutes * 60 - elapsed;
     elapsedTime.textContent = fmtTime(elapsed);
-    remainingTime.textContent = fmtTime(rem);
+    remainingTime.textContent = fmtTime(DATA.targetMinutes * 60 - elapsed);
   }, 1000);
 
   function togglePresenter(force) {
@@ -262,27 +296,20 @@
     presenterConsole.setAttribute('aria-hidden', String(!presenterOpen));
     presenterBtn.setAttribute('aria-pressed', String(presenterOpen));
   }
-
   function toggleNotes(force) {
     notesOpen = typeof force === 'boolean' ? force : !notesOpen;
     notesPanel.classList.toggle('open', notesOpen);
   }
-
   function toggleLaser(force) {
     laserActive = typeof force === 'boolean' ? force : !laserActive;
     laserBtn.setAttribute('aria-pressed', String(laserActive));
     laserPointer.classList.toggle('active', laserActive);
     document.body.classList.toggle('laser-on', laserActive);
   }
-
   function toggleFullscreen() {
-    if (!document.fullscreenElement) {
-      document.documentElement.requestFullscreen?.().catch(() => {});
-    } else {
-      document.exitFullscreen?.().catch(() => {});
-    }
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+    else document.exitFullscreen?.().catch(() => {});
   }
-
   function applyOptionsVisibility() {
     document.documentElement.classList.toggle('options-pref-hidden', !optionsVisible);
     presentationOptions.classList.toggle('is-hidden', !optionsVisible);
@@ -290,20 +317,13 @@
     try { localStorage.setItem(STORAGE_OPTIONS, String(optionsVisible)); } catch {}
   }
 
-  /* ---- Event Listeners ---- */
   prevBtn.addEventListener('click', () => goTo(currentVisibleIdx - 1));
   nextBtn.addEventListener('click', () => goTo(currentVisibleIdx + 1));
   managerBtn.addEventListener('click', () => toggleManager());
   managerClose.addEventListener('click', () => toggleManager(false));
   managerBackdrop.addEventListener('click', () => toggleManager(false));
   managerShowAll.addEventListener('click', () => { hiddenIds.clear(); saveHidden(); renderManagerList(); goTo(currentVisibleIdx, true); });
-  managerHideOpt.addEventListener('click', () => {
-    hiddenIds.add('estado-del-arte');
-    saveHidden();
-    renderManagerList();
-    goTo(currentVisibleIdx, true);
-  });
-
+  managerHideOpt.addEventListener('click', () => { hiddenIds.add('estado-del-arte'); saveHidden(); renderManagerList(); goTo(currentVisibleIdx, true); });
   notesClose.addEventListener('click', () => toggleNotes(false));
   presenterBtn.addEventListener('click', () => togglePresenter());
   presenterClose.addEventListener('click', () => togglePresenter(false));
@@ -312,7 +332,6 @@
   fullscreenTopBtn.addEventListener('click', toggleFullscreen);
   laserBtn.addEventListener('click', () => toggleLaser());
   optionsToggleBtn.addEventListener('click', () => { optionsVisible = !optionsVisible; applyOptionsVisibility(); });
-
   motionBtn.addEventListener('click', () => {
     motionPaused = !motionPaused;
     motionBtn.setAttribute('aria-pressed', String(motionPaused));
@@ -326,6 +345,7 @@
 
   document.addEventListener('keydown', (e) => {
     if (e.target && ['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+    if (!lightboxModal.hidden && e.key === 'Escape') { closeLightbox(); return; }
     if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); goTo(currentVisibleIdx + 1); }
     else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); goTo(currentVisibleIdx - 1); }
     else if (e.key === 'Home') { e.preventDefault(); goTo(0); }
@@ -342,6 +362,7 @@
       shortcutPanel.classList.toggle('open', shortcutsOpen);
       shortcutPanel.setAttribute('aria-hidden', String(!shortcutsOpen));
     } else if (e.key === 'Escape') {
+      stopAllAudio();
       toggleManager(false);
       toggleNotes(false);
       togglePresenter(false);
@@ -351,32 +372,34 @@
     }
   });
 
-  /* ---- Jump links on Agenda cards ---- */
   document.querySelectorAll('[data-jump]').forEach((btn) => {
     btn.addEventListener('click', () => goToById(btn.dataset.jump));
   });
 
   /* ============================================================
-     WIDGET 1 · SLIDE 4: SIMULADOR NVDA SERIAL vs ASISTENTE IA
+     WIDGET 1 · SLIDE 4: SIMULADOR CON AUDIO REAL (NVDA vs IA)
      ============================================================ */
   const simSerialBtn = document.getElementById('simSerialBtn');
   const simAiBtn = document.getElementById('simAiBtn');
+  const simStopBtn = document.getElementById('simStopBtn');
   const boxSerial = document.getElementById('compareSerial');
   const boxAi = document.getElementById('compareAi');
   const serialLines = Array.from(document.querySelectorAll('#nvdaSerialStream .nvda-line'));
   const aiLines = Array.from(document.querySelectorAll('#nvdaAiStream .nvda-line'));
-  let simTimer = null;
+  const audioCaptionTxt = document.getElementById('audioCaptionTxt');
+  const waveSerial = document.getElementById('waveSerial');
+  const waveAi = document.getElementById('waveAi');
 
   function runSerialSim() {
-    clearInterval(simTimer);
+    stopAllAudio();
     simSerialBtn.classList.add('active-bad');
     simAiBtn.classList.remove('active-good');
     boxSerial.classList.add('is-highlight-bad');
     boxSerial.classList.remove('is-dim');
     boxAi.classList.remove('is-highlight-good');
     boxAi.classList.add('is-dim');
-
     aiLines.forEach((l) => l.classList.remove('is-ai-ok'));
+
     let idx = 0;
     serialLines.forEach((l) => l.classList.remove('is-reading'));
     if (serialLines[0]) serialLines[0].classList.add('is-reading');
@@ -384,29 +407,57 @@
       serialLines.forEach((l) => l.classList.remove('is-reading'));
       idx = (idx + 1) % serialLines.length;
       serialLines[idx].classList.add('is-reading');
-    }, 900);
+    }, 1150);
+
+    const sc = DATA.simAudioScripts.serial;
+    audioCaptionTxt.textContent = sc.caption;
+    waveSerial.classList.add('playing');
+    speakText(sc.text, {
+      rate: sc.rate,
+      pitch: sc.pitch,
+      onend: () => {
+        waveSerial.classList.remove('playing');
+        clearInterval(simTimer);
+        audioCaptionTxt.textContent = 'Simulación NVDA convencional finalizada. Pulsa "Escuchar Asistente IA" para comparar.';
+      }
+    });
   }
 
   function runAiSim() {
-    clearInterval(simTimer);
+    stopAllAudio();
     simAiBtn.classList.add('active-good');
     simSerialBtn.classList.remove('active-bad');
     boxAi.classList.add('is-highlight-good');
     boxAi.classList.remove('is-dim');
     boxSerial.classList.remove('is-highlight-bad');
     boxSerial.classList.add('is-dim');
-
     serialLines.forEach((l) => l.classList.remove('is-reading'));
     aiLines.forEach((l) => l.classList.add('is-ai-ok'));
+
+    const sc = DATA.simAudioScripts.ai;
+    audioCaptionTxt.textContent = sc.caption;
+    waveAi.classList.add('playing');
+    speakText(sc.text, {
+      rate: sc.rate,
+      pitch: sc.pitch,
+      onend: () => {
+        waveAi.classList.remove('playing');
+        audioCaptionTxt.textContent = 'Simulación con Asistente IA finalizada: información directa, resumida y con enlace oficial.';
+      }
+    });
   }
 
   if (simSerialBtn && simAiBtn) {
     simSerialBtn.addEventListener('click', runSerialSim);
     simAiBtn.addEventListener('click', runAiSim);
+    simStopBtn.addEventListener('click', () => {
+      stopAllAudio();
+      audioCaptionTxt.textContent = 'Audio detenido. Selecciona cualquiera de las dos simulaciones para escucharlas.';
+    });
   }
 
   /* ============================================================
-     WIDGET 2 · SLIDE 5: INSPECTOR INTERACTIVO LIGHTHOUSE (6 RUTAS)
+     WIDGET 2 · SLIDE 5: INSPECTOR LIGHTHOUSE + LIGHTBOX AMPLIABLE
      ============================================================ */
   const lhTabsWrap = document.getElementById('lhTabs');
   const lhScore = document.getElementById('lhScore');
@@ -416,9 +467,12 @@
   const lhIssues = document.getElementById('lhIssues');
   const lhImg = document.getElementById('lhImg');
   const lhCap = document.getElementById('lhCap');
+  const lhShotWrap = document.getElementById('lhShotWrap');
+  let activeRoute = DATA.lighthouseRoutes[0];
 
   function selectRoute(routeId) {
     const r = DATA.lighthouseRoutes.find((x) => x.id === routeId) || DATA.lighthouseRoutes[0];
+    activeRoute = r;
     lhTabsWrap.querySelectorAll('.lh-tab').forEach((b) => b.classList.toggle('active', b.dataset.route === r.id));
     lhScore.textContent = `${r.score}/100`;
     lhTotal.textContent = String(r.total);
@@ -442,11 +496,16 @@
     });
     selectRoute('inicio');
   }
+  if (lhShotWrap) {
+    lhShotWrap.addEventListener('click', () => {
+      openLightbox(activeRoute.img, `Google Lighthouse v13.6.0 — ${activeRoute.label} (${activeRoute.score}/100) · ${activeRoute.url}`);
+    });
+  }
 
   /* ============================================================
-     WIDGET 3 · SLIDE 9: INSPECTOR DE ARQUITECTURA EN 4 CAPAS
+     WIDGET 3 · SLIDE 9: INSPECTOR DE ARQUITECTURA DISTRIBUIDA
      ============================================================ */
-  const archButtons = document.querySelectorAll('.arch-layer');
+  const archButtons = document.querySelectorAll('.arch-col-card');
   const archEyebrow = document.getElementById('archEyebrow');
   const archTitle = document.getElementById('archTitle');
   const archBullets = document.getElementById('archBullets');
@@ -461,61 +520,104 @@
     archBullets.innerHTML = info.bullets.map((b) => `<li>${b}</li>`).join('');
     archFoot.textContent = info.foot;
   }
-
-  archButtons.forEach((b) => {
-    b.addEventListener('click', () => selectArch(b.dataset.layer));
-  });
+  archButtons.forEach((b) => b.addEventListener('click', () => selectArch(b.dataset.layer)));
   selectArch('ai');
 
   /* ============================================================
-     WIDGET 4 · SLIDE 11: DEMO EN VIVO DEL ASISTENTE ACCESIBLE
+     WIDGET 4 · SLIDE 11: INTERFAZ DE VOZ ESTILO CHATGPT VOICE
      ============================================================ */
-  const mwBody = document.getElementById('mwBody');
-  const mwLive = document.getElementById('mwLive');
-  const mwChips = document.getElementById('mwChips');
-  const mwForm = document.getElementById('mwForm');
-  const mwInput = document.getElementById('mwInput');
+  const voiceStage = document.getElementById('voiceStage');
+  const blindToggleBtn = document.getElementById('blindToggleBtn');
+  const voiceOrbWrap = document.getElementById('voiceOrbWrap');
+  const voiceStatusTxt = document.getElementById('voiceStatusTxt');
+  const voiceTranscript = document.getElementById('voiceTranscript');
+  const voiceCmdRow = document.getElementById('voiceCmdRow');
+  const voiceMicBtn = document.getElementById('voiceMicBtn');
+  const voiceStopBtn = document.getElementById('voiceStopBtn');
 
-  function pushDemoQuery(text) {
-    const clean = text.trim();
-    if (!clean) return;
-    const uDiv = document.createElement('div');
-    uDiv.className = 'mw-msg usr';
-    uDiv.textContent = clean;
-    mwBody.appendChild(uDiv);
-
-    const low = clean.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-    const match = DATA.demoTopics.find((t) => t.keys.some((k) => low.includes(k)));
+  function runVoiceAssistantResponse(promptText, topicObj) {
+    stopAllAudio();
+    const low = promptText.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const match = topicObj || DATA.voiceDemoTopics.find((t) => t.keys.some((k) => low.includes(k)));
     const answer = match
-      ? `${match.answer} [Fuente oficial: ${match.link}]`
-      : 'No dispongo de ese dato en la base verificada de la facultad. Puedes escribir a ingenierias@uti.edu.ec o consultar /tramites y /carreras.';
+      ? match.answer
+      : 'No dispongo de ese dato en la base verificada de la facultad. Puedes solicitar mallas de TI, Industrial o Eléctrica, horarios, titulación o escribir a ingenierias@uti.edu.ec.';
+    const source = match ? match.source : '/tramites';
 
-    const bDiv = document.createElement('div');
-    bDiv.className = 'mw-msg bot';
-    bDiv.textContent = answer;
-    mwBody.appendChild(bDiv);
-    mwBody.scrollTop = mwBody.scrollHeight;
+    voiceOrbWrap.classList.add('state-speaking');
+    voiceStatusTxt.textContent = '🔊 Hablando (respuesta directa por voz / NVDA aria-live)...';
+    voiceTranscript.innerHTML = `<div><b>Usuario (Voz):</b> «${promptText}»</div><div style="margin-top:5px;"><strong style="color:#4ade80;">Asistente IA:</strong> ${answer} <span style="color:#93c5fd;">[${source}]</span></div>`;
 
-    mwLive.textContent = `NVDA (aria-live="polite"): "${answer}"`;
-  }
-
-  if (mwChips) {
-    DATA.demoTopics.slice(0, 5).forEach((t) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'mw-chip';
-      btn.textContent = t.userLabel;
-      btn.addEventListener('click', () => pushDemoQuery(t.userLabel));
-      mwChips.appendChild(btn);
+    speakText(answer, {
+      rate: 1.03,
+      pitch: 1.04,
+      onend: () => {
+        voiceOrbWrap.classList.remove('state-speaking');
+        voiceStatusTxt.textContent = 'Listo · Pulsa el orbe o elige un comando hablado';
+      }
     });
   }
-  if (mwForm) {
-    mwForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      pushDemoQuery(mwInput.value);
-      mwInput.value = '';
+
+  function startRealMic() {
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRec) {
+      voiceStatusTxt.textContent = 'Micrófono no disponible aquí · Usa los comandos hablados de prueba';
+      return;
+    }
+    stopAllAudio();
+    try {
+      const rec = new SpeechRec();
+      rec.lang = 'es-EC';
+      rec.continuous = false;
+      rec.interimResults = false;
+      rec.onstart = () => {
+        voiceOrbWrap.classList.add('state-listening');
+        voiceStatusTxt.textContent = '🎙️ Escuchando tu voz ahora... (di p. ej. «malla de Industrial»)';
+      };
+      rec.onresult = (e) => {
+        voiceOrbWrap.classList.remove('state-listening');
+        runVoiceAssistantResponse(e.results[0][0].transcript, null);
+      };
+      rec.onerror = () => {
+        voiceOrbWrap.classList.remove('state-listening');
+        voiceStatusTxt.textContent = 'No se detectó audio · Prueba con un botón de comando rápido';
+      };
+      rec.start();
+    } catch {
+      voiceOrbWrap.classList.remove('state-listening');
+    }
+  }
+
+  if (voiceCmdRow) {
+    DATA.voiceDemoTopics.forEach((t) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'voice-cmd-btn';
+      b.textContent = t.label;
+      b.addEventListener('click', () => runVoiceAssistantResponse(t.spokenPrompt, t));
+      voiceCmdRow.appendChild(b);
     });
   }
+  if (voiceMicBtn) voiceMicBtn.addEventListener('click', startRealMic);
+  if (voiceOrbWrap) voiceOrbWrap.addEventListener('click', startRealMic);
+  if (voiceStopBtn) voiceStopBtn.addEventListener('click', stopAllAudio);
+
+  if (blindToggleBtn && voiceStage) {
+    let blindSim = false;
+    blindToggleBtn.addEventListener('click', () => {
+      blindSim = !blindSim;
+      voiceStage.classList.toggle('blind-mode', blindSim);
+      document.getElementById('aiCapCol').style.opacity = blindSim ? '0.12' : '1';
+      blindToggleBtn.textContent = blindSim ? '👁️ Volver a vista normal' : '🕶️ Simular vista sin pantalla';
+    });
+  }
+
+  /* Zoom botones capturas dev en Slide 11 */
+  document.querySelectorAll('[data-zoom-img]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      openLightbox(btn.dataset.zoomImg, btn.dataset.zoomTitle || 'Evidencia del portal dev');
+    });
+  });
 
   /* ---- Init ---- */
   applyOptionsVisibility();

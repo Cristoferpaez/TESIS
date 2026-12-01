@@ -1,6 +1,6 @@
 /* ============================================================
    DATA.JS — Datos reales de la tesis (hasta Capítulo II)
-   y guion del presentador para Cristofer Alexander Paez Caza
+   y guion del presentador para Cristofer Damian Paez Paredes
    ============================================================ */
 
 window.THESIS_DATA = {
@@ -18,86 +18,90 @@ window.THESIS_DATA = {
     'portada': {
       title: 'Portada',
       section: 'Inicio',
-      chapterNum: '01',
       optional: false,
-      notes: 'Saludo al tribunal y tutora. Presentar el tema oficial sin modificarlo y aclarar desde el inicio que esta exposición cubre el avance consolidado hasta el Capítulo II, enfocado en personas ciegas y el Asistente de Navegación Accesible por IA para el portal de la Facultad de Ingenierías.'
+      notes: 'Saludo al tribunal y tutora. Presentar el tema oficial sin modificarlo y aclarar que esta exposición cubre el avance consolidado hasta el Capítulo II, centrado en el portal de la Facultad de Ingenierías y el Asistente de Navegación Accesible por IA.'
     },
     'agenda': {
       title: 'Mapa de la exposición',
       section: 'Inicio',
-      chapterNum: '01',
       optional: false,
       notes: 'Mostrar brevemente el recorrido en 5 bloques: motivación rápida, problemática con línea base real, estado del arte (opcional), metodología ISO 9241-210 y el diagrama completo de implementación práctica (cómo se está haciendo y hasta dónde llega).'
     },
     'motivacion': {
       title: 'Motivación rápida',
       section: 'Problema',
-      chapterNum: '02',
       optional: false,
-      notes: 'Bloque ágil (~30 segundos). Tres razones verificadas: más de 58.000 personas con discapacidad visual en Ecuador (~11.5 % CONADIS/MSP), la nueva Ley Orgánica de las Personas con Discapacidad (Registro Oficial N.° 73, julio 2025, Art. 74) junto con NTE INEN-ISO/IEC 40500 / RTE INEN 288, y el impacto humano: dar autonomía real sin depender de terceros.'
+      notes: 'Bloque ágil (~30 segundos). Tres razones verificadas: más de 58.000 personas con discapacidad visual en Ecuador (~11,5 % CONADIS/MSP), la nueva Ley Orgánica de las Personas con Discapacidad (Registro Oficial N.° 73, julio 2025, Art. 74) junto con NTE INEN-ISO/IEC 40500 / RTE INEN 288, y devolver autonomía real sin depender de terceros.'
     },
     'problematica': {
-      title: 'Problemática: lectura serial vs. IA',
+      title: 'Problemática: lectura serial vs. IA (con audio)',
       section: 'Problema',
-      chapterNum: '02',
       optional: false,
-      notes: 'Hacer clic en los botones del simulador para demostrar en vivo el contraste: la accesibilidad tradicional con NVDA obliga a escuchar página tras página de forma lineal y deja sin contexto fotos, figuras 3D o multimedia. Con el asistente IA (Alt+A o voz), el usuario pide exactamente lo que busca y NVDA lo anuncia vía aria-live.'
+      notes: 'Pulsa primero "Escuchar simulación NVDA convencional" para que el tribunal oiga la lectura lineal saturada; luego pulsa "Escuchar consulta con Asistente IA" para contrastar cómo la persona ciega obtiene en segundos una respuesta concisa y verificada.'
     },
     'linea-base': {
       title: 'Diagnóstico empírico (Lighthouse + NVDA)',
       section: 'Problema',
-      chapterNum: '02',
       optional: false,
-      notes: 'Recorrer 2 o 3 pestañas de las 6 rutas auditadas el 30 de noviembre de 2026 en dev-facultad.indoamericatech.com. Enfatizar la idea clave: un 94.83 en Lighthouse NO equivale a buena usabilidad para una persona ciega porque las herramientas automáticas solo cubren ~30-40 % de WCAG. Total exacto: 37 incidencias (24 contraste + 4 encabezados + 3 áreas táctiles + 6 footer__logo).'
+      notes: 'Recorrer 2 o 3 pestañas de las 6 rutas auditadas el 30 nov. 2026 y hacer clic en la captura para ampliarla a pantalla completa. Recalcar que un 94,83 en Lighthouse solo cubre ~30–40 % de WCAG y oculta 37 incidencias exactas (24 contraste + 4 encabezados + 3 áreas táctiles + 6 footer__logo).'
     },
     'pregunta-objetivos': {
       title: 'Pregunta de investigación y objetivos',
       section: 'Problema',
-      chapterNum: '02',
       optional: false,
-      notes: 'Leer la pregunta de investigación con calma y resumir los 3 objetivos específicos. Destacar la coherencia de alcance: el título institucional es general, pero el estudio y la validación se centran exclusivamente en personas ciegas y las 3 carreras del campus Quito (TI, Industrial y Eléctrica).'
+      notes: 'Leer la pregunta de investigación y resumir los 3 objetivos específicos. Destacar las 3 carreras del campus Quito (TI, Industrial y Eléctrica) y la muestra focalizada en personas ciegas.'
     },
     'estado-del-arte': {
       title: 'Estado del arte (Opcional)',
       section: 'Marco',
-      chapterNum: '03',
       optional: true,
-      notes: 'Diapositiva opcional (puede ocultarse desde Gestionar si el tiempo es ajustado). Resaltar el salto desde diagnósticos locales en Ecuador y el antecedente de Pradhan (2018, Alexa/Siri) hacia trabajos de 2023-2024 en ACM ASSETS y UIST sobre LLM para usuarios ciegos y control de alucinaciones (Alharbi et al., 2024).'
+      notes: 'Diapositiva opcional (ocultable desde Gestionar). Empezar por el panel izquierdo ("Qué aporta esta tesis") para dejar claro el diferencial, y luego respaldarlo brevemente con los antecedentes de la derecha (Ecuador, NVDA, Pradhan 2018 matizado y LLM 2023–2024).'
     },
     'metodologia-iso': {
-      title: 'Metodología ISO 9241-210 y protocolo (n = 5)',
+      title: 'Ciclo iterativo ISO 9241-210 y protocolo (n = 5)',
       section: 'Marco',
-      chapterNum: '03',
       optional: false,
-      notes: 'Explicar en qué fase está hoy el proyecto (Actividades 1 y 2 completadas, Actividad 3 en curso, Actividad 4 planificada para enero de 2027). Detallar el protocolo futuro: n = 5 personas ciegas (Nielsen y Landauer, 1993), reclutamiento vía FENCE y Bienestar Estudiantil, consentimiento informado accesible, métricas antes/después (tiempo, pulsaciones, éxito) y escala SUS de Bangor et al. (2009).'
+      notes: 'Recorrer visualmente el ciclo circular de ISO 9241-210 mostrando el estado real (Actividades 1 y 2 completadas, 3 en curso, 4 planificada para enero de 2027) y resumir el protocolo futuro: n = 5 personas ciegas, FENCE/Bienestar, consentimiento accesible, métricas de tiempo/pulsaciones/éxito y SUS (Bangor et al., 2009).'
     },
     'arquitectura-ia': {
-      title: 'Diagrama de implementación práctica (4 capas)',
+      title: 'Arquitectura distribuida en 4 capas',
       section: 'Implementación',
-      chapterNum: '04',
       optional: false,
-      notes: 'Diapositiva clave de ingeniería. Hacer clic en cada una de las 4 capas para explicar al tribunal cómo se está construyendo: Astro 7 + Islas React 19 + Asistente Híbrido (Nivel 1 determinista local ya operativo y Nivel 2 LLM vía proxy + RAG ligero con grounding, T <= 0.2, privacidad LOPDP y análisis realista de costos) + site.ts como fuente única.'
+      notes: 'Recorrer de izquierda a derecha las 4 columnas (Usuario Ciego -> Frontend Astro/React -> Asistente IA Híbrido Nivel 1/Nivel 2 RAG -> Datos site.ts). Hacer clic en la columna de IA para detallar control de alucinaciones (T <= 0,2), privacidad LOPDP y costos reales.'
     },
     'alcance-practico': {
       title: 'Cómo se está haciendo y hasta dónde llega',
       section: 'Implementación',
-      chapterNum: '04',
       optional: false,
-      notes: 'Explicar el flujo real GitHub -> GitHub Actions -> dev-facultad.indoamericatech.com sin alterar producción. Dejar muy claro el semáforo de qué está hecho hoy, qué se ejecuta en diciembre y qué va a enero de 2027, así como las exclusiones (no SGA, no pagos, no otras discapacidades).'
+      notes: 'Explicar el flujo GitHub -> GitHub Actions -> dev-facultad.indoamericatech.com sin tocar producción. Mostrar el semáforo de qué está hecho hoy, qué se hace en diciembre y qué pasa a enero de 2027, junto con las exclusiones claras.'
     },
     'demo-asistente': {
-      title: 'Demo interactiva del prototipo (Nivel 1)',
+      title: 'Experiencia real de voz para la persona ciega',
       section: 'Implementación',
-      chapterNum: '04',
       optional: false,
-      notes: 'Probar 2 consultas rápidas en vivo aquí mismo (p. ej., "Léeme la malla de Industrial" y "Describe las fotos de laboratorios") señalando la barra negra inferior que simula lo que NVDA verbaliza automáticamente por aria-live="polite". Si hay internet, también puede abrirse dev-facultad.indoamericatech.com.'
+      notes: 'Demostrar cómo interactúa realmente una persona ciega: NO mirando un chat visual, sino mediante una interfaz de voz estilo ChatGPT Voice. Pulsa el botón de "Simular pantalla en negro" y prueba 1 o 2 comandos hablados para que el tribunal escuche al asistente responder en vivo.'
     },
     'cierre': {
       title: 'Cierre y próximos hitos',
       section: 'Implementación',
-      chapterNum: '04',
       optional: false,
-      notes: 'Cerrar resumiendo los 3 aportes del avance, confirmar la hoja de ruta a enero de 2027 y abrir espacio para preguntas y sugerencias de la tutora y lectores.'
+      notes: 'Resumir los 3 pilares del avance hasta el Capítulo II, confirmar la hoja de ruta a enero de 2027 y abrir preguntas.'
+    }
+  },
+
+  /* Guiones de audio real para Slide 4 (Web Speech Synthesis) */
+  simAudioScripts: {
+    serial: {
+      rate: 1.38,
+      pitch: 0.92,
+      caption: 'Reproduciendo simulación de lector NVDA tradicional: lectura lineal, saltos de encabezado y carga auditiva...',
+      text: 'Enlace inicio. Navegación principal, doce elementos. Botón explorar carreras. Encabezado nivel uno, Facultad de Ingenierías. Imagen sin descripción contextual. Saltando de encabezado dos a encabezado cuatro. Abriendo documento de malla curricular, página uno de cincuenta: código asignatura cero uno, créditos tres, prerrequisito ninguno... Como se escucha, la accesibilidad convencional obliga a recorrer todo en línea recta, generando fatiga auditiva y pérdida de tiempo.'
+    },
+    ai: {
+      rate: 1.02,
+      pitch: 1.05,
+      caption: 'Reproduciendo consulta asistida por IA (Alt+A / voz): respuesta concisa y directa anunciada por aria-live...',
+      text: 'Comando de voz del usuario: Léeme la malla curricular de Ingeniería Industrial. Respuesta inmediata del asistente por aria-live: Ingeniería Industrial dura nueve semestres en modalidad presencial y semipresencial en campus Quito. Sus áreas clave son Lean manufacturing, investigación de operaciones, logística y gestión de calidad. Enlace oficial disponible a la página de la carrera.'
     }
   },
 
@@ -207,91 +211,87 @@ window.THESIS_DATA = {
     }
   ],
 
-  /* Detalle interactivo de las 4 capas de arquitectura */
+  /* Detalle interactivo de las 4 capas */
   archDetails: {
     user: {
-      eyebrow: 'Capa de Interacción · Usuario Objetivo Exclusivo',
-      title: 'Persona Ciega (NVDA + Teclado + Voz)',
+      eyebrow: 'Columna 1 · Interacción No Visual',
+      title: 'Persona Ciega (Voz + Teclado + NVDA)',
       bullets: [
-        'Atajo global Alt+A abre el asistente y traslada el foco directo al campo de consulta sin trampas de teclado (WCAG 2.1.2).',
-        'Dictado por voz mediante Web Speech API (es-EC) con permiso explícito del navegador; cierre seguro con Escape.',
-        'Salida automática vía región oculta aria-live="polite" para que NVDA verbalice cada respuesta sin navegar el DOM.',
-        'Navegación estructural limpia con Tab y tecla H tras corregir los 4 saltos de encabezados.'
+        'Atajo global Alt+A abre el asistente y sitúa el foco directo sin trampas de teclado (WCAG 2.1.2).',
+        'Interfaz conversacional por voz (Web Speech API, es-EC) inspirada en asistentes de voz como ChatGPT Voice.',
+        'Salida automática mediante región aria-live="polite" y síntesis de voz sin exigir exploración visual.',
+        'Navegación estructural limpia por teclado (Tab y tecla H) tras corregir los 4 saltos de encabezados.'
       ],
-      foot: 'Estado: Atajo Alt+A, Escape, Web Speech API y aria-live ya implementados en AssistantWidget.tsx.'
+      foot: 'Estado actual: Atajo Alt+A, Escape, Web Speech API y aria-live ya implementados en AssistantWidget.tsx.'
     },
     web: {
-      eyebrow: 'Capas 1 y 2 · Frontend Accesible',
+      eyebrow: 'Columna 2 · Frontend Accesible',
       title: 'Astro 7 (Estático) + Islas React 19',
       bullets: [
         'Astro compila HTML5 semántico ligero (<header>, <main>, <nav>, <footer>) para las 6 rutas prioritarias.',
-        'Remediación planificada de las 37 incidencias exactas (24 contraste ≥ 4.5:1, 4 encabezados, 3 controles ≥ 24×24 px, 6 footer__logo).',
+        'Remediación planificada de 37 incidencias exactas (24 contraste ≥ 4.5:1, 4 encabezados, 3 áreas ≥ 24px, 6 footer__logo).',
         'Aislamiento semántico (aria-hidden="true") en figuras 3D (CareerFigure.astro) y arte ASCII decorativo.',
         'Islas React 19 hidratadas bajo demanda para buscador de trámites, acordeones ARIA y preferencias en localStorage.'
       ],
-      foot: 'Estado: Estructura desplegada en dev-facultad.indoamericatech.com; remediación de 37 incidencias en curso (dic. 2026).'
+      foot: 'Estado actual: Entorno dev activo; remediación completa de las 37 incidencias en curso (diciembre 2026).'
     },
     ai: {
-      eyebrow: 'Capa 3 · Arquitectura Híbrida de IA',
+      eyebrow: 'Columna 3 · Arquitectura Híbrida de IA',
       title: 'Asistente Multimodal (Nivel 1 Local + Nivel 2 RAG)',
       bullets: [
         'Nivel 1 (Operativo): Motor determinista en navegador sobre base curada (0 ms, sin costo, fallback automático).',
-        'Nivel 2 (Planificado dic. 2026): Endpoint serverless proxy -> LLM rápido (Gemini 2.5 Flash / GPT-4o-mini) con RAG ligero sobre archivos JSON/MD oficiales.',
-        'Control de alucinaciones (Alharbi et al., 2024): grounding estricto, temperatura T ≤ 0.2, enlaces verificables y derivación a ingenierias@uti.edu.ec.',
-        'Privacidad y costos: consultas anónimas sin datos del SGA ni audios guardados (LOPDP); free tier en pruebas y ~USD $5–$20/mes estimados en operación continua.'
+        'Nivel 2 (Dic. 2026): Proxy serverless hacia LLM rápido (Gemini 2.5 Flash / GPT-4o-mini) con RAG ligero sobre JSON/MD oficiales.',
+        'Control de alucinaciones (Alharbi et al., 2024): grounding estricto, temperatura T ≤ 0,2, enlaces verificables y derivación a ingenierias@uti.edu.ec.',
+        'Privacidad y costos: consultas anónimas sin datos del SGA ni audios guardados (LOPDP); free tier en pruebas y ~USD $5–$20/mes en producción.'
       ],
-      foot: 'Estado: Nivel 1 desplegado en dev; integración Nivel 2 proxy + RAG planificada para diciembre de 2026.'
+      foot: 'Estado actual: Nivel 1 desplegado en dev; integración Nivel 2 proxy + RAG planificada para diciembre 2026.'
     },
     data: {
-      eyebrow: 'Capa 4 · Fuente Única de Verdad',
-      title: 'Datos Institucionales Estructurados (site.ts + JSON/MD)',
+      eyebrow: 'Columna 4 · Fuente Única de Verdad',
+      title: 'Base Institucional (site.ts + JSON/MD)',
       bullets: [
-        'Unifica las 3 carreras oficiales de campus Quito: Ingeniería en TI (8 sem.), Industrial (9 sem.) y Eléctrica (9 sem.).',
-        'Modela los 6 trámites prioritarios (matrículas, horarios, titulación, justificación de faltas en 72 h, prácticas 240 h y vinculación 160 h).',
-        'Almacena descripciones semánticas curadas de fotografías, laboratorios y contenido audiovisual para personas ciegas.',
-        'Versionado en GitHub: cualquier actualización de datos se propaga tanto al portal como al contexto del asistente.'
+        'Modela las 3 carreras oficiales del campus Quito: Ingeniería en TI (8 sem.), Industrial (9 sem.) y Eléctrica (9 sem.).',
+        'Contiene los 6 trámites prioritarios (matrículas, horarios, titulación, faltas en 72 h, prácticas 240 h y vinculación 160 h).',
+        'Almacena descripciones semánticas curadas de fotografías, laboratorios y recursos audiovisuales.',
+        'Versionado en GitHub: cualquier actualización institucional alimenta tanto al portal como al contexto del asistente.'
       ],
-      foot: 'Estado: Base estructurada operativa en src/data/site.ts; ampliación de fichas documentales para RAG en curso.'
+      foot: 'Estado actual: Base operativa en src/data/site.ts; ampliación de fichas documentales para RAG en ejecución.'
     }
   },
 
-  /* Mini motor local idéntico al prototipo AssistantWidget.tsx para la demo en vivo */
-  demoTopics: [
+  /* Comandos de voz interactivos para Slide 11 (experiencia ChatGPT Voice) */
+  voiceDemoTopics: [
     {
-      keys: ['industrial', 'malla industrial', 'leeme la malla'],
-      userLabel: 'Léeme la malla de Industrial',
-      answer: 'Resumen de la malla: Ingeniería Industrial (9 semestres, presencial y semipresencial, campus Quito) forma en optimización de procesos productivos, Lean manufacturing, investigación de operaciones, logística y calidad.',
-      link: '/carreras/ingenieria-industrial'
+      id: 'industrial',
+      keys: ['industrial', 'malla'],
+      label: '🎙️ «Léeme la malla de Industrial»',
+      spokenPrompt: 'Léeme la malla curricular de Ingeniería Industrial.',
+      answer: 'Ingeniería Industrial dura nueve semestres en campus Quito, en modalidad presencial y semipresencial. Resume tres ejes principales: optimización de procesos productivos con Lean manufacturing, investigación de operaciones y gestión de calidad. Te dejo el enlace directo a la página oficial de la carrera.',
+      source: '/carreras/ingenieria-industrial'
     },
     {
-      keys: ['ti', 'tecnologias', 'sistemas', 'ciberseguridad'],
-      userLabel: 'Resumen malla de TI',
-      answer: 'Resumen de la malla: Ingeniería en Tecnologías de la Información (8 semestres, presencial, campus Quito) abarca redes de datos, ciberseguridad, ciencia de datos y desarrollo de software.',
-      link: '/carreras/ingenieria-ti'
-    },
-    {
+      id: 'horarios',
       keys: ['horario', 'horarios', 'clases'],
-      userLabel: '¿Qué horarios manejan?',
-      answer: 'Los horarios se publican por carrera, nivel y paralelo al inicio de cada periodo académico. Ante cruces de materias puedes solicitar ajuste antes del cierre de matrículas.',
-      link: '/tramites/horarios'
+      label: '🎙️ «¿Qué horarios manejan?»',
+      spokenPrompt: '¿Qué horarios manejan en la facultad?',
+      answer: 'Los horarios se publican por carrera, nivel y paralelo al inicio de cada periodo académico. Si tienes un cruce de asignaturas, puedes solicitar el ajuste directamente antes del cierre de matrículas.',
+      source: '/tramites/horarios'
     },
     {
-      keys: ['foto', 'fotos', 'laboratorio', 'imagenes', 'visual'],
-      userLabel: 'Describe las fotos del portal',
-      answer: 'Descripción semántica: El portal muestra fotografías de estudiantes de la Facultad de Ingenierías en actividades académicas, laboratorios de cómputo y redes, talleres de automatización industrial e ilustraciones 3D representativas de cada carrera.',
-      link: '/carreras'
+      id: 'fotos',
+      keys: ['foto', 'fotos', 'laboratorio', 'imagen', 'visual', 'campus'],
+      label: '🎙️ «Describe las fotos del campus»',
+      spokenPrompt: 'Describe las fotografías y elementos visuales del portal.',
+      answer: 'Descripción semántica para navegación no visual: el portal muestra fotografías de estudiantes de la Facultad de Ingenierías en actividades académicas, laboratorios de cómputo y redes, talleres de automatización industrial e ilustraciones tridimensionales representativas de cada carrera.',
+      source: '/carreras'
     },
     {
+      id: 'titulacion',
       keys: ['titulacion', 'titularme', 'grado', 'tesis'],
-      userLabel: 'Requisitos de titulación',
-      answer: 'Existen tres modalidades de titulación: Trabajo de Integración Curricular, Examen Complexivo y Artículo Científico. El proceso dura aproximadamente un periodo académico desde su registro.',
-      link: '/tramites/titulacion'
-    },
-    {
-      keys: ['falta', 'faltas', 'justificar', '72'],
-      userLabel: 'Justificar una falta',
-      answer: 'Dispones de 72 horas hábiles desde la inasistencia para presentar la solicitud oficial junto con el respaldo (certificado médico o calamidad).',
-      link: '/tramites/justificacion-faltas'
+      label: '🎙️ «Requisitos de titulación»',
+      spokenPrompt: '¿Cuáles son las modalidades y requisitos para titularme?',
+      answer: 'Existen tres modalidades de titulación: Trabajo de Integración Curricular, Examen Complexivo y Artículo Científico. El trámite dura aproximadamente un periodo académico desde su registro oficial.',
+      source: '/tramites/titulacion'
     }
   ]
 };

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.10.21)  1 DEC 2026 09:18
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.10.21)  1 DEC 2026 10:05
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -2101,7 +2101,7 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 Here is how much of TeX's memory you used:
  32337 strings out of 467050
  581672 string characters out of 5410549
- 1256953 words of memory out of 5000000
+ 1257953 words of memory out of 5000000
  60842 multiletter control sequences out of 15000+600000
  729672 words of font info for 217 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
@@ -2119,7 +2119,7 @@ fb><c:/texlive/2026/texmf-dist/fonts/type1/public/newtx/ztmb.pfb><c:/texlive/20
 26/texmf-dist/fonts/type1/public/newtx/ztmbi.pfb><c:/texlive/2026/texmf-dist/fo
 nts/type1/public/newtx/ztmr.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/
 newtx/ztmri.pfb>
-Output written on main.pdf (63 pages, 2470490 bytes).
+Output written on main.pdf (63 pages, 2470614 bytes).
 PDF statistics:
  1029 PDF objects out of 1200 (max. 8388607)
  913 compressed objects within 10 object streams
