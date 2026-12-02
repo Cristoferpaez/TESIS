@@ -106,7 +106,7 @@ window.THESIS_DATA = {
     ai: {
       rate: 1.02,
       pitch: 1.05,
-      caption: 'Reproduciendo consulta asistida por IA (Alt+A / voz): respuesta concisa y directa anunciada por aria-live...',
+      caption: 'Reproduciendo consulta asistida por IA (Alt+V / voz): respuesta concisa y directa anunciada por aria-live...',
       text: 'Comando de voz del usuario: Léeme la malla curricular de Ingeniería Industrial. Respuesta inmediata del asistente por aria-live: Ingeniería Industrial dura nueve semestres en modalidad presencial y semipresencial en campus Quito. Sus áreas clave son Lean manufacturing, investigación de operaciones, logística y gestión de calidad. Enlace oficial disponible a la página de la carrera.'
     }
   },
@@ -222,9 +222,9 @@ window.THESIS_DATA = {
     user: {
       eyebrow: 'Capa 0 · Interacción No Visual',
       title: 'Persona Ciega (Voz + Teclado + NVDA)',
-      status: 'Operativo en dev · Atajo Alt+A, Escape, Web Speech API y aria-live activos',
+      status: 'Operativo en dev · Atajos Alt+V (voz), Alt+A (chat), Escape, Web Speech API y aria-live activos',
       cards: [
-        { tag: 'Entrada directa', text: 'Atajo global Alt+A y dictado por voz (Web Speech API, es-EC) sin trampas de teclado.' },
+        { tag: 'Entrada directa', text: 'Atajo global Alt+V (modo voz) / Alt+A (chat) y dictado por voz (Web Speech API) sin trampas de teclado.' },
         { tag: 'Salida auditiva', text: 'Región aria-live="polite" y síntesis de voz inmediata sin explorar visualmente.' },
         { tag: 'Navegación limpia', text: 'Recorrido fluido por teclado (Tab y tecla H) tras corregir los 4 saltos de encabezados.' }
       ]
@@ -263,7 +263,7 @@ window.THESIS_DATA = {
 
   /* Pasos de la animación "Simular flujo de una consulta" en Slide 9 */
   archFlowSteps: [
-    { layer: 'user', arrows: [], dir: 'fwd', msg: 'Paso 1/5 · Usuario ciego pulsa Alt+A y pregunta por voz: «Léeme la malla de Industrial».' },
+    { layer: 'user', arrows: [], dir: 'fwd', msg: 'Paso 1/5 · Usuario ciego pulsa Alt+V y pregunta por voz: «Léeme la malla de Industrial».' },
     { layer: 'web',  arrows: ['1'], dir: 'fwd', msg: 'Paso 2/5 · Astro 7 + React 19 capturan el comando sin mover el foco ni generar ruido en NVDA.' },
     { layer: 'ai',   arrows: ['2'], dir: 'fwd', msg: 'Paso 3/5 · Motor IA Híbrido procesa la consulta (Nivel 1 local o Nivel 2 RAG con T ≤ 0,2).' },
     { layer: 'data', arrows: ['3'], dir: 'fwd', msg: 'Paso 4/5 · Fuente única (site.ts + JSON) entrega la malla verificada y su enlace oficial.' },

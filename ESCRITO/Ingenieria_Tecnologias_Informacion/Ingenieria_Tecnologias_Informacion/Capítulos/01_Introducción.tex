@@ -32,7 +32,7 @@ Durante el periodo 2023--2025, la investigación ha avanzado específicamente ha
 \subsection{Criterios de Accesibilidad de un Asistente de IA para Personas Ciegas}
 A partir de la literatura reciente \cite{kodandaram2024enabling,adnin2024king,alharbi2024misfitting}, para que un asistente conversacional con IA resulte efectivamente accesible en un portal web universitario debe cumplir cuatro condiciones técnicas:
 \begin{enumerate}
-  \item \textbf{Activación directa y gestión de foco:} Disponer de un atajo global de teclado (como \texttt{Alt+A}) y entrada por voz, asegurando que el foco ingrese de forma predecible al diálogo sin atrapar al usuario (WCAG 2.1.2).
+  \item \textbf{Activación directa y gestión de foco:} Disponer de un atajo global de teclado (como \texttt{Alt+V}) y entrada por voz, asegurando que el foco ingrese de forma predecible al diálogo sin atrapar al usuario (WCAG 2.1.2).
   \item \textbf{Anuncio automático en lector de pantalla:} Emitir las respuestas en regiones dinámicas \texttt{aria-live="polite"} para que NVDA las verbalice de inmediato sin obligar al usuario a explorar manualmente el árbol DOM.
   \item \textbf{Síntesis y mediación semántica:} Entregar respuestas concisas frente a documentos extensos (como mallas o reglamentos) y ofrecer descripciones comprensibles de recursos gráficos institucionales.
   \item \textbf{Control de veracidad y trazabilidad:} Restringir las respuestas a la información oficial de la facultad, citando el enlace a la página fuente para mitigar alucinaciones \cite{alharbi2024misfitting}.
@@ -134,7 +134,7 @@ Como consecuencia de estas barreras técnicas y de interacción, las personas ci
 \section{Justificación}
 El proyecto se sustenta en argumentos técnicos, metodológicos, sociales y normativos verificables:
 
-\textbf{Justificación Técnica:} La intervención alinea las seis vistas prioritarias del portal con las directrices WCAG 2.2 Nivel AA y WAI-ARIA 1.2 sobre su arquitectura actual en Astro 7 y React 19. La integración del asistente de navegación accesible por IA (\texttt{AssistantWidget.tsx}) mediante atajo global de teclado (\texttt{Alt+A}), entrada por voz (Web Speech API) y anuncios en regiones activas (\texttt{aria-live="polite"}) permite ofrecer consultas directas, resúmenes de contenidos académicos extensos y descripciones semánticas de recursos visuales, reduciendo el número de pulsaciones y el tiempo de búsqueda frente a la lectura estrictamente serial.
+\textbf{Justificación Técnica:} La intervención alinea las seis vistas prioritarias del portal con las directrices WCAG 2.2 Nivel AA y WAI-ARIA 1.2 sobre su arquitectura actual en Astro 7 y React 19. La integración del asistente de navegación accesible por IA (\texttt{AssistantWidget.tsx}) mediante atajo global de teclado (\texttt{Alt+V}), entrada por voz (Web Speech API) y anuncios en regiones activas (\texttt{aria-live="polite"}) permite ofrecer consultas directas, resúmenes de contenidos académicos extensos y descripciones semánticas de recursos visuales, reduciendo el número de pulsaciones y el tiempo de búsqueda frente a la lectura estrictamente serial.
 
 \textbf{Justificación Metodológica:} La aplicación del estándar ISO 9241-210:2019 \cite{iso9241_210_2019} evita limitar la validación a puntajes automatizados. El diseño se someterá a pruebas empíricas planificadas con usuarios ciegos operando NVDA, registrando métricas objetivas antes y después (tiempo por tarea, pulsaciones de teclado y porcentaje de éxito) junto con la evaluación de satisfacción mediante la escala SUS \cite{brooke1996sus,bangor2009determining}.
 
@@ -161,7 +161,7 @@ Actualizar el portal web de la Facultad de Ingenierías de la Universidad Indoam
 \subsection{Objetivos Específicos}
 \begin{itemize}
   \item Diagnosticar la línea base técnica y de navegación no visual en las seis rutas prioritarias del portal web institucional mediante Google Lighthouse v13.6.0 e inspección con el lector de pantalla NVDA, cuantificando las incidencias de accesibilidad que afectan a personas ciegas.
-  \item Diseñar e implementar mejoras de conformidad WCAG 2.2 Nivel AA en los módulos prioritarios (oferta académica de Ingeniería en TI, Ingeniería Industrial e Ingeniería Eléctrica; trámites estudiantiles; y preguntas frecuentes) junto con un Asistente de Navegación Accesible por IA multimodal activable por teclado (\texttt{Alt+A}) y voz, capaz de resolver consultas, sintetizar información extensa y ofrecer descripciones semánticas mediante regiones \texttt{aria-live="polite"}.
+  \item Diseñar e implementar mejoras de conformidad WCAG 2.2 Nivel AA en los módulos prioritarios (oferta académica de Ingeniería en TI, Ingeniería Industrial e Ingeniería Eléctrica; trámites estudiantiles; y preguntas frecuentes) junto con un Asistente de Navegación Accesible por IA multimodal activable por teclado (\texttt{Alt+V}) y voz, capaz de resolver consultas, sintetizar información extensa y ofrecer descripciones semánticas mediante regiones \texttt{aria-live="polite"}.
   \item Evaluar el impacto técnico y la experiencia de uso mediante una re-auditoría automatizada sobre las mismas seis páginas y pruebas de tareas planificadas con cinco usuarios ciegos en NVDA, contrastando tiempo por tarea, pulsaciones de teclado, tasa de éxito y puntaje en la escala SUS (Bangor et al., 2009).
 \end{itemize}
 
@@ -180,7 +180,7 @@ El proyecto se desarrolla de forma individual en el periodo octubre de 2026 -- e
 
 \textbf{Componente Transversal Integrado en las 6 Páginas:}
 \begin{itemize}
-  \item \textbf{Asistente de Navegación Accesible por IA Multimodal (\texttt{AssistantWidget.tsx}):} Componente interactivo presente en todo el portal, activable con \texttt{Alt+A} y dictado por voz (Web Speech API), diseñado para responder consultas académicas, resumir información de mallas y reglamentos, describir semánticamente contenidos visuales y emitir respuestas vía \texttt{aria-live="polite"} con enlaces verificables a las secciones oficiales del portal.
+  \item \textbf{Asistente de Navegación Accesible por IA Multimodal (\texttt{AssistantWidget.tsx}):} Componente interactivo presente en todo el portal, activable con \texttt{Alt+V} y dictado por voz (Web Speech API), diseñado para responder consultas académicas, resumir información de mallas y reglamentos, describir semánticamente contenidos visuales y emitir respuestas vía \texttt{aria-live="polite"} con enlaces verificables a las secciones oficiales del portal.
 \end{itemize}
 
 \textbf{Entornos y Repositorios Involucrados:}

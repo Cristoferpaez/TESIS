@@ -71,7 +71,7 @@ Se adopta el marco internacional \textbf{ISO 9241-210:2019} (\textit{Human-centr
 \begin{enumerate}
   \item \textbf{Actividad 1: Entender y especificar el contexto de uso (Completada):} Análisis del uso no visual con NVDA y teclado físico por personas ciegas, y levantamiento de la línea base empírica (30 de noviembre de 2026) sobre las seis rutas prioritarias.
   \item \textbf{Actividad 2: Especificar los requisitos de accesibilidad y del asistente IA (Completada):} Formalización de requerimientos funcionales y no funcionales bajo WCAG 2.2 Nivel AA, NTE INEN-ISO/IEC 40500:2014 (WCAG 2.0) y RTE INEN 288:2016, junto con el diseño arquitectónico del asistente multimodal.
-  \item \textbf{Actividad 3: Producir soluciones de diseño accesible y desarrollo modular (En ejecución):} Refactorización de las 37 incidencias técnicas detectadas en las seis rutas de Astro 7 y React 19, y evolución del asistente (\texttt{AssistantWidget.tsx}) con atajo \texttt{Alt+A}, entrada por voz (Web Speech API), regiones \texttt{aria-live="polite"} y capa de contexto institucional.
+  \item \textbf{Actividad 3: Producir soluciones de diseño accesible y desarrollo modular (En ejecución):} Refactorización de las 37 incidencias técnicas detectadas en las seis rutas de Astro 7 y React 19, y evolución del asistente (\texttt{AssistantWidget.tsx}) con atajo \texttt{Alt+V}, entrada por voz (Web Speech API), regiones \texttt{aria-live="polite"} y capa de contexto institucional.
   \item \textbf{Actividad 4: Evaluar el diseño con usuarios reales y re-auditoría técnica (Planificada para enero de 2027):} Ejecución de pruebas de tareas antes/después con cinco participantes ciegos en NVDA, aplicación de la escala SUS \cite{brooke1996sus,bangor2009determining} y re-auditoría automatizada con Lighthouse v13.6.0 sobre las mismas seis rutas.
 \end{enumerate}
 
@@ -107,7 +107,7 @@ La Figura~\ref{fig:flujo_iso9241_210} ilustra el flujo iterativo aplicado confor
   ]
     \node [fase] (act1) {\textbf{Actividad 1}\\Contexto de uso y diagnóstico (NVDA + Lighthouse)};
     \node [fase, right=0.35cm of act1] (act2) {\textbf{Actividad 2}\\Requisitos WCAG 2.2 AA y diseño de Asistente IA};
-    \node [fase, right=0.35cm of act2] (act3) {\textbf{Actividad 3}\\Corrección modular y Asistente IA (Alt+A / voz)};
+    \node [fase, right=0.35cm of act2] (act3) {\textbf{Actividad 3}\\Corrección modular y Asistente IA (Alt+V / voz)};
     \node [fase, right=0.35cm of act3] (act4) {\textbf{Actividad 4}\\Pruebas con usuarios ciegos ($n=5$, SUS) y re-auditoría};
 
     \path [linea] (act1) -- (act2);
@@ -140,7 +140,7 @@ Debido a que la fase de pruebas empíricas se ejecutará posteriormente tras con
   \item \textbf{Perfil de inclusión de los participantes:} Personas adultas (rango etario esperado de 18 a 45 años, acorde con aspirantes y estudiantes universitarios), con \textbf{ceguera total} (congénita o adquirida, con grado de discapacidad visual $\ge 75$\,\% o uso exclusivo de lector de pantalla sin apoyo visual), y con experiencia mínima comprobable de un año operando el lector de pantalla NVDA y navegación por teclado físico.
   \item \textbf{Mecanismo de reclutamiento:} Se aplicará un muestreo no probabilístico por conveniencia y bola de nieve, gestionando invitaciones voluntarias a través de asociaciones de personas ciegas de Quito (como la Federación Nacional de Ciegos del Ecuador --- FENCE) y la unidad de Bienestar Estudiantil de la Universidad Indoamérica.
   \item \textbf{Consentimiento informado y consideraciones éticas:} Previo a cada sesión individual, se entregará un documento de consentimiento informado en formato digital accesible (legible con NVDA) y se registrará la aceptación verbal del participante. Se garantizará anonimato absoluto mediante códigos identificadores (\texttt{P01} a \texttt{P05}), carácter voluntario y derecho a retirarse en cualquier instante sin perjuicio alguno. El formato de consentimiento y las fichas de registro se encuentran en el Anexo~B.
-  \item \textbf{Diseño comparativo antes y después (medición de carga serial):} Cada participante ejecutará tres tareas representativas en dos condiciones controladas: (A) navegación convencional en la versión base del portal (sin asistente IA) y (B) navegación en la versión actualizada con el Asistente de Navegación Accesible por IA (\texttt{Alt+A} / voz). Se registrarán tres métricas objetivas por tarea: \textbf{tiempo de ejecución (segundos)}, \textbf{número de pulsaciones de teclado} (\texttt{Tab}, \texttt{H}, flechas) y \textbf{tasa de éxito o completitud (\%)}.
+  \item \textbf{Diseño comparativo antes y después (medición de carga serial):} Cada participante ejecutará tres tareas representativas en dos condiciones controladas: (A) navegación convencional en la versión base del portal (sin asistente IA) y (B) navegación en la versión actualizada con el Asistente de Navegación Accesible por IA (\texttt{Alt+V} / voz). Se registrarán tres métricas objetivas por tarea: \textbf{tiempo de ejecución (segundos)}, \textbf{número de pulsaciones de teclado} (\texttt{Tab}, \texttt{H}, flechas) y \textbf{tasa de éxito o completitud (\%)}.
 \end{itemize}
 
 Las tres tareas experimentales que ejecutarán los participantes serán:
@@ -179,7 +179,7 @@ La Tabla~\ref{tab:matriz_indicadores} consolida las métricas técnicas y de usa
     \hline
     Total incidencias automáticas (Ec.~\ref{eq:mejora}) & 37 incidencias & 0 incidencias & Suma exacta de las 6 rutas \\
     \hline
-    Interacción multimodal (\texttt{Alt+A} y voz) & Prototipo inicial & 100\,\% operativo & Pruebas teclado + Web Speech \\
+    Interacción multimodal (\texttt{Alt+V} y voz) & Prototipo inicial & 100\,\% operativo & Pruebas teclado + Web Speech \\
     \hline
     Anuncios dinámicos en lector NVDA & En integración & 100\,\% verbalizado & Regiones \texttt{aria-live="polite"} \\
     \hline
@@ -218,7 +218,7 @@ La Tabla~\ref{tab:req_funcionales} detalla los requerimientos funcionales defini
     \hline
     \textbf{RF02} & Módulo de Trámites y FAQ Accesible & Normalizar niveles de títulos, contrastes y acordeones con atributos \texttt{aria-expanded} y \texttt{aria-controls} para los seis trámites estudiantiles y preguntas frecuentes. \\
     \hline
-    \textbf{RF03} & Asistente de Navegación Accesible por IA Multimodal & Integrar el componente \texttt{AssistantWidget.tsx} activable con \texttt{Alt+A} y dictado por voz (Web Speech API), capaz de responder consultas académicas, resumir documentos extensos, describir contenidos visuales y anunciar respuestas vía \texttt{aria-live="polite"} con enlaces a la fuente oficial. \\
+    \textbf{RF03} & Asistente de Navegación Accesible por IA Multimodal & Integrar el componente \texttt{AssistantWidget.tsx} activable con \texttt{Alt+V} y dictado por voz (Web Speech API), capaz de responder consultas académicas, resumir documentos extensos, describir contenidos visuales y anunciar respuestas vía \texttt{aria-live="polite"} con enlaces a la fuente oficial. \\
     \hline
     \textbf{RF04} & Conformidad Visual y Mejoras Opcionales & Garantizar contraste mínimo de 4.5:1 (WCAG 1.4.3, Nivel AA) y áreas mínimas de 24$\times$24 px (WCAG 2.5.8, Nivel AA) en las seis rutas; opcionalmente ofrecer soporte de tema oscuro/alto contraste ($\ge 7:1$, mejora adicional Nivel AAA) y ajuste de escala sin pérdida de estructura. \\
     \hline
@@ -270,14 +270,14 @@ La arquitectura del portal emplea generación de sitios estáticos con islas int
 \begin{enumerate}
   \item \textbf{Capa de Presentación y Semántica Accesible:} Plantillas Astro que generan HTML5 semántico (\texttt{<header>}, \texttt{<main>}, \texttt{<nav>}, \texttt{<section>}, \texttt{<footer>}) con jerarquía continua de encabezados y elementos decorativos marcados con \texttt{aria-hidden="true"}.
   \item \textbf{Capa de Interactividad e Islas Reactivas:} Componentes React 19 hidratados bajo demanda (\texttt{client:load} o \texttt{client:visible}) para búsqueda de trámites, acordeones y control de tema.
-  \item \textbf{Capa del Asistente de Navegación Accesible por IA:} Componente \texttt{AssistantWidget.tsx} que gestiona el atajo global \texttt{Alt+A}, el reconocimiento de voz (Web Speech API), la recuperación sobre el conocimiento institucional y los anuncios vía \texttt{aria-live="polite"}.
+  \item \textbf{Capa del Asistente de Navegación Accesible por IA:} Componente \texttt{AssistantWidget.tsx} que gestiona el atajo global \texttt{Alt+V}, el reconocimiento de voz (Web Speech API), la recuperación sobre el conocimiento institucional y los anuncios vía \texttt{aria-live="polite"}.
   \item \textbf{Capa de Datos Institucionales Estructurados:} Base de conocimiento versionada en TypeScript y JSON (\texttt{src/data/site.ts} y fichas de carreras, trámites y descripciones visuales), asegurando una fuente única de verdad fácil de auditar y actualizar.
 \end{enumerate}
 
 \subsection{Criterios de Interacción Accesible (Nivel AA y Mejoras Adicionales)}
 \begin{itemize}
   \item \textbf{Anuncio inmediato en lector de pantalla:} Toda respuesta del asistente se inyecta en una región oculta visualmente (\texttt{.sr-only}) con \texttt{aria-live="polite"} y \texttt{aria-atomic="true"}, permitiendo que NVDA la lea sin desplazar el foco del usuario.
-  \item \textbf{Gestión de foco (WCAG 2.1.2, 2.4.7 y 2.4.11 --- Nivel AA):} Al activar \texttt{Alt+A}, el foco se traslada al campo de consulta; al pulsar \texttt{Escape}, el diálogo se cierra y devuelve el foco al botón activador sin trampas de teclado ni ocultamiento del indicador de foco.
+  \item \textbf{Gestión de foco (WCAG 2.1.2, 2.4.7 y 2.4.11 --- Nivel AA):} Al activar \texttt{Alt+V}, el foco se traslada al campo de consulta; al pulsar \texttt{Escape}, el diálogo se cierra y devuelve el foco al botón activador sin trampas de teclado ni ocultamiento del indicador de foco.
   \item \textbf{Contraste y dimensiones (WCAG 1.4.3 y 2.5.8 --- Nivel AA):} Relación mínima de contraste de 4.5:1 en texto normal y controles interactivos de al menos 24$\times$24 px. Como mejora adicional opcional (Nivel AAA, criterio 1.4.6), se contempla un modo de alto contraste ($\ge 7:1$) complementario a la meta AA.
 \end{itemize}
 
@@ -310,7 +310,7 @@ La Figura~\ref{fig:arquitectura_solucion} ilustra la arquitectura de cuatro capa
     % Usuario Ciego
     \node[box, fill=blue!8, text width=12.4cm, minimum height=1.15cm] (user) at (0, 0) {
       \textbf{Usuario Ciego (Interacción No Visual)}\\
-      Entrada: Teclado físico (\texttt{Alt+A}, \texttt{Tab}, \texttt{H}, \texttt{Esc}) y Voz (\texttt{Web Speech API}) \quad$\longleftrightarrow$\quad Salida: Lector \textbf{NVDA} (\texttt{aria-live="polite"})
+      Entrada: Teclado físico (\texttt{Alt+V}, \texttt{Tab}, \texttt{H}, \texttt{Esc}) y Voz (\texttt{Web Speech API}) \quad$\longleftrightarrow$\quad Salida: Lector \textbf{NVDA} (\texttt{aria-live="polite"})
     };
 
     % Capa 1 y Capa 2
@@ -346,7 +346,7 @@ La Figura~\ref{fig:arquitectura_solucion} ilustra la arquitectura de cuatro capa
     % Flechas
     \draw[biarr] (user.south -| c1.north) -- node[left, font=\tiny\sffamily] {Navegación NVDA} (c1.north);
     \draw[biarr] (user.south -| c2.north) -- node[right, font=\tiny\sffamily] {Controles ARIA} (c2.north);
-    \draw[biarr, orange!80!black] (user.south) -- node[pos=0.85, fill=white, draw=orange!50, rounded corners=2pt, inner sep=2pt, font=\tiny\sffamily\bfseries, text=orange!75!black] {\texttt{Alt+A} / Voz $\leftrightarrow$ \texttt{aria-live}} (c3.north);
+    \draw[biarr, orange!80!black] (user.south) -- node[pos=0.85, fill=white, draw=orange!50, rounded corners=2pt, inner sep=2pt, font=\tiny\sffamily\bfseries, text=orange!75!black] {\texttt{Alt+V} / Voz $\leftrightarrow$ \texttt{aria-live}} (c3.north);
     \draw[arr] (c1.south) -- (c1.south |- c3.north);
     \draw[arr] (c2.south) -- (c2.south |- c3.north);
     \draw[biarr] (n1.south) -- node[left, font=\tiny\sffamily] {Lectura directa} (n1.south |- c4.north);
@@ -394,7 +394,7 @@ La ejecución del proyecto comprende 16 semanas calendario (octubre de 2026 -- e
     Diseño de arquitectura híbrida del Asistente IA & & & & X & X & & & & & & & & & & & \\
     \hline
     \textbf{Actividad 3: Desarrollo Accesible} & & & & & & & & & & & & & & & & \\
-    Prototipo inicial de Asistente IA (\texttt{Alt+A} y voz) & & & & & X & X & & & & & & & & & & \\
+    Prototipo inicial de Asistente IA (\texttt{Alt+V} y voz) & & & & & X & X & & & & & & & & & & \\
     Corrección de 37 incidencias WCAG en las 6 rutas & & & & & & X & X & X & & & & & & & & \\
     Integración de contexto / RAG ligero y salvaguardas & & & & & & & X & X & X & & & & & & & \\
     Ajustes de accesibilidad NVDA y validación técnica & & & & & & & & X & X & X & & & & & & \\

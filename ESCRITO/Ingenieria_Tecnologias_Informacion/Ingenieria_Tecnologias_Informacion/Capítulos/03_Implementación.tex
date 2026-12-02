@@ -7,7 +7,7 @@ Al corte de diciembre de 2026, el proyecto se encuentra en ejecución activa den
 La solución combina la actualización de las seis rutas prioritarias del portal de la Facultad de Ingenierías de la Universidad Indoamérica (construido en Astro 7 y React 19) con el desarrollo del \textbf{Asistente de Navegación Accesible por IA Multimodal} (\texttt{AssistantWidget.tsx}). Los componentes implementados hasta la fecha de este avance incluyen:
 \begin{enumerate}
   \item \textbf{Estructura Base de las Seis Rutas Prioritarias:} Despliegue del portal con acceso a las tres carreras del campus Quito (Ingeniería en Tecnologías de la Información, Ingeniería Industrial e Ingeniería Eléctrica), el módulo de los seis trámites estudiantiles y la sección de preguntas frecuentes (Imagen~\ref{img:portal_inicio}).
-  \item \textbf{Prototipo Operativo del Asistente Accesible (Nivel 1):} Integración del componente \texttt{AssistantWidget.tsx} con atajo global de teclado (\texttt{Alt+A}), retorno seguro de foco al cerrar con \texttt{Escape}, entrada de consultas por texto y dictado por voz mediante \texttt{Web Speech API} (\texttt{es-EC}), emisión de respuestas a NVDA a través de \texttt{aria-live="polite"} y base de respuestas resumidas para mallas curriculares, trámites, reglamentos y descripciones de recursos visuales (Imagen~\ref{img:asistente_malla}).
+  \item \textbf{Prototipo Operativo del Asistente Accesible (Nivel 1):} Integración del componente \texttt{AssistantWidget.tsx} con atajo global de teclado (\texttt{Alt+V}), retorno seguro de foco al cerrar con \texttt{Escape}, entrada de consultas por texto y dictado por voz mediante \texttt{Web Speech API} (\texttt{es-EC}), emisión de respuestas a NVDA a través de \texttt{aria-live="polite"} y base de respuestas resumidas para mallas curriculares, trámites, reglamentos y descripciones de recursos visuales (Imagen~\ref{img:asistente_malla}).
 \end{enumerate}
 
 \begin{imagen}[htbp]
@@ -24,7 +24,7 @@ La solución combina la actualización de las seis rutas prioritarias del portal
 \begin{imagen}[htbp]
   \centering
   \includegraphics[width=0.88\textwidth]{Capítulos/img/09_portal_asistente_ia_respuesta_malla.png}
-  \caption{Prototipo del Asistente de Navegación Accesible por IA activado con \texttt{Alt+A}, respondiendo con un resumen conciso de la malla de Ingeniería Industrial y enlaces verificables.}
+  \caption{Prototipo del Asistente de Navegación Accesible por IA activado con \texttt{Alt+V}, respondiendo con un resumen conciso de la malla de Ingeniería Industrial y enlaces verificables.}
   \label{img:asistente_malla}
   \vspace{4pt}
   \footnotesize
@@ -33,18 +33,19 @@ La solución combina la actualización de las seis rutas prioritarias del portal
 \end{imagen}
 
 \section{Implementación Técnica Clave del Asistente Accesible}
-El Listado~\ref{lst:asistente_codigo} presenta el fragmento esencial implementado en \texttt{src/components/interactive/AssistantWidget.tsx}, donde se gestiona el atajo global de teclado (\texttt{Alt+A}), el cierre sin trampas de foco (\texttt{Escape}), el dictado por voz mediante \texttt{Web Speech API} y la región dinámica \texttt{aria-live="polite"} para el lector de pantalla NVDA.
+El Listado~\ref{lst:asistente_codigo} presenta el fragmento esencial implementado en \texttt{src/components/interactive/AssistantWidget.tsx}, donde se gestiona el atajo global de teclado (\texttt{Alt+V}), el cierre sin trampas de foco (\texttt{Escape}), el dictado por voz mediante \texttt{Web Speech API} y la región dinámica \texttt{aria-live="polite"} para el lector de pantalla NVDA.
 
-\begin{lstlisting}[caption={Fragmento clave de accesibilidad, atajo \texttt{Alt+A}, dictado por voz y anuncios \texttt{aria-live} en \texttt{AssistantWidget.tsx}.}, label={lst:asistente_codigo}]
-// 1. Atajo de teclado global (Alt + A) y cierre accesible (Escape)
+\begin{lstlisting}[caption={Fragmento clave de accesibilidad, atajo \texttt{Alt+V}, dictado por voz y anuncios \texttt{aria-live} en \texttt{AssistantWidget.tsx}.}, label={lst:asistente_codigo}]
+// 1. Atajo de teclado global (Alt + V) y cierre accesible (Escape)
 useEffect(() => {
   const handleKeyDown = (e: KeyboardEvent) => {
-    if (e.altKey && (e.key === 'a' || e.key === 'A')) {
+    if (e.altKey && (e.key === 'v' || e.key === 'V')) {
       e.preventDefault();
+      setMode('voice');
       setOpen((prev) => {
         const next = !prev;
         setLiveAnnouncement(next
-          ? 'Asistente accesible abierto. Escribe o dicta tu consulta.'
+          ? 'Modo voz del asistente activado. Pulsa Enter para hablar.'
           : 'Asistente cerrado.');
         return next;
       });
@@ -137,7 +138,7 @@ La Tabla~\ref{tab:comparacion_resultados} consolida los valores reales verificad
     \hline
     \textbf{Total incidencias automáticas (6 rutas)} & \textbf{37 incidencias} & \textbf{Pendiente (ene. 2027)} & \textbf{0 (Reducción 100\,\%)} \\
     \hline
-    Asistente IA (\texttt{Alt+A}, voz, \texttt{aria-live}) & Prototipo Nivel 1 & Integración Nivel 2 & 100\,\% operativo \\
+    Asistente IA (\texttt{Alt+V}, voz, \texttt{aria-live}) & Prototipo Nivel 1 & Integración Nivel 2 & 100\,\% operativo \\
     \hline
     Tiempo medio por tarea ($n=5$ ciegos) & A registrar en prueba & Pendiente (ene. 2027) & Reducción $\ge 40$\,\% \\
     \hline

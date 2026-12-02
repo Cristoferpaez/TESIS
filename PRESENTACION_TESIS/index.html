@@ -220,7 +220,7 @@
             <span class="metric-chip good">Acceso directo</span>
           </div>
           <div class="nvda-stream" id="nvdaAiStream" aria-label="Simulación de respuesta directa del asistente IA">
-            <span class="nvda-line">[Voz / Alt+A] Usuario: «Léeme la malla de Industrial»</span>
+            <span class="nvda-line">[Voz / Alt+V] Usuario: «Léeme la malla de Industrial»</span>
             <span class="nvda-line">[aria-live="polite"] Respuesta directa por audio:</span>
             <span class="nvda-line">«Ingeniería Industrial (9 semestres, presencial/semipresencial):</span>
             <span class="nvda-line">optimización de procesos, Lean manufacturing, operaciones y calidad.»</span>
@@ -291,7 +291,7 @@
         <div class="obj-card-mini">
           <span class="o-num">OE 02 · IMPLEMENTACIÓN</span>
           <strong>WCAG 2.2 AA + Asistente IA</strong>
-          <p>Corregir las 37 incidencias e integrar el asistente multimodal (<code>Alt+A</code>, voz, resúmenes, descripciones y <code>aria-live</code>).</p>
+          <p>Corregir las 37 incidencias e integrar el asistente multimodal (<code>Alt+V</code>, voz, resúmenes, descripciones y <code>aria-live</code>).</p>
         </div>
         <div class="obj-card-mini">
           <span class="o-num">OE 03 · EVALUACIÓN (ENE. 2027)</span>
@@ -320,7 +320,7 @@
           </div>
           <div class="gap-chips">
             <span>WCAG 2.2 AA (6 rutas)</span>
-            <span>Interfaz de voz + Alt+A</span>
+            <span>Interfaz de voz + Alt+V</span>
             <span>RAG con fuentes oficiales</span>
             <span>Control antialucinaciones</span>
             <span>Evaluación real n = 5</span>
@@ -489,7 +489,7 @@
           <strong>Persona Ciega · Voz y NVDA</strong>
           <div class="arch-tags">
             <span>Web Speech API</span>
-            <span>Alt + A · Teclado</span>
+            <span>Alt + V (voz) · Alt + A (chat)</span>
             <span>aria-live="polite"</span>
           </div>
         </button>
@@ -594,7 +594,7 @@
             </thead>
             <tbody>
               <tr><td>Auditoría base 6 rutas + evidencias JSON/PNG</td><td><span class="status-pill status-done">Completado</span></td></tr>
-              <tr><td>Asistente Nivel 1 (<code>Alt+A</code>, voz, <code>aria-live</code>)</td><td><span class="status-pill status-done">Desplegado en dev</span></td></tr>
+              <tr><td>Asistente Nivel 1 (<code>Alt+V</code>, voz, <code>aria-live</code>)</td><td><span class="status-pill status-done">Desplegado en dev</span></td></tr>
               <tr><td>Corrección 37 incidencias WCAG 2.2 AA</td><td><span class="status-pill status-wip">En curso (Dic.)</span></td></tr>
               <tr><td>Asistente Nivel 2 (Proxy LLM + RAG ligero)</td><td><span class="status-pill status-wip">En curso (Dic.)</span></td></tr>
               <tr><td>Re-auditoría 6 rutas + pruebas n = 5 (SUS)</td><td><span class="status-pill status-next">Enero 2027</span></td></tr>
@@ -635,7 +635,7 @@
         <div class="mini-widget">
           <div class="mw-head">
             <strong>Asistente IA Accesible · Prototipo en vivo</strong>
-            <span>Atajo real: Alt + A · Texto + aria-live</span>
+            <span>Atajo: Alt + A (chat) · Alt + V (voz)</span>
           </div>
           <div class="mw-body" id="mwBody">
             <div class="mw-msg bot">¡Hola! Haz clic en un botón de prueba o escribe una consulta para ver cómo responde el asistente en pantalla y qué anuncia por <code>aria-live</code>.</div>
@@ -668,7 +668,7 @@
         <!-- IZQUIERDA: ORBE DE VOZ ESTILO CHATGPT VOICE (SIN DEPENDER DE LA VISTA) -->
         <div class="voice-stage" id="voiceStage">
           <div class="voice-stage-top">
-            <span class="voice-badge">● Modo Voz Accesible · Alt + A</span>
+            <span class="voice-badge">● Modo Voz Accesible · Alt + V</span>
             <button type="button" class="blind-toggle-btn" id="blindToggleBtn">🕶️ Simular vista sin pantalla</button>
           </div>
 
@@ -679,7 +679,7 @@
           <div class="voice-status-txt" id="voiceStatusTxt" data-idle="Pulsa el orbe para hablar o elige un comando hablado abajo">Pulsa el orbe para hablar o elige un comando hablado abajo</div>
 
           <div class="voice-transcript" id="voiceTranscript" role="status" aria-live="polite">
-            La persona ciega <strong>no necesita mirar el chat</strong>: activa el modo voz con <code>Alt+A</code>, pregunta en lenguaje natural como en <strong>ChatGPT Voice</strong> y escucha al instante la respuesta resumida.
+            La persona ciega <strong>no necesita mirar el chat</strong>: activa el modo voz con <code>Alt+V</code>, pregunta en lenguaje natural como en <strong>ChatGPT Voice</strong> y escucha al instante la respuesta resumida.
           </div>
 
           <div class="voice-cmd-row" id="voiceCmdRow" aria-label="Comandos hablados de demostración"></div>
@@ -696,7 +696,7 @@
             <div class="ai-cap-card">
               <span class="cap-num">01</span>
               <strong>Acceso por voz directa</strong>
-              <p>Se abre con <code>Alt+A</code> y escucha al instante (estilo ChatGPT Voice), evitando recorrer menús complejos con el teclado.</p>
+              <p>Se abre con <code>Alt+V</code> y escucha al instante (estilo ChatGPT Voice), evitando recorrer menús complejos con el teclado.</p>
             </div>
             <div class="ai-cap-card">
               <span class="cap-num">02</span>
